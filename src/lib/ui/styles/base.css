@@ -1,0 +1,348 @@
+/* The base layer: reset, form controls, headings, tables, checkboxes, links and icons. Loads after tokens.css and
+   before every class rule, so a class with the same specificity wins. */
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--backdrop) fixed;
+  color: var(--ink);
+  font: 16px/1.5 var(--font-display);
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+/* Pages start from zero: text blocks without the browser's margins, buttons without its look. Spacing comes from
+   the layout (gap, .l-stack), the look from .btn, Button and the components. Zero specificity, so every component
+   rule wins. */
+:where(h3, h4, h5, h6, p, ul, ol, dl, dd, figure, blockquote) {
+  margin: 0;
+}
+:where(button) {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+/* Everything clickable shows the hand; zero specificity, so a component can still opt out. */
+:where(
+  button:not(:disabled),
+  summary,
+  [role="button"],
+  select,
+  label:has(> input[type="checkbox"], > input[type="radio"])
+) {
+  cursor: pointer;
+}
+/* Shared controls, including inputs outside .field (search, tasks, notes and chat).
+   Page styles only set layout; these tokens own the control's appearance. */
+input:not(
+  [type="checkbox"],
+  [type="radio"],
+  [type="hidden"],
+  [type="range"],
+  [type="color"],
+  [type="button"],
+  [type="submit"],
+  [type="reset"],
+  [type="image"]
+),
+select,
+textarea {
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--control);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border) solid var(--field-edge);
+  border-radius: var(--radius-pill);
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-ui);
+  font-weight: 400;
+  line-height: 1.5;
+}
+textarea {
+  border-radius: var(--radius-md);
+}
+@media (max-width: 760px) {
+  input:not(
+    [type="checkbox"],
+    [type="radio"],
+    [type="hidden"],
+    [type="range"],
+    [type="color"],
+    [type="button"],
+    [type="submit"],
+    [type="reset"],
+    [type="image"]
+  ),
+  select,
+  textarea {
+    font-size: var(--text-body); /* 16px: iOS doesn't zoom into the field */
+  }
+}
+input:not(
+    [type="checkbox"],
+    [type="radio"],
+    [type="hidden"],
+    [type="range"],
+    [type="color"],
+    [type="button"],
+    [type="submit"],
+    [type="reset"],
+    [type="image"]
+  ):focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--marker);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--grey);
+  opacity: 1;
+}
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+}
+input[type="file"] {
+  width: 100%;
+}
+input[type="file"]::file-selector-button {
+  margin-right: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border: var(--border) solid var(--edge);
+  border-radius: var(--radius-sm);
+  background: var(--marker);
+  color: var(--on-marker);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+input[type="radio"] {
+  accent-color: var(--ink);
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+/* Headings, big numbers and the logo: Inter 700 with tight tracking, like the body text. */
+h1,
+h2,
+.brand {
+  font-family: var(--font-display);
+}
+.brand {
+  font-family: var(--font-logo);
+  font-weight: 800;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+svg.lucide {
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: -0.15em;
+  margin-right: var(--space-1);
+  stroke-width: 2.25;
+  flex: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+main [id] {
+  scroll-margin-top: var(--space-4);
+}
+/* Page head; components that use <header> for something else reset it. */
+header {
+  margin: var(--space-8) 0;
+}
+h1 {
+  font-size: clamp(32px, 4vw, 44px);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+h2 {
+  font-size: var(--text-section);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+/* ---------- Tables ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th {
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 0 var(--space-4) var(--space-3) 0;
+  border-bottom: var(--border) solid var(--edge);
+}
+td {
+  padding: var(--space-4) var(--space-4) var(--space-4) 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+/* Below 900px every table stacks into one block per row (kept from the old job list; the privacy matrix is the
+   only table left and is affected too). */
+@media (max-width: 900px) {
+  thead {
+    display: none;
+  }
+  tbody tr {
+    position: relative;
+    display: block;
+    padding: var(--space-3) 40px var(--space-3) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  td {
+    display: block;
+    border: none;
+    padding: var(--space-1) 0;
+  }
+}
+/* ---------- Checkboxes and switches ---------- */
+input[type="checkbox"] {
+  --checkbox-size: 20px;
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  min-height: 0;
+  padding: 0;
+  flex-shrink: 0;
+  border: 2px solid var(--edge);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--paper);
+  vertical-align: middle;
+  cursor: pointer;
+}
+input[type="checkbox"]::before {
+  content: "";
+  width: 80%;
+  height: 80%;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m20 6-11 11-5-5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  opacity: 0;
+}
+input[type="checkbox"]:checked,
+input[type="checkbox"]:indeterminate {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+input[type="checkbox"]:checked::before,
+input[type="checkbox"]:indeterminate::before {
+  opacity: 1;
+}
+input[type="checkbox"]:indeterminate::before {
+  width: 60%;
+  height: 2px;
+  border-radius: 2px;
+  mask: none;
+}
+input[type="checkbox"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* An on/off switch (<input type="checkbox" role="switch" class="switch">) for settings that apply at once. */
+input[type="checkbox"].switch {
+  width: 52px;
+  height: 30px;
+  border: 2px solid var(--edge);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  place-items: center start;
+  padding: 0 3px;
+  transition: background 0.15s;
+}
+input[type="checkbox"].switch::before {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+  mask: none;
+  opacity: 1;
+  transition: transform 0.15s;
+}
+input[type="checkbox"].switch:checked {
+  border-color: var(--edge);
+  background: var(--marker);
+}
+input[type="checkbox"].switch:checked::before {
+  background: var(--on-marker);
+  transform: translateX(22px);
+}
+@media (prefers-reduced-motion: reduce) {
+  input[type="checkbox"].switch,
+  input[type="checkbox"].switch::before {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  input[type="checkbox"] {
+    appearance: auto;
+    background: revert;
+    border: revert;
+  }
+  input[type="checkbox"]::before {
+    display: none;
+  }
+}
+/* External links: Lucide "arrow-up-right" as a mask in the text colour. The "↗" glyph turned into an emoji on iOS.
+   Links that bring their own icon don't get a second one. */
+a[target="_blank"]:not(:has(svg.lucide))::after {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-inline-start: var(--space-1);
+  vertical-align: -0.05em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  flex-shrink: 0;
+}

@@ -1,0 +1,374 @@
+{
+  "source": "Recorded on 2026-12-10 with the secret 'test-secret', APP_SITE_URL='https://app.example.com', PUBLIC_SITE_URL='https://jobklick.example', at fixed times.",
+  "reminders": [
+    {
+      "case": "one task, a name, company and time",
+      "now": "2026-12-08T09:00:00+01:00",
+      "name": "Ada",
+      "to": "ada@example.org",
+      "tasks": [
+        {
+          "id": 5,
+          "title": "Unterlagen & \"Mappe\" <schicken>",
+          "jobId": 12,
+          "company": "Acme & Söhne <GmbH>",
+          "jobTitle": "Data \"Analyst\"",
+          "dueDate": "2026-12-08",
+          "dueTime": "14:30:00"
+        }
+      ],
+      "mail": {
+        "to": ["ada@example.org"],
+        "subject": "Erinnerung: Unterlagen & \"Mappe\" <schicken>",
+        "text": "Hallo Ada,\n\ndiese Aufgabe steht an:\n\n- Unterlagen & \"Mappe\" <schicken> (Acme & Söhne <GmbH>), fällig heute um 14:30\n  https://app.example.com/jobs/12#action-5\n\nDie Erinnerung stellst du in der Aufgabe unter „Erinnerung“ um oder ab.\n\nDein Team von jobklick.it\n\n",
+        "html": "<!doctype html>\n<html lang=\"de\">\n  <head><meta charset=\"utf-8\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /><title>Erinnerung an deine Aufgaben</title></head>\n  <body style=\"margin:0;padding:24px;background:#f4f3ee;color:#111;font-family:Arial,sans-serif;line-height:1.6;\">\n    <div style=\"max-width:560px;margin:0 auto;padding:32px;background:#fff;border:2px solid #111;border-radius:16px;\">\n      <p style=\"font-size:20px;font-weight:bold;margin-top:0;\">jobklick.it</p>\n      \n  <h1 style=\"font-size:22px;\">Diese Aufgabe steht an</h1>\n  <ul style=\"padding-left:20px;\">\n    <li><a href=\"https://app.example.com/jobs/12#action-5\"><strong>Unterlagen &amp; &quot;Mappe&quot; &lt;schicken&gt;</strong></a>, Acme &amp; Söhne &lt;GmbH&gt;<br />fällig heute um 14:30</li>\n  </ul>\n  <p style=\"font-size:13px;\">Die Erinnerung stellst du in der Aufgabe unter „Erinnerung“ um oder ab.</p>\n\n      <p style=\"font-size:12px;margin-top:32px;\"><a href=\"https://app.example.com/impressum\">Impressum</a>&emsp;<a href=\"https://app.example.com/datenschutz\">Datenschutz</a></p>\n    </div>\n  </body>\n</html>\n"
+      }
+    },
+    {
+      "case": "one task with a multi-line title, no name",
+      "now": "2026-12-08T09:00:00+01:00",
+      "name": "",
+      "to": "bob@example.org",
+      "tasks": [
+        {
+          "id": 6,
+          "title": "Alt\nZeile  zwei",
+          "jobId": 13,
+          "company": "",
+          "jobTitle": "Entwickler's Stelle",
+          "dueDate": "2026-12-09",
+          "dueTime": null
+        }
+      ],
+      "mail": {
+        "to": ["bob@example.org"],
+        "subject": "Erinnerung: Alt Zeile zwei",
+        "text": "Hallo,\n\ndiese Aufgabe steht an:\n\n- Alt\nZeile  zwei (Entwickler's Stelle), fällig morgen\n  https://app.example.com/jobs/13#action-6\n\nDie Erinnerung stellst du in der Aufgabe unter „Erinnerung“ um oder ab.\n\nDein Team von jobklick.it\n\n",
+        "html": "<!doctype html>\n<html lang=\"de\">\n  <head><meta charset=\"utf-8\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /><title>Erinnerung an deine Aufgaben</title></head>\n  <body style=\"margin:0;padding:24px;background:#f4f3ee;color:#111;font-family:Arial,sans-serif;line-height:1.6;\">\n    <div style=\"max-width:560px;margin:0 auto;padding:32px;background:#fff;border:2px solid #111;border-radius:16px;\">\n      <p style=\"font-size:20px;font-weight:bold;margin-top:0;\">jobklick.it</p>\n      \n  <h1 style=\"font-size:22px;\">Diese Aufgabe steht an</h1>\n  <ul style=\"padding-left:20px;\">\n    <li><a href=\"https://app.example.com/jobs/13#action-6\"><strong>Alt\nZeile  zwei</strong></a>, Entwickler&#x27;s Stelle<br />fällig morgen</li>\n  </ul>\n  <p style=\"font-size:13px;\">Die Erinnerung stellst du in der Aufgabe unter „Erinnerung“ um oder ab.</p>\n\n      <p style=\"font-size:12px;margin-top:32px;\"><a href=\"https://app.example.com/impressum\">Impressum</a>&emsp;<a href=\"https://app.example.com/datenschutz\">Datenschutz</a></p>\n    </div>\n  </body>\n</html>\n"
+      }
+    },
+    {
+      "case": "several tasks: today, tomorrow, a date, a general task",
+      "now": "2026-12-08T09:00:00+01:00",
+      "name": "Cy O'Neil",
+      "to": "cy@example.org",
+      "tasks": [
+        {
+          "id": 7,
+          "title": "Erste",
+          "jobId": 12,
+          "company": "Acme & Söhne <GmbH>",
+          "jobTitle": "Data \"Analyst\"",
+          "dueDate": "2026-12-08",
+          "dueTime": "09:05:00"
+        },
+        {
+          "id": 8,
+          "title": "Zweite",
+          "jobId": null,
+          "company": null,
+          "jobTitle": null,
+          "dueDate": "2026-12-09",
+          "dueTime": null
+        },
+        {
+          "id": 9,
+          "title": "Dritte's",
+          "jobId": 13,
+          "company": "",
+          "jobTitle": "Entwickler's Stelle",
+          "dueDate": "2026-12-24",
+          "dueTime": "08:00:00"
+        }
+      ],
+      "mail": {
+        "to": ["cy@example.org"],
+        "subject": "Erinnerung: 3 Aufgaben stehen an",
+        "text": "Hallo Cy O'Neil,\n\ndiese 3 Aufgaben stehen an:\n\n- Erste (Acme & Söhne <GmbH>), fällig heute um 09:05\n  https://app.example.com/jobs/12#action-7\n- Zweite, fällig morgen\n  https://app.example.com/\n- Dritte's (Entwickler's Stelle), fällig 24.12. um 08:00\n  https://app.example.com/jobs/13#action-9\n\nDie Erinnerung stellst du in der Aufgabe unter „Erinnerung“ um oder ab.\n\nDein Team von jobklick.it\n\n",
+        "html": "<!doctype html>\n<html lang=\"de\">\n  <head><meta charset=\"utf-8\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /><title>Erinnerung an deine Aufgaben</title></head>\n  <body style=\"margin:0;padding:24px;background:#f4f3ee;color:#111;font-family:Arial,sans-serif;line-height:1.6;\">\n    <div style=\"max-width:560px;margin:0 auto;padding:32px;background:#fff;border:2px solid #111;border-radius:16px;\">\n      <p style=\"font-size:20px;font-weight:bold;margin-top:0;\">jobklick.it</p>\n      \n  <h1 style=\"font-size:22px;\">3 Aufgaben stehen an</h1>\n  <ul style=\"padding-left:20px;\">\n    <li><a href=\"https://app.example.com/jobs/12#action-7\"><strong>Erste</strong></a>, Acme &amp; Söhne &lt;GmbH&gt;<br />fällig heute um 09:05</li><li><a href=\"https://app.example.com/\"><strong>Zweite</strong></a><br />fällig morgen</li><li><a href=\"https://app.example.com/jobs/13#action-9\"><strong>Dritte&#x27;s</strong></a>, Entwickler&#x27;s Stelle<br />fällig 24.12. um 08:00</li>\n  </ul>\n  <p style=\"font-size:13px;\">Die Erinnerung stellst du in der Aufgabe unter „Erinnerung“ um oder ab.</p>\n\n      <p style=\"font-size:12px;margin-top:32px;\"><a href=\"https://app.example.com/impressum\">Impressum</a>&emsp;<a href=\"https://app.example.com/datenschutz\">Datenschutz</a></p>\n    </div>\n  </body>\n</html>\n"
+      }
+    }
+  ],
+  "weekly": [
+    {
+      "case": "goal open, follow-ups, one saved",
+      "profileId": 3,
+      "timestamp": 1765040000,
+      "context": {
+        "name": "Ada",
+        "applied": 1,
+        "goal": 3,
+        "summary": "noch 2 diese Woche",
+        "saved": 1,
+        "follow_ups": [
+          {
+            "company": "Acme & Co",
+            "title": "Data <Analyst>",
+            "days": 26,
+            "page_url": "/jobs/12"
+          },
+          {
+            "company": "Firma unbekannt",
+            "title": "",
+            "days": 14,
+            "page_url": "/jobs/3"
+          }
+        ]
+      },
+      "mail": {
+        "to": ["ada@example.org"],
+        "subject": "Deine Woche bei jobklick.it",
+        "text": "Hallo Ada,\n\ndeine Woche bei jobklick.it:\n\n- 1 von 3 Bewerbungen abgeschickt (noch 2 diese Woche)\n- 1 neue Stelle gespeichert\n\nNachfassen lohnt sich bei:\n- Acme & Co, Data <Analyst> (seit 26 Tagen keine Antwort): https://app.example.com/jobs/12\n- Firma unbekannt (seit 14 Tagen keine Antwort): https://app.example.com/jobs/3\n\nZu Start: https://app.example.com/\n\nWochenrückblick abbestellen (ein Klick, ohne Anmeldung): https://app.example.com/wochenrueckblick/abbestellen/Mw:1vRvX6:dyu9weO8rNcL4jabEtCjJURLVshVjZ4DeprY8xDu-Uc\n\nDein Team von jobklick.it\n\n",
+        "html": "<!doctype html>\n<html lang=\"de\">\n  <head><meta charset=\"utf-8\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /><title>Deine Woche bei jobklick.it</title></head>\n  <body style=\"margin:0;padding:24px;background:#f4f3ee;color:#111;font-family:Arial,sans-serif;line-height:1.6;\">\n    <div style=\"max-width:560px;margin:0 auto;padding:32px;background:#fff;border:2px solid #111;border-radius:16px;\">\n      <p style=\"font-size:20px;font-weight:bold;margin-top:0;\">jobklick.it</p>\n      \n  <h1 style=\"font-size:22px;\">Deine Woche, Ada</h1>\n  <p><strong>1 von 3</strong> Bewerbungen abgeschickt, noch 2 diese Woche<br>\n     <strong>1</strong> neue Stelle gespeichert</p>\n  \n    <h2 style=\"font-size:16px;\">Nachfassen lohnt sich bei</h2>\n    <ul style=\"padding-left:20px;\">\n      <li><a href=\"https://app.example.com/jobs/12\">Acme &amp; Co, Data &lt;Analyst&gt;</a>: seit 26 Tagen keine Antwort</li><li><a href=\"https://app.example.com/jobs/3\">Firma unbekannt</a>: seit 14 Tagen keine Antwort</li>\n    </ul>\n  \n  <p><a href=\"https://app.example.com/\" style=\"display:inline-block;padding:12px 20px;background:#c6f135;color:#111;border-radius:8px;font-weight:bold;\">Zu Start</a></p>\n  <p style=\"font-size:13px;\"><a href=\"https://app.example.com/wochenrueckblick/abbestellen/Mw:1vRvX6:dyu9weO8rNcL4jabEtCjJURLVshVjZ4DeprY8xDu-Uc\">Wochenrückblick abbestellen</a> (ein Klick, ohne Anmeldung).</p>\n\n      <p style=\"font-size:12px;margin-top:32px;\"><a href=\"https://app.example.com/impressum\">Impressum</a>&emsp;<a href=\"https://app.example.com/datenschutz\">Datenschutz</a></p>\n    </div>\n  </body>\n</html>\n"
+      }
+    },
+    {
+      "case": "goal reached, nothing to follow up, no name",
+      "profileId": 4,
+      "timestamp": 1765040000,
+      "context": {
+        "name": "",
+        "applied": 5,
+        "goal": 3,
+        "summary": "Wochenziel erreicht",
+        "saved": 0,
+        "follow_ups": []
+      },
+      "mail": {
+        "to": ["ada@example.org"],
+        "subject": "Deine Woche bei jobklick.it",
+        "text": "Hallo,\n\ndeine Woche bei jobklick.it:\n\n- 5 von 3 Bewerbungen abgeschickt (Wochenziel erreicht)\n- 0 neue Stellen gespeichert\n\nZu Start: https://app.example.com/\n\nWochenrückblick abbestellen (ein Klick, ohne Anmeldung): https://app.example.com/wochenrueckblick/abbestellen/NA:1vRvX6:PPqoMGVntTOwSEpsqNincIEiW2qH7jBLAtUsR8RWpoA\n\nDein Team von jobklick.it\n\n",
+        "html": "<!doctype html>\n<html lang=\"de\">\n  <head><meta charset=\"utf-8\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /><title>Deine Woche bei jobklick.it</title></head>\n  <body style=\"margin:0;padding:24px;background:#f4f3ee;color:#111;font-family:Arial,sans-serif;line-height:1.6;\">\n    <div style=\"max-width:560px;margin:0 auto;padding:32px;background:#fff;border:2px solid #111;border-radius:16px;\">\n      <p style=\"font-size:20px;font-weight:bold;margin-top:0;\">jobklick.it</p>\n      \n  <h1 style=\"font-size:22px;\">Deine Woche</h1>\n  <p><strong>5 von 3</strong> Bewerbungen abgeschickt, Wochenziel erreicht<br>\n     <strong>0</strong> neue Stellen gespeichert</p>\n  \n  <p><a href=\"https://app.example.com/\" style=\"display:inline-block;padding:12px 20px;background:#c6f135;color:#111;border-radius:8px;font-weight:bold;\">Zu Start</a></p>\n  <p style=\"font-size:13px;\"><a href=\"https://app.example.com/wochenrueckblick/abbestellen/NA:1vRvX6:PPqoMGVntTOwSEpsqNincIEiW2qH7jBLAtUsR8RWpoA\">Wochenrückblick abbestellen</a> (ein Klick, ohne Anmeldung).</p>\n\n      <p style=\"font-size:12px;margin-top:32px;\"><a href=\"https://app.example.com/impressum\">Impressum</a>&emsp;<a href=\"https://app.example.com/datenschutz\">Datenschutz</a></p>\n    </div>\n  </body>\n</html>\n"
+      }
+    },
+    {
+      "case": "several saved, quotes in a name",
+      "profileId": 5,
+      "timestamp": 1765040000,
+      "context": {
+        "name": "O'Neil \"Cy\"",
+        "applied": 0,
+        "goal": 1,
+        "summary": "noch 1 diese Woche",
+        "saved": 2,
+        "follow_ups": [
+          {
+            "company": "Acme & Co",
+            "title": "Data <Analyst>",
+            "days": 26,
+            "page_url": "/jobs/12"
+          }
+        ]
+      },
+      "mail": {
+        "to": ["ada@example.org"],
+        "subject": "Deine Woche bei jobklick.it",
+        "text": "Hallo O'Neil \"Cy\",\n\ndeine Woche bei jobklick.it:\n\n- 0 von 1 Bewerbungen abgeschickt (noch 1 diese Woche)\n- 2 neue Stellen gespeichert\n\nNachfassen lohnt sich bei:\n- Acme & Co, Data <Analyst> (seit 26 Tagen keine Antwort): https://app.example.com/jobs/12\n\nZu Start: https://app.example.com/\n\nWochenrückblick abbestellen (ein Klick, ohne Anmeldung): https://app.example.com/wochenrueckblick/abbestellen/NQ:1vRvX6:UqtwTsW8x-swIZY5QiCONdgau9jkGjYFgWc6DJJh250\n\nDein Team von jobklick.it\n\n",
+        "html": "<!doctype html>\n<html lang=\"de\">\n  <head><meta charset=\"utf-8\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /><title>Deine Woche bei jobklick.it</title></head>\n  <body style=\"margin:0;padding:24px;background:#f4f3ee;color:#111;font-family:Arial,sans-serif;line-height:1.6;\">\n    <div style=\"max-width:560px;margin:0 auto;padding:32px;background:#fff;border:2px solid #111;border-radius:16px;\">\n      <p style=\"font-size:20px;font-weight:bold;margin-top:0;\">jobklick.it</p>\n      \n  <h1 style=\"font-size:22px;\">Deine Woche, O&#x27;Neil &quot;Cy&quot;</h1>\n  <p><strong>0 von 1</strong> Bewerbungen abgeschickt, noch 1 diese Woche<br>\n     <strong>2</strong> neue Stellen gespeichert</p>\n  \n    <h2 style=\"font-size:16px;\">Nachfassen lohnt sich bei</h2>\n    <ul style=\"padding-left:20px;\">\n      <li><a href=\"https://app.example.com/jobs/12\">Acme &amp; Co, Data &lt;Analyst&gt;</a>: seit 26 Tagen keine Antwort</li>\n    </ul>\n  \n  <p><a href=\"https://app.example.com/\" style=\"display:inline-block;padding:12px 20px;background:#c6f135;color:#111;border-radius:8px;font-weight:bold;\">Zu Start</a></p>\n  <p style=\"font-size:13px;\"><a href=\"https://app.example.com/wochenrueckblick/abbestellen/NQ:1vRvX6:UqtwTsW8x-swIZY5QiCONdgau9jkGjYFgWc6DJJh250\">Wochenrückblick abbestellen</a> (ein Klick, ohne Anmeldung).</p>\n\n      <p style=\"font-size:12px;margin-top:32px;\"><a href=\"https://app.example.com/impressum\">Impressum</a>&emsp;<a href=\"https://app.example.com/datenschutz\">Datenschutz</a></p>\n    </div>\n  </body>\n</html>\n"
+      }
+    }
+  ],
+  "daily": [
+    {
+      "case": "tasks and follow-ups",
+      "profileId": 3,
+      "timestamp": 1765040000,
+      "context": {
+        "name": "Ada",
+        "tasks": [
+          {
+            "title": "Mappe schicken",
+            "company": "Acme & Co",
+            "url": "/jobs/12#action-5"
+          },
+          {
+            "title": "Lebenslauf <neu>",
+            "company": "",
+            "url": "/"
+          }
+        ],
+        "follow_ups": [
+          {
+            "company": "Acme & Co",
+            "title": "Data <Analyst>",
+            "days": 26,
+            "page_url": "/jobs/12"
+          },
+          {
+            "company": "Firma unbekannt",
+            "title": "",
+            "days": 14,
+            "page_url": "/jobs/3"
+          }
+        ]
+      },
+      "mail": {
+        "to": ["ada@example.org"],
+        "subject": "Heute bei jobklick.it",
+        "text": "Hallo Ada,\n\nheute bei jobklick.it:\n\nHeute fällig:\n- Mappe schicken (Acme & Co): https://app.example.com/jobs/12#action-5\n- Lebenslauf <neu>: https://app.example.com/\n\nNachfassen lohnt sich bei:\n- Acme & Co, Data <Analyst> (seit 26 Tagen keine Antwort): https://app.example.com/jobs/12\n- Firma unbekannt (seit 14 Tagen keine Antwort): https://app.example.com/jobs/3\n\nZu Start: https://app.example.com/\n\nTägliche Zusammenfassung abbestellen (ein Klick, ohne Anmeldung): https://app.example.com/zusammenfassung/abbestellen/Mw:1vRvX6:xU0JG1jfas0n6DZdWSt-veXmbmQ7zr-GU-mJ9639sMM\n\nDein Team von jobklick.it\n\n",
+        "html": "<!doctype html>\n<html lang=\"de\">\n  <head><meta charset=\"utf-8\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /><title>Heute bei jobklick.it</title></head>\n  <body style=\"margin:0;padding:24px;background:#f4f3ee;color:#111;font-family:Arial,sans-serif;line-height:1.6;\">\n    <div style=\"max-width:560px;margin:0 auto;padding:32px;background:#fff;border:2px solid #111;border-radius:16px;\">\n      <p style=\"font-size:20px;font-weight:bold;margin-top:0;\">jobklick.it</p>\n      \n  <h1 style=\"font-size:22px;\">Heute, Ada</h1>\n  \n    <h2 style=\"font-size:16px;\">Heute fällig</h2>\n    <ul style=\"padding-left:20px;\">\n      <li><a href=\"https://app.example.com/jobs/12#action-5\">Mappe schicken</a>, Acme &amp; Co</li><li><a href=\"https://app.example.com/\">Lebenslauf &lt;neu&gt;</a></li>\n    </ul>\n  \n  \n    <h2 style=\"font-size:16px;\">Nachfassen lohnt sich bei</h2>\n    <ul style=\"padding-left:20px;\">\n      <li><a href=\"https://app.example.com/jobs/12\">Acme &amp; Co, Data &lt;Analyst&gt;</a>: seit 26 Tagen keine Antwort</li><li><a href=\"https://app.example.com/jobs/3\">Firma unbekannt</a>: seit 14 Tagen keine Antwort</li>\n    </ul>\n  \n  <p><a href=\"https://app.example.com/\" style=\"display:inline-block;padding:12px 20px;background:#c6f135;color:#111;border-radius:8px;font-weight:bold;\">Zu Start</a></p>\n  <p style=\"font-size:13px;\"><a href=\"https://app.example.com/zusammenfassung/abbestellen/Mw:1vRvX6:xU0JG1jfas0n6DZdWSt-veXmbmQ7zr-GU-mJ9639sMM\">Tägliche Zusammenfassung abbestellen</a> (ein Klick, ohne Anmeldung).</p>\n\n      <p style=\"font-size:12px;margin-top:32px;\"><a href=\"https://app.example.com/impressum\">Impressum</a>&emsp;<a href=\"https://app.example.com/datenschutz\">Datenschutz</a></p>\n    </div>\n  </body>\n</html>\n"
+      }
+    },
+    {
+      "case": "tasks only, no name",
+      "profileId": 4,
+      "timestamp": 1765040000,
+      "context": {
+        "name": "",
+        "tasks": [
+          {
+            "title": "Anrufen",
+            "company": "Beta",
+            "url": "/jobs/2#action-9"
+          }
+        ],
+        "follow_ups": []
+      },
+      "mail": {
+        "to": ["ada@example.org"],
+        "subject": "Heute bei jobklick.it",
+        "text": "Hallo,\n\nheute bei jobklick.it:\n\nHeute fällig:\n- Anrufen (Beta): https://app.example.com/jobs/2#action-9\n\nZu Start: https://app.example.com/\n\nTägliche Zusammenfassung abbestellen (ein Klick, ohne Anmeldung): https://app.example.com/zusammenfassung/abbestellen/NA:1vRvX6:pCq0Wy-NSpOJsYaFhxZ3lcyWYaFgP_jilj1XT24l_p4\n\nDein Team von jobklick.it\n\n",
+        "html": "<!doctype html>\n<html lang=\"de\">\n  <head><meta charset=\"utf-8\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /><title>Heute bei jobklick.it</title></head>\n  <body style=\"margin:0;padding:24px;background:#f4f3ee;color:#111;font-family:Arial,sans-serif;line-height:1.6;\">\n    <div style=\"max-width:560px;margin:0 auto;padding:32px;background:#fff;border:2px solid #111;border-radius:16px;\">\n      <p style=\"font-size:20px;font-weight:bold;margin-top:0;\">jobklick.it</p>\n      \n  <h1 style=\"font-size:22px;\">Heute</h1>\n  \n    <h2 style=\"font-size:16px;\">Heute fällig</h2>\n    <ul style=\"padding-left:20px;\">\n      <li><a href=\"https://app.example.com/jobs/2#action-9\">Anrufen</a>, Beta</li>\n    </ul>\n  \n  \n  <p><a href=\"https://app.example.com/\" style=\"display:inline-block;padding:12px 20px;background:#c6f135;color:#111;border-radius:8px;font-weight:bold;\">Zu Start</a></p>\n  <p style=\"font-size:13px;\"><a href=\"https://app.example.com/zusammenfassung/abbestellen/NA:1vRvX6:pCq0Wy-NSpOJsYaFhxZ3lcyWYaFgP_jilj1XT24l_p4\">Tägliche Zusammenfassung abbestellen</a> (ein Klick, ohne Anmeldung).</p>\n\n      <p style=\"font-size:12px;margin-top:32px;\"><a href=\"https://app.example.com/impressum\">Impressum</a>&emsp;<a href=\"https://app.example.com/datenschutz\">Datenschutz</a></p>\n    </div>\n  </body>\n</html>\n"
+      }
+    },
+    {
+      "case": "follow-ups only",
+      "profileId": 5,
+      "timestamp": 1765040000,
+      "context": {
+        "name": "Bo",
+        "tasks": [],
+        "follow_ups": [
+          {
+            "company": "Firma unbekannt",
+            "title": "",
+            "days": 14,
+            "page_url": "/jobs/3"
+          }
+        ]
+      },
+      "mail": {
+        "to": ["ada@example.org"],
+        "subject": "Heute bei jobklick.it",
+        "text": "Hallo Bo,\n\nheute bei jobklick.it:\n\nNachfassen lohnt sich bei:\n- Firma unbekannt (seit 14 Tagen keine Antwort): https://app.example.com/jobs/3\n\nZu Start: https://app.example.com/\n\nTägliche Zusammenfassung abbestellen (ein Klick, ohne Anmeldung): https://app.example.com/zusammenfassung/abbestellen/NQ:1vRvX6:QaM8yois_vAt8eBjKWpchW-_1H_M3wXC652CSj1H4V8\n\nDein Team von jobklick.it\n\n",
+        "html": "<!doctype html>\n<html lang=\"de\">\n  <head><meta charset=\"utf-8\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /><title>Heute bei jobklick.it</title></head>\n  <body style=\"margin:0;padding:24px;background:#f4f3ee;color:#111;font-family:Arial,sans-serif;line-height:1.6;\">\n    <div style=\"max-width:560px;margin:0 auto;padding:32px;background:#fff;border:2px solid #111;border-radius:16px;\">\n      <p style=\"font-size:20px;font-weight:bold;margin-top:0;\">jobklick.it</p>\n      \n  <h1 style=\"font-size:22px;\">Heute, Bo</h1>\n  \n  \n    <h2 style=\"font-size:16px;\">Nachfassen lohnt sich bei</h2>\n    <ul style=\"padding-left:20px;\">\n      <li><a href=\"https://app.example.com/jobs/3\">Firma unbekannt</a>: seit 14 Tagen keine Antwort</li>\n    </ul>\n  \n  <p><a href=\"https://app.example.com/\" style=\"display:inline-block;padding:12px 20px;background:#c6f135;color:#111;border-radius:8px;font-weight:bold;\">Zu Start</a></p>\n  <p style=\"font-size:13px;\"><a href=\"https://app.example.com/zusammenfassung/abbestellen/NQ:1vRvX6:QaM8yois_vAt8eBjKWpchW-_1H_M3wXC652CSj1H4V8\">Tägliche Zusammenfassung abbestellen</a> (ein Klick, ohne Anmeldung).</p>\n\n      <p style=\"font-size:12px;margin-top:32px;\"><a href=\"https://app.example.com/impressum\">Impressum</a>&emsp;<a href=\"https://app.example.com/datenschutz\">Datenschutz</a></p>\n    </div>\n  </body>\n</html>\n"
+      }
+    }
+  ],
+  "unsubscribe": {
+    "tokens": [
+      {
+        "field": "weekly_email",
+        "salt": "profiles.weekly_unsubscribe",
+        "profileId": 1,
+        "timestamp": 1765040000,
+        "token": "MQ:1vRvX6:PeEnr4A6d-Cu8Ll3Gg3cNgCWVrKVglwMXaFDE2xgMBE",
+        "url": "https://app.example.com/wochenrueckblick/abbestellen/MQ:1vRvX6:PeEnr4A6d-Cu8Ll3Gg3cNgCWVrKVglwMXaFDE2xgMBE"
+      },
+      {
+        "field": "weekly_email",
+        "salt": "profiles.weekly_unsubscribe",
+        "profileId": 7,
+        "timestamp": 1765040061,
+        "token": "Nw:1vRvY5:3W8dPhuw3fagIPK8iNgc9wPYkyD7NCoc1kyOB7R1WT8",
+        "url": "https://app.example.com/wochenrueckblick/abbestellen/Nw:1vRvY5:3W8dPhuw3fagIPK8iNgc9wPYkyD7NCoc1kyOB7R1WT8"
+      },
+      {
+        "field": "weekly_email",
+        "salt": "profiles.weekly_unsubscribe",
+        "profileId": 123456789,
+        "timestamp": 1700000000,
+        "token": "MTIzNDU2Nzg5:1r31eq:H53EFfAC_XMG117U-3EbuKxXhpnsTt1uOozLVG2jQZM",
+        "url": "https://app.example.com/wochenrueckblick/abbestellen/MTIzNDU2Nzg5:1r31eq:H53EFfAC_XMG117U-3EbuKxXhpnsTt1uOozLVG2jQZM"
+      },
+      {
+        "field": "daily_email",
+        "salt": "profiles.daily_unsubscribe",
+        "profileId": 1,
+        "timestamp": 1765040000,
+        "token": "MQ:1vRvX6:gDUz3SVR56pgTRFnvCIshPRiFDooxpmtkgEy4RxJDiQ",
+        "url": "https://app.example.com/zusammenfassung/abbestellen/MQ:1vRvX6:gDUz3SVR56pgTRFnvCIshPRiFDooxpmtkgEy4RxJDiQ"
+      },
+      {
+        "field": "daily_email",
+        "salt": "profiles.daily_unsubscribe",
+        "profileId": 7,
+        "timestamp": 1765040061,
+        "token": "Nw:1vRvY5:reFLdoEegoUegin3NPMGnkE8pt48uf9ycXLDtcyXEZk",
+        "url": "https://app.example.com/zusammenfassung/abbestellen/Nw:1vRvY5:reFLdoEegoUegin3NPMGnkE8pt48uf9ycXLDtcyXEZk"
+      },
+      {
+        "field": "daily_email",
+        "salt": "profiles.daily_unsubscribe",
+        "profileId": 123456789,
+        "timestamp": 1700000000,
+        "token": "MTIzNDU2Nzg5:1r31eq:nh9iHO1Fhj70tmSKWdOZp6Z9N2SQrl8Lgu9MLIVJzrM",
+        "url": "https://app.example.com/zusammenfassung/abbestellen/MTIzNDU2Nzg5:1r31eq:nh9iHO1Fhj70tmSKWdOZp6Z9N2SQrl8Lgu9MLIVJzrM"
+      }
+    ],
+    "invalid": [
+      {
+        "token": "MQ:1vRvX6:PeEnr4A6d-Cu8Ll3Gg3cNgCWVrKVglwMXaFDE2xgxyz",
+        "loads": null
+      },
+      {
+        "token": "Mg:1vRvX6:PeEnr4A6d-Cu8Ll3Gg3cNgCWVrKVglwMXaFDE2xgMBE",
+        "loads": null
+      },
+      {
+        "token": "garbage",
+        "loads": null
+      },
+      {
+        "token": "",
+        "loads": null
+      },
+      {
+        "token": "MQ:1vRvX6:gDUz3SVR56pgTRFnvCIshPRiFDooxpmtkgEy4RxJDiQ",
+        "loads": null
+      },
+      {
+        "token": "MQ:1vRvX6:PeEnr4A6d-Cu8Ll3Gg3cNgCWVrKVglwMXaFDE2xgMBE:x",
+        "loads": null
+      },
+      {
+        "token": "Ijci:1xbchu:Km9sAi7F0P-Gem5yI2m2avjkrWtuLoeGzl0N_gMTdDc",
+        "loads": "7"
+      },
+      {
+        "token": "Wzdd:1xbchu:viYUvsVcr2RSKPC1ge2AioeEr6lTotOf-tB8nnXsTPU",
+        "loads": [7]
+      },
+      {
+        "token": "Nw:1xbchu:KPjjYb1cbPQRkg0E7he0gsL1nXoAarJIq62SXLqBwmQ",
+        "loads": 7
+      }
+    ],
+    "answers": {
+      "weekly_email": {
+        "ok": {
+          "status": 200,
+          "type": "text/plain; charset=utf-8",
+          "body": "Abbestellt. Du bekommst keinen Wochenrückblick mehr."
+        },
+        "bad": {
+          "status": 400,
+          "type": "text/html; charset=utf-8",
+          "body": "Der Link ist ungültig."
+        }
+      },
+      "daily_email": {
+        "ok": {
+          "status": 200,
+          "type": "text/plain; charset=utf-8",
+          "body": "Abbestellt. Du bekommst keine tägliche Zusammenfassung mehr."
+        },
+        "bad": {
+          "status": 400,
+          "type": "text/html; charset=utf-8",
+          "body": "Der Link ist ungültig."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+; DNS-AID records in the jobklick.it zone, live since 2026-12-30. See agent-discovery.md.
+; key65402 = proto, key65409 = well-known (private-use numbers of dns-aid-core); key65280 = our own catalog path key.
+$ORIGIN jobklick.it.
+$TTL 3600
+app IN SVCB 1 . alpn="h2,h3" key65402="mcp" key65409="mcp/server-card.json"
+app IN TXT "proto=mcp" "path=/mcp" "well-known=mcp/server-card.json"
+data IN SVCB 1 . alpn="h2,h3" key65402="mcp" key65409="mcp/server-card.json"
+data IN TXT "proto=mcp" "path=/mcp" "well-known=mcp/server-card.json"
+_mcp._agents IN SVCB 0 app.jobklick.it.
+_index._agents IN SVCB 1 app.jobklick.it. alpn="h2,h3" key65409="ai-catalog.json"
+_index._agents.app IN SVCB 1 app.jobklick.it. alpn="h2" port=443 key65280="/.well-known/ai-catalog.json"

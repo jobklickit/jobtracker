@@ -1,0 +1,82 @@
+/* The map: Leaflet's own CSS comes with the JobMap
+   component; these are the app's rules on top. */
+.map {
+  height: 380px;
+  border: var(--border) solid var(--edge);
+  border-radius: var(--radius);
+  z-index: 0; /* keep Leaflet's panes under menus and toasts */
+}
+.leaflet-marker-icon.map-home {
+  /* Leaflet's CSS sets markers to display: block; the extra class wins so the house is centred. */
+  display: grid;
+  place-items: center;
+  background: #000; /* the map tiles stay light in both themes */
+  color: var(--marker);
+  border: 2px solid var(--marker);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #000;
+}
+.map-home svg {
+  display: block;
+  width: var(--icon);
+  height: var(--icon);
+}
+.leaflet-container {
+  font: inherit;
+}
+.leaflet-popup-content {
+  margin: var(--space-3) var(--space-3);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.map-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-half);
+  margin-top: var(--space-2);
+  font-weight: 700;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--paper);
+  color: var(--ink);
+}
+.leaflet-container a {
+  color: var(--ink);
+}
+
+/* The Details card's small map under "Anfahrt". */
+.commute-map .map {
+  height: 150px;
+  border: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+/* OSM tiles only come light: inverted and turned back to their hues they read as a dark map, not a bright hole. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .map .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9);
+  }
+  :root:not([data-theme="light"]) .map .leaflet-bar a,
+  :root:not([data-theme="light"]) .map .leaflet-control-attribution {
+    background: var(--field);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  :root:not([data-theme="light"]) .map .leaflet-control-attribution a {
+    color: var(--grey);
+  }
+}
+:root[data-theme="dark"] .map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9);
+}
+:root[data-theme="dark"] .map .leaflet-bar a,
+:root[data-theme="dark"] .map .leaflet-control-attribution {
+  background: var(--field);
+  color: var(--ink);
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .map .leaflet-control-attribution a {
+  color: var(--grey);
+}

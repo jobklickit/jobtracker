@@ -1,0 +1,33 @@
+{
+  "_comment": "Recorded with the key derivation of ai/crypto.ts and Python's cryptography Fernet: tokens built with fixed time and IV; key = urlsafe_b64(sha256('llm-api-key:' + secret)).",
+  "cases": [
+    {
+      "secret": "dev-insecure-key",
+      "plaintext": "sk-1",
+      "time": 1700000000,
+      "iv": "000102030405060708090a0b0c0d0e0f",
+      "token": "gAAAAABlU_EAAAECAwQFBgcICQoLDA0OD7cWo3IrnklIsDg4T-nqInEtnox_HCI5EJB2ZOId91eqH7-xo6k9OMIj9pYoqDZo-w=="
+    },
+    {
+      "secret": "96rXkpAsM6RB6JSSyDRfRySi4kczs0QHd34HPyF32B8m",
+      "plaintext": "sk-ant-api03-ÄÖÜ-ß-🙂",
+      "time": 1765000000,
+      "iv": "07070707070707070707070707070707",
+      "token": "gAAAAABpM8NABwcHBwcHBwcHBwcHBwcHBwOCDxxRjt_1DICO9XvAJi5in-mBcYGPwlmOpZpOq3CjCSuao2M4gyWsNrt53nNPErOBYpwbyKBSUYOBjemrYwE="
+    },
+    {
+      "secret": "a-much-longer-secret-key-used-in-production-0123456789",
+      "plaintext": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "time": 1800000000,
+      "iv": "6465666768696a6b6c6d6e6f70717273",
+      "token": "gAAAAABrSdIAZGVmZ2hpamtsbW5vcHFyc5Sv_cTpJS7azc80iLTqnUGl09owMAq2W59REQSxcb738rTpZ2lbQTfk0qalqT_-b9XA-4IgSfmCbBIZybGsDoA2EXmet1Cpf0zRdIWpuzHWJN3hnRUBUbHN1NrrDs_vqkkn5BI2npJRMtl9Onor2wTv22kyu_kLFc3S34cII79t_Dsxx-VGSUlFWUvTPgeW-UmJtQbVQLvXWO6FB6ZW6dvWm4jtsEf1-yQhV_Xmi4sPMRRSwouJ7Z2mm6giu45zQLTtYVBmHWrms0WWClfM-L1FaxXOVS4l_reJdUyGOIV7Hqwyq-inEAghiauknjBwMEtCat4nzYrmnYtl1CG3vuSaikWifxdWLL8S5UAV6VBzckYLSEzQdFqsqNMhGY-sgwMFCaNP2lkXUT7gZp-r5sBEMohXxBc3bnD_7DVUh7eydVBEonw5ldxfrhV_zyFJxopu8X0x4A7a0aBRPB9se7XUl-Nv7_Z0tZTHfdRg0UE6z0esUu9wCES81g6HoYlRYV0pkagPSlUbc4V8sL0WakBPl_eh9iGX2p5lje1JeGJ27IEHFMZVnFvJ6DYCEeHNU9Fn7ojnmCShoy-F18p0R0mAJoQ_PxqQc51j2einvY8uWPve1I8cawOR-AKW1a1CnMaHJ_nTKlXO384Gci95rFJYW0v2vv9mBM5D8YFIbsYEayDL6zkfgu1BX1Z4dOs5o7G9ZcUJROpSUBQU7GTcBZ9-oOE4IEmfimca1zbJjJN-YZaBAlMrxIpX74oYGjbOz5HiUIgifmBTbacMZxedi7fuTBwGL-jzB77Yo_QbcQGqnSTeCXmtUvuruUa546it_v5b0SNvtjyLELfkW_c5pWiNI2Ce6qmuxoKp5TB-FZKAl0A7VAsGaGTHmPJO6nc5gc0t8-knfJm6DauFjcdQWklbpASLBXiGSRlYmRzMnxSRaq0NstDT44F8yhflnvtnLWD2F3ppZau4sPSDUvXe-H-GIzJipOVIGso3QPupI80K2BVo-Srz8a_1OHmFq6iIdFtfHdaqC7xTu2Zo7Gbnw6eksNVZdjDEwExbTFLPx4a8oq-YoQ4BzJwQfGBIgYHif7OAwneFQwpxFpIxWhx0W2TiGXmySE4s5WdsCv1afgFULfBlpLMGk2IXdwu85wKxkUgssiPlQzqUVyhGQlRtdWTjdtxumNBUSfYdEmiAsbeaoUHWlxY1KQDBiZ5ttWLbe2sCoF9gqxAlV391VoQaGHXOjCGOKWrVfV_oDgIFXpCPJ9PDyAPehB0j_oT0A0hqxC6g0k1oN3uSfWkG7ZX2IW4chYZIztbQBshjpebcXMb4FXJFnvE4cwfkqgYH6NeKRT7K2bhTjhGJHH6sevG7hssOTFNDCLh9WjuxMqT-2Evi"
+    },
+    {
+      "secret": "short",
+      "plaintext": "",
+      "time": 1700000000,
+      "iv": "00000000000000000000000000000000",
+      "token": ""
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "source": "Recorded on 2026-12-10.",
+  "cases": [
+    {
+      "name": "main region",
+      "html": "<html><head><title>Backend-Entwickler | Erbe GmbH</title></head><body><nav>Menü<a>Jobs</a></nav><main><h1>Backend-Entwickler</h1><p>Wir   suchen&nbsp;dich.</p><div>Unbefristet, Vollzeit</div><footer>Impressum</footer></main><footer>Kontakt</footer></body></html>",
+      "capture": {
+        "source_url": "https://example.com/job",
+        "page_title": "Backend-Entwickler | Erbe GmbH",
+        "text": "Backend-Entwickler\nWir suchen dich.\nUnbefristet, Vollzeit",
+        "structured_data": null
+      },
+      "parsed": {
+        "title": "Backend-Entwickler",
+        "company": "",
+        "location": "",
+        "description": "<p>Backend-Entwickler<br>Wir suchen dich.<br>Unbefristet, Vollzeit</p>",
+        "employment_type": "",
+        "remote_type": "",
+        "salary_min": null,
+        "salary_max": null,
+        "salary_currency": "",
+        "analysis_data": {
+          "source": "page-title",
+          "description_source": "page-text",
+          "date_posted": null,
+          "valid_through": null,
+          "contract_term": "Unbefristet"
+        }
+      }
+    },
+    {
+      "name": "no main",
+      "html": "<title>Job - Firma</title><svg><title>Icon</title></svg><div>Zeile 1<br>Zeile 2</div><script>var x=1</script><style>p{}</style><noscript>JS an</noscript><template><p>t</p></template><p>Ende &amp; aus</p>",
+      "capture": {
+        "source_url": "https://example.com/job",
+        "page_title": "Job - Firma",
+        "text": "Zeile 1\nZeile 2\nEnde & aus",
+        "structured_data": null
+      },
+      "parsed": {
+        "title": "Job",
+        "company": "",
+        "location": "",
+        "description": "<p>Zeile 1<br>Zeile 2<br>Ende &amp; aus</p>",
+        "employment_type": "",
+        "remote_type": "",
+        "salary_min": null,
+        "salary_max": null,
+        "salary_currency": "",
+        "analysis_data": {
+          "source": "page-title",
+          "description_source": "page-text",
+          "date_posted": null,
+          "valid_through": null,
+          "contract_term": ""
+        }
+      }
+    },
+    {
+      "name": "role main and json-ld",
+      "html": "<html><head><title>Ignored</title><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"JobPosting\", \"title\": \"Backend-Entwickler (m/w/d)\", \"hiringOrganization\": {\"@type\": \"Organization\", \"name\": \"Erbe &amp; S\\u00f6hne GmbH\"}, \"jobLocation\": [{\"@type\": \"Place\", \"address\": {\"addressLocality\": \"T&#252;bingen\", \"addressCountry\": \"DE\"}}, {\"address\": {\"addressLocality\": \"Berlin\", \"addressCountry\": {\"name\": \"Deutschland\"}}}], \"description\": \"<p>Wir suchen dich.</p><ul><li>Python</li></ul><p>Die Stelle ist befristet auf 24 Monate.</p>\", \"employmentType\": [\"FULL_TIME\", \"1\", \"part_time\"], \"baseSalary\": {\"currency\": \"EUR\", \"value\": {\"minValue\": \"55000\", \"maxValue\": 70000}}, \"datePosted\": \"2026-11-01\", \"validThrough\": \"2026-12-31T23:59\", \"skills\": [\"Python\", \"<b>SQL</b>\"], \"qualifications\": \"Studium der Informatik\", \"experienceRequirements\": {\"name\": \"3 Jahre Erfahrung\"}, \"jobLocationType\": \"TELECOMMUTE\"}</script><script type='application/ld+json'>{bad json}</script></head><body><div role='main'><p>Text</p></div></body></html>",
+      "capture": {
+        "source_url": "https://example.com/job",
+        "page_title": "Ignored",
+        "text": "Text",
+        "structured_data": [
+          {
+            "@context": "https://schema.org",
+            "@type": "JobPosting",
+            "title": "Backend-Entwickler (m/w/d)",
+            "hiringOrganization": {
+              "@type": "Organization",
+              "name": "Erbe &amp; Söhne GmbH"
+            },
+            "jobLocation": [
+              {
+                "@type": "Place",
+                "address": {
+                  "addressLocality": "T&#252;bingen",
+                  "addressCountry": "DE"
+                }
+              },
+              {
+                "address": {
+                  "addressLocality": "Berlin",
+                  "addressCountry": {
+                    "name": "Deutschland"
+                  }
+                }
+              }
+            ],
+            "description": "<p>Wir suchen dich.</p><ul><li>Python</li></ul><p>Die Stelle ist befristet auf 24 Monate.</p>",
+            "employmentType": ["FULL_TIME", "1", "part_time"],
+            "baseSalary": {
+              "currency": "EUR",
+              "value": {
+                "minValue": "55000",
+                "maxValue": 70000
+              }
+            },
+            "datePosted": "2026-11-01",
+            "validThrough": "2026-12-31T23:59",
+            "skills": ["Python", "<b>SQL</b>"],
+            "qualifications": "Studium der Informatik",
+            "experienceRequirements": {
+              "name": "3 Jahre Erfahrung"
+            },
+            "jobLocationType": "TELECOMMUTE"
+          }
+        ]
+      },
+      "parsed": {
+        "title": "Backend-Entwickler (m/w/d)",
+        "company": "Erbe & Söhne GmbH",
+        "location": "Tübingen, DE; Berlin, Deutschland",
+        "description": "<p>Wir suchen dich.</p><ul><li>Python</li></ul><p>Die Stelle ist befristet auf 24 Monate.</p>",
+        "employment_type": "FULL_TIME, PART_TIME",
+        "remote_type": "remote",
+        "salary_min": 55000.0,
+        "salary_max": 70000.0,
+        "salary_currency": "EUR",
+        "analysis_data": {
+          "source": "json-ld",
+          "description_source": "json-ld",
+          "date_posted": "2026-11-01",
+          "valid_through": "2026-12-31T23:59",
+          "contract_term": "Befristet, 24 Monate",
+          "required_skills": [
+            {
+              "name": "Python",
+              "category": "expertise"
+            },
+            {
+              "name": "SQL",
+              "category": "expertise"
+            },
+            {
+              "name": "Studium der Informatik",
+              "category": "education"
+            },
+            {
+              "name": "3 Jahre Erfahrung",
+              "category": "experience"
+            }
+          ],
+          "optional_skills": []
+        }
+      }
+    },
+    {
+      "name": "graph",
+      "html": "<title>Graph</title><script type=\"application/ld+json\">{\"@graph\": [{\"@type\": \"WebPage\"}, {\"@type\": [\"Thing\", \"JobPosting\"], \"title\": \"Data Engineer\", \"description\": \"&lt;p&gt;Encoded&lt;/p&gt;\", \"employmentType\": \"CONTRACTOR, TEMPORARY\", \"baseSalary\": {\"currency\": \"EURO\", \"value\": 4000}}]}</script><p>Body text befristet: 1 Jahr</p>",
+      "capture": {
+        "source_url": "https://example.com/job",
+        "page_title": "Graph",
+        "text": "Body text befristet: 1 Jahr",
+        "structured_data": [
+          {
+            "@graph": [
+              {
+                "@type": "WebPage"
+              },
+              {
+                "@type": ["Thing", "JobPosting"],
+                "title": "Data Engineer",
+                "description": "&lt;p&gt;Encoded&lt;/p&gt;",
+                "employmentType": "CONTRACTOR, TEMPORARY",
+                "baseSalary": {
+                  "currency": "EURO",
+                  "value": 4000
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "parsed": {
+        "title": "Data Engineer",
+        "company": "",
+        "location": "",
+        "description": "<p>Encoded</p>",
+        "employment_type": "CONTRACTOR, TEMPORARY",
+        "remote_type": "",
+        "salary_min": 4000.0,
+        "salary_max": 4000.0,
+        "salary_currency": "EUR",
+        "analysis_data": {
+          "source": "json-ld",
+          "description_source": "json-ld",
+          "date_posted": null,
+          "valid_through": null,
+          "contract_term": "Befristet, 1 Jahr"
+        }
+      }
+    },
+    {
+      "name": "empty description",
+      "html": "<title>Stelle – Firma</title><script type=\"application/ld+json\">{\"@type\": \"JobPosting\", \"title\": \"QA\", \"description\": \"<p> </p>\", \"hiringOrganization\": \"Plain Org\"}</script><p>Absatz eins\nzwei</p><p></p><p>Absatz drei</p>",
+      "capture": {
+        "source_url": "https://example.com/job",
+        "page_title": "Stelle – Firma",
+        "text": "Absatz eins\nzwei\nAbsatz drei",
+        "structured_data": [
+          {
+            "@type": "JobPosting",
+            "title": "QA",
+            "description": "<p> </p>",
+            "hiringOrganization": "Plain Org"
+          }
+        ]
+      },
+      "parsed": {
+        "title": "QA",
+        "company": "Plain Org",
+        "location": "",
+        "description": "<p>Absatz eins<br>zwei<br>Absatz drei</p>",
+        "employment_type": "",
+        "remote_type": "",
+        "salary_min": null,
+        "salary_max": null,
+        "salary_currency": "",
+        "analysis_data": {
+          "source": "json-ld",
+          "description_source": "page-text",
+          "date_posted": null,
+          "valid_through": null,
+          "contract_term": ""
+        }
+      }
+    },
+    {
+      "name": "only json-ld",
+      "html": "<html><head><script type=\"application/ld+json\">[{\"@type\": \"Organization\"}, {\"@context\": \"https://schema.org\", \"@type\": \"JobPosting\", \"title\": \"Backend-Entwickler (m/w/d)\", \"hiringOrganization\": {\"@type\": \"Organization\", \"name\": \"Erbe &amp; S\\u00f6hne GmbH\"}, \"jobLocation\": [{\"@type\": \"Place\", \"address\": {\"addressLocality\": \"T&#252;bingen\", \"addressCountry\": \"DE\"}}, {\"address\": {\"addressLocality\": \"Berlin\", \"addressCountry\": {\"name\": \"Deutschland\"}}}], \"description\": \"<p>Wir suchen dich.</p><ul><li>Python</li></ul><p>Die Stelle ist befristet auf 24 Monate.</p>\", \"employmentType\": [\"FULL_TIME\", \"1\", \"part_time\"], \"baseSalary\": {\"currency\": \"EUR\", \"value\": {\"minValue\": \"55000\", \"maxValue\": 70000}}, \"datePosted\": \"2026-11-01\", \"validThrough\": \"2026-12-31T23:59\", \"skills\": [\"Python\", \"<b>SQL</b>\"], \"qualifications\": \"Studium der Informatik\", \"experienceRequirements\": {\"name\": \"3 Jahre Erfahrung\"}, \"jobLocationType\": \"TELECOMMUTE\"}]</script></head><body><script>x</script></body></html>",
+      "capture": {
+        "source_url": "https://example.com/job",
+        "page_title": "",
+        "text": "",
+        "structured_data": [
+          [
+            {
+              "@type": "Organization"
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "JobPosting",
+              "title": "Backend-Entwickler (m/w/d)",
+              "hiringOrganization": {
+                "@type": "Organization",
+                "name": "Erbe &amp; Söhne GmbH"
+              },
+              "jobLocation": [
+                {
+                  "@type": "Place",
+                  "address": {
+                    "addressLocality": "T&#252;bingen",
+                    "addressCountry": "DE"
+                  }
+                },
+                {
+                  "address": {
+                    "addressLocality": "Berlin",
+                    "addressCountry": {
+                      "name": "Deutschland"
+                    }
+                  }
+                }
+              ],
+              "description": "<p>Wir suchen dich.</p><ul><li>Python</li></ul><p>Die Stelle ist befristet auf 24 Monate.</p>",
+              "employmentType": ["FULL_TIME", "1", "part_time"],
+              "baseSalary": {
+                "currency": "EUR",
+                "value": {
+                  "minValue": "55000",
+                  "maxValue": 70000
+                }
+              },
+              "datePosted": "2026-11-01",
+              "validThrough": "2026-12-31T23:59",
+              "skills": ["Python", "<b>SQL</b>"],
+              "qualifications": "Studium der Informatik",
+              "experienceRequirements": {
+                "name": "3 Jahre Erfahrung"
+              },
+              "jobLocationType": "TELECOMMUTE"
+            }
+          ]
+        ]
+      },
+      "parsed": {
+        "title": "Backend-Entwickler (m/w/d)",
+        "company": "Erbe & Söhne GmbH",
+        "location": "Tübingen, DE; Berlin, Deutschland",
+        "description": "<p>Wir suchen dich.</p><ul><li>Python</li></ul><p>Die Stelle ist befristet auf 24 Monate.</p>",
+        "employment_type": "FULL_TIME, PART_TIME",
+        "remote_type": "remote",
+        "salary_min": 55000.0,
+        "salary_max": 70000.0,
+        "salary_currency": "EUR",
+        "analysis_data": {
+          "source": "json-ld",
+          "description_source": "json-ld",
+          "date_posted": "2026-11-01",
+          "valid_through": "2026-12-31T23:59",
+          "contract_term": "Befristet, 24 Monate",
+          "required_skills": [
+            {
+              "name": "Python",
+              "category": "expertise"
+            },
+            {
+              "name": "SQL",
+              "category": "expertise"
+            },
+            {
+              "name": "Studium der Informatik",
+              "category": "education"
+            },
+            {
+              "name": "3 Jahre Erfahrung",
+              "category": "experience"
+            }
+          ],
+          "optional_skills": []
+        }
+      }
+    },
+    {
+      "name": "title in nested svg only",
+      "html": "<svg><title>Erbe GmbH</title></svg><title>Jobs bei Erbe</title><main><nav>skip</nav><p>Inhalt</p></main>",
+      "capture": {
+        "source_url": "https://example.com/job",
+        "page_title": "Jobs bei Erbe",
+        "text": "Inhalt",
+        "structured_data": null
+      },
+      "parsed": {
+        "title": "Jobs bei Erbe",
+        "company": "",
+        "location": "",
+        "description": "<p>Inhalt</p>",
+        "employment_type": "",
+        "remote_type": "",
+        "salary_min": null,
+        "salary_max": null,
+        "salary_currency": "",
+        "analysis_data": {
+          "source": "page-title",
+          "description_source": "page-text",
+          "date_posted": null,
+          "valid_through": null,
+          "contract_term": ""
+        }
+      }
+    },
+    {
+      "name": "unreadable",
+      "html": "<script>1</script><p>  </p>",
+      "error": "Die Seite enthält keinen lesbaren Anzeigentext. Bitte den Text einfügen."
+    }
+  ],
+  "contract_terms": [
+    ["Die Stelle ist befristet auf 24 Monate.", "Befristet, 24 Monate"],
+    ["Befristung zunächst für 2 Jahre", "Befristet, 2 Jahre"],
+    ["befristet: 1 Jahr", "Befristet, 1 Jahr"],
+    ["Befristet von 18 monaten", "Befristet, 18 Monate"],
+    ["Wir bieten eine unbefristete Anstellung", "Unbefristet"],
+    ["nichts dazu", ""],
+    ["Unbefristet.", "Unbefristet"]
+  ]
+}

@@ -1,0 +1,98 @@
+# Production stack, on its own (not on top of compose.yaml). ../deploy copies it to the server as docker-compose.yml,
+# with deploy/Caddyfile and the built help pages next to it. See docs/deploy.md.
+x-app: &app
+  image: jobtracker-next
+  restart: unless-stopped
+  logging:
+    driver: journald
+  env_file: .env
+  environment:
+    NODE_ENV: production
+    APP_SECRET_KEY: ${APP_SECRET_KEY:?set APP_SECRET_KEY}
+    APP_HTTPS: "1"
+    APP_DEBUG: "0"
+    APP_SITE_URL: https://${DOMAIN:-localhost}
+    ORIGIN: https://${DOMAIN:-localhost}
+    HOST: 0.0.0.0
+    PORT: "3000"
+    POSTGRES_HOST: db
+    POSTGRES_PORT: "5432"
+    POSTGRES_USER: jobtracker
+    POSTGRES_DB: jobtracker
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    UPLOADS_DIR: /app/uploads
+  volumes:
+    - uploads_next:/app/uploads
+
+x-logging: &logging
+  logging:
+    driver: journald
+
+services:
+  # The only public entry: HTTPS with automatic certificates, size and time limits (see Caddyfile).
+  caddy:
+    image: caddy:2-alpine
+    <<: *logging
+    restart: unless-stopped
+    # Host network instead of published ports: Docker's port publishing bypasses the ufw firewall, which only lets
+    # Cloudflare reach ports 80 and 443 (../deploy/site.yml).
+    network_mode: host
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+      SITE_DOMAIN: ${SITE_DOMAIN:-site.localhost}
+      DATA_DOMAIN: ${DATA_DOMAIN:-data.localhost}
+      AGENT_DOMAIN: ${AGENT_DOMAIN:-agent.localhost}
+      PORT: ${PORT:-8000}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-private_ranges}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./docs:/srv/docs:ro
+      - caddy_data:/data
+    depends_on:
+      - web
+    mem_limit: 128m
+
+  db:
+    image: postgres:19-alpine
+    <<: *logging
+    restart: unless-stopped
+    command: postgres -c shared_buffers=128MB -c max_connections=40 -c work_mem=4MB -c maintenance_work_mem=64MB
+    mem_limit: 512m
+    environment:
+      POSTGRES_DB: jobtracker
+      POSTGRES_USER: jobtracker
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata_next:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jobtracker -d jobtracker"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    <<: *app
+    command: ["sh", "-ec", "bun scripts/migrate.ts && exec bun build/index.js"]
+    ports:
+      - "127.0.0.1:${PORT:-8000}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bun", "-e", "if (!(await fetch('http://127.0.0.1:3000/health')).ok) process.exit(1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+  worker:
+    <<: *app
+    command: ["bun", "src/worker.ts"]
+    depends_on:
+      web:
+        condition: service_healthy
+
+volumes:
+  pgdata_next:
+  uploads_next:
+  caddy_data:

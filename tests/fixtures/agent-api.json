@@ -1,0 +1,788 @@
+{
+  "source": "Recorded with AGENT_SECRET='agent-secret'.",
+  "cases": [
+    {
+      "name": "context: wrong secret",
+      "method": "GET",
+      "path": "/api/v1/agent/context?owner=1",
+      "body": null,
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer wrong"
+      },
+      "status": 401,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "WWW-Authenticate": "Bearer",
+        "Allow": "GET, HEAD, OPTIONS"
+      },
+      "response": "{\"detail\":\"Falsche Anmeldedaten.\"}"
+    },
+    {
+      "name": "context: no header",
+      "method": "GET",
+      "path": "/api/v1/agent/context?owner=1",
+      "body": null,
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {},
+      "status": 401,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "WWW-Authenticate": "Bearer",
+        "Allow": "GET, HEAD, OPTIONS"
+      },
+      "response": "{\"detail\":\"Falsche Anmeldedaten.\"}"
+    },
+    {
+      "name": "context: token without Bearer",
+      "method": "GET",
+      "path": "/api/v1/agent/context?owner=1",
+      "body": null,
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "agent-secret"
+      },
+      "status": 200,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "GET, HEAD, OPTIONS"
+      },
+      "response": "{\"ai_matching\":true,\"excluded_terms\":[],\"material\":{\"city\":\"\"},\"not_wanted\":\"\",\"liked\":[],\"disliked\":[]}"
+    },
+    {
+      "name": "context: unknown owner",
+      "method": "GET",
+      "path": "/api/v1/agent/context?owner=999",
+      "body": null,
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 404,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "GET, HEAD, OPTIONS"
+      },
+      "response": "{\"detail\":\"Unknown owner\"}"
+    },
+    {
+      "name": "context: inactive owner",
+      "method": "GET",
+      "path": "/api/v1/agent/context?owner=2",
+      "body": null,
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 404,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "GET, HEAD, OPTIONS"
+      },
+      "response": "{\"detail\":\"Unknown owner\"}"
+    },
+    {
+      "name": "context: owner not a number",
+      "method": "GET",
+      "path": "/api/v1/agent/context?owner=1a",
+      "body": null,
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 404,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "GET, HEAD, OPTIONS"
+      },
+      "response": "{\"detail\":\"Unknown owner\"}"
+    },
+    {
+      "name": "context: no owner",
+      "method": "GET",
+      "path": "/api/v1/agent/context",
+      "body": null,
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 404,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "GET, HEAD, OPTIONS"
+      },
+      "response": "{\"detail\":\"Unknown owner\"}"
+    },
+    {
+      "name": "context: legacy /api path",
+      "method": "GET",
+      "path": "/api/agent/context?owner=999",
+      "body": null,
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 404,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "GET, HEAD, OPTIONS"
+      },
+      "response": "{\"detail\":\"Unknown owner\"}"
+    },
+    {
+      "name": "context: no AI consent",
+      "method": "GET",
+      "path": "/api/v1/agent/context?owner=1",
+      "body": null,
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 200,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "GET, HEAD, OPTIONS"
+      },
+      "response": "{\"ai_matching\":false,\"excluded_terms\":[\"Consulting\",\"Consultant\",\"Consultants\",\"Beratung\",\"Berater\",\"Beraterin\",\"Vertrieb\"]}"
+    },
+    {
+      "name": "context: with material",
+      "method": "GET",
+      "path": "/api/v1/agent/context?owner=1",
+      "body": null,
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 200,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "GET, HEAD, OPTIONS"
+      },
+      "response": "{\"ai_matching\":true,\"excluded_terms\":[\"Consulting\",\"Consultant\",\"Consultants\",\"Beratung\",\"Berater\",\"Beraterin\",\"Vertrieb\"],\"material\":{\"skills\":\"Python, SQL\",\"experience-2\":\"Praktikum, Beta (04/2025 bis heute):\",\"experience-1\":\"Werkstudent, ACME (03/2024 bis 02/2025): Daten aufbereitet\",\"education-2\":\"Schule: Abitur\",\"education-1\":\"B.Sc. Informatik, Uni Köln\",\"wanted-job-types\":\"Werkstudent\",\"wanted-fields\":\"Data Science\",\"avoid\":\"Consulting, Vertrieb\",\"max-commute\":\"45 Minuten (ÖPNV)\",\"radius\":\"30 km um Köln\",\"work-mode\":\"Hybrid bevorzugt\",\"search-notes\":\"Gern  mit\\nTeam\",\"city\":\"Köln\"},\"not_wanted\":\"- Berater (ACME, Berlin): Consulting\\n- Senior Dev (ACME, Berlin): zu senior\",\"liked\":[\"Data Analyst\",\"Werkstudent Python\",\"Auch gut\",\"Gut\"],\"disliked\":[\"Schlecht\"]}"
+    },
+    {
+      "name": "context: owner in a POST body is not read for GET",
+      "method": "GET",
+      "path": "/api/v1/agent/context?owner=1&x=1",
+      "body": null,
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 200,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "GET, HEAD, OPTIONS"
+      },
+      "response": "{\"ai_matching\":true,\"excluded_terms\":[\"Consulting\",\"Consultant\",\"Consultants\",\"Beratung\",\"Berater\",\"Beraterin\",\"Vertrieb\"],\"material\":{\"skills\":\"Python, SQL\",\"experience-2\":\"Praktikum, Beta (04/2025 bis heute):\",\"experience-1\":\"Werkstudent, ACME (03/2024 bis 02/2025): Daten aufbereitet\",\"education-2\":\"Schule: Abitur\",\"education-1\":\"B.Sc. Informatik, Uni Köln\",\"wanted-job-types\":\"Werkstudent\",\"wanted-fields\":\"Data Science\",\"avoid\":\"Consulting, Vertrieb\",\"max-commute\":\"45 Minuten (ÖPNV)\",\"radius\":\"30 km um Köln\",\"work-mode\":\"Hybrid bevorzugt\",\"search-notes\":\"Gern  mit\\nTeam\",\"city\":\"Köln\"},\"not_wanted\":\"- Berater (ACME, Berlin): Consulting\\n- Senior Dev (ACME, Berlin): zu senior\",\"liked\":[\"Data Analyst\",\"Werkstudent Python\",\"Auch gut\",\"Gut\"],\"disliked\":[\"Schlecht\"]}"
+    },
+    {
+      "name": "hits: wrong secret",
+      "method": "POST",
+      "path": "/api/v1/agent/hits",
+      "body": {
+        "owner": "1",
+        "watch_id": 4,
+        "hits": []
+      },
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer wrong"
+      },
+      "status": 401,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "WWW-Authenticate": "Bearer",
+        "Allow": "POST, OPTIONS"
+      },
+      "response": "{\"detail\":\"Falsche Anmeldedaten.\"}"
+    },
+    {
+      "name": "hits: unknown owner",
+      "method": "POST",
+      "path": "/api/v1/agent/hits",
+      "body": {
+        "owner": "999",
+        "watch_id": 4,
+        "hits": []
+      },
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 404,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "POST, OPTIONS"
+      },
+      "response": "{\"detail\":\"Unknown owner\"}"
+    },
+    {
+      "name": "hits: owner as a number",
+      "method": "POST",
+      "path": "/api/v1/agent/hits",
+      "body": {
+        "owner": 1,
+        "watch_id": 4,
+        "hits": []
+      },
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 200,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "POST, OPTIONS"
+      },
+      "response": "{\"created\":0}"
+    },
+    {
+      "name": "hits: owner in the query",
+      "method": "POST",
+      "path": "/api/v1/agent/hits?owner=1",
+      "body": {
+        "watch_id": 4,
+        "hits": []
+      },
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 200,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "POST, OPTIONS"
+      },
+      "response": "{\"created\":0}"
+    },
+    {
+      "name": "hits: not a list",
+      "method": "POST",
+      "path": "/api/v1/agent/hits",
+      "body": {
+        "owner": "1",
+        "watch_id": 4,
+        "hits": {
+          "a": 1
+        }
+      },
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 400,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "POST, OPTIONS"
+      },
+      "response": "{\"detail\":\"hits: list of jobdata results expected\"}"
+    },
+    {
+      "name": "hits: missing",
+      "method": "POST",
+      "path": "/api/v1/agent/hits",
+      "body": {
+        "owner": "1",
+        "watch_id": 4
+      },
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 400,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "POST, OPTIONS"
+      },
+      "response": "{\"detail\":\"hits: list of jobdata results expected\"}"
+    },
+    {
+      "name": "hits: list of non-objects",
+      "method": "POST",
+      "path": "/api/v1/agent/hits",
+      "body": {
+        "owner": "1",
+        "hits": [1]
+      },
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 400,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "POST, OPTIONS"
+      },
+      "response": "{\"detail\":\"hits: list of jobdata results expected\"}"
+    },
+    {
+      "name": "hits: a hit without title",
+      "method": "POST",
+      "path": "/api/v1/agent/hits",
+      "body": {
+        "owner": "1",
+        "watch_id": 4,
+        "hits": [
+          {
+            "id": "00000000-0000-0000-0000-000000000101",
+            "title": "Job 1",
+            "company_name": "ACME",
+            "location_text": "Berlin",
+            "canonical_url": "https://hits.example/1",
+            "snippet": "…"
+          },
+          {
+            "id": "00000000-0000-0000-0000-000000000102",
+            "company_name": "ACME",
+            "location_text": "Berlin",
+            "canonical_url": "https://hits.example/2",
+            "snippet": "…"
+          }
+        ]
+      },
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 400,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "POST, OPTIONS"
+      },
+      "response": "{\"detail\":\"hits: list of jobdata results expected\"}"
+    },
+    {
+      "name": "hits: a bad id",
+      "method": "POST",
+      "path": "/api/v1/agent/hits",
+      "body": {
+        "owner": "1",
+        "watch_id": 4,
+        "hits": [
+          {
+            "id": "x",
+            "title": "Job 3",
+            "company_name": "ACME",
+            "location_text": "Berlin",
+            "canonical_url": "https://hits.example/3",
+            "snippet": "…"
+          }
+        ]
+      },
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 400,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "POST, OPTIONS"
+      },
+      "response": "{\"detail\":\"hits: list of jobdata results expected\"}"
+    },
+    {
+      "name": "hits: a bad salary",
+      "method": "POST",
+      "path": "/api/v1/agent/hits",
+      "body": {
+        "owner": "1",
+        "watch_id": 4,
+        "hits": [
+          {
+            "id": "00000000-0000-0000-0000-000000000103",
+            "title": "Job 3",
+            "company_name": "ACME",
+            "location_text": "Berlin",
+            "canonical_url": "https://hits.example/3",
+            "snippet": "…",
+            "salary_min": "viel"
+          }
+        ]
+      },
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 400,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "POST, OPTIONS"
+      },
+      "response": "{\"detail\":\"hits: list of jobdata results expected\"}"
+    },
+    {
+      "name": "hits: a bad posted_at",
+      "method": "POST",
+      "path": "/api/v1/agent/hits",
+      "body": {
+        "owner": "1",
+        "watch_id": 4,
+        "hits": [
+          {
+            "id": "00000000-0000-0000-0000-000000000103",
+            "title": "Job 3",
+            "company_name": "ACME",
+            "location_text": "Berlin",
+            "canonical_url": "https://hits.example/3",
+            "snippet": "…",
+            "posted_at": "gestern"
+          }
+        ]
+      },
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 400,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "POST, OPTIONS"
+      },
+      "response": "{\"detail\":\"hits: list of jobdata results expected\"}"
+    },
+    {
+      "name": "hits: stored",
+      "method": "POST",
+      "path": "/api/v1/agent/hits",
+      "body": {
+        "owner": "1",
+        "watch_id": 4,
+        "hits": [
+          {
+            "id": "00000000-0000-0000-0000-000000000101",
+            "title": "Job 1",
+            "company_name": "ACME",
+            "location_text": "Berlin",
+            "canonical_url": "https://hits.example/1",
+            "snippet": "…",
+            "fit_reason": "Python und Werkstudent, wie gewünscht.",
+            "posted_at": "2026-11-30T08:00:00Z",
+            "salary_min": 45000,
+            "salary_max": 60000,
+            "salary_currency": "EUR",
+            "salary_period": "year",
+            "remote_type": "hybrid",
+            "employment_type": ["full_time"],
+            "offer_type": "werkstudent",
+            "entry_level": true
+          },
+          {
+            "id": "00000000-0000-0000-0000-000000000102",
+            "title": "Job 2",
+            "company_name": "ACME",
+            "location_text": "Berlin",
+            "canonical_url": "javascript:alert(1)",
+            "snippet": "…"
+          },
+          {
+            "id": "00000000-0000-0000-0000-000000000103",
+            "title": "Job 3",
+            "company_name": "ACME",
+            "location_text": "Berlin",
+            "canonical_url": "https://jobs.example/1",
+            "snippet": "…"
+          },
+          {
+            "id": "00000000-0000-0000-0000-000000000104",
+            "title": "Job 4",
+            "company_name": "ACME",
+            "location_text": "Berlin",
+            "canonical_url": "https://hits.example/4",
+            "snippet": "…"
+          },
+          {
+            "id": "x",
+            "canonical_url": "ftp://x.example/1"
+          }
+        ]
+      },
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 200,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "POST, OPTIONS"
+      },
+      "response": "{\"created\":2}"
+    },
+    {
+      "name": "hits: the same again",
+      "method": "POST",
+      "path": "/api/v1/agent/hits",
+      "body": {
+        "owner": "1",
+        "watch_id": 4,
+        "hits": [
+          {
+            "id": "00000000-0000-0000-0000-000000000101",
+            "title": "Job 1",
+            "company_name": "ACME",
+            "location_text": "Berlin",
+            "canonical_url": "https://hits.example/1",
+            "snippet": "…"
+          },
+          {
+            "id": "00000000-0000-0000-0000-000000000104",
+            "title": "Job 4",
+            "company_name": "ACME",
+            "location_text": "Berlin",
+            "canonical_url": "https://hits.example/4",
+            "snippet": "…"
+          }
+        ]
+      },
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 200,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "POST, OPTIONS"
+      },
+      "response": "{\"created\":0}"
+    },
+    {
+      "name": "hits: without a watch",
+      "method": "POST",
+      "path": "/api/v1/agent/hits",
+      "body": {
+        "owner": "1",
+        "hits": [
+          {
+            "id": "00000000-0000-0000-0000-000000000105",
+            "title": "Job 5",
+            "company_name": "ACME",
+            "location_text": "Berlin",
+            "canonical_url": "https://hits.example/5",
+            "snippet": "…"
+          }
+        ]
+      },
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 200,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "POST, OPTIONS"
+      },
+      "response": "{\"created\":1}"
+    },
+    {
+      "name": "hits: watch_id not a number",
+      "method": "POST",
+      "path": "/api/v1/agent/hits",
+      "body": {
+        "owner": "1",
+        "watch_id": "x",
+        "hits": [
+          {
+            "id": "00000000-0000-0000-0000-000000000106",
+            "title": "Job 6",
+            "company_name": "ACME",
+            "location_text": "Berlin",
+            "canonical_url": "https://hits.example/6",
+            "snippet": "…"
+          }
+        ]
+      },
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 200,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "POST, OPTIONS"
+      },
+      "response": "{\"created\":1}"
+    },
+    {
+      "name": "hits: invalid JSON",
+      "method": "POST",
+      "path": "/api/v1/agent/hits",
+      "body": null,
+      "raw": "{",
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 400,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "POST, OPTIONS"
+      },
+      "response": "{\"detail\":\"JSON parse error - Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\"}"
+    },
+    {
+      "name": "hits: GET not allowed",
+      "method": "GET",
+      "path": "/api/v1/agent/hits?owner=1",
+      "body": null,
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 405,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "POST, OPTIONS"
+      },
+      "response": "{\"detail\":\"Methode \\\"GET\\\" nicht erlaubt.\"}"
+    },
+    {
+      "name": "context: POST not allowed",
+      "method": "POST",
+      "path": "/api/v1/agent/context",
+      "body": {
+        "owner": "1"
+      },
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 405,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "GET, HEAD, OPTIONS"
+      },
+      "response": "{\"detail\":\"Methode \\\"POST\\\" nicht erlaubt.\"}"
+    },
+    {
+      "name": "hits: legacy /api path",
+      "method": "POST",
+      "path": "/api/agent/hits",
+      "body": {
+        "owner": "1",
+        "watch_id": 4,
+        "hits": []
+      },
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer agent-secret"
+      },
+      "status": 200,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "Allow": "POST, OPTIONS"
+      },
+      "response": "{\"created\":0}"
+    },
+    {
+      "name": "context: no secret configured, empty token",
+      "method": "GET",
+      "path": "/api/v1/agent/context?owner=1",
+      "body": null,
+      "raw": null,
+      "contentType": "application/json",
+      "headers": {
+        "Authorization": "Bearer "
+      },
+      "status": 401,
+      "responseHeaders": {
+        "Content-Type": "application/json",
+        "WWW-Authenticate": "Bearer",
+        "Allow": "GET, HEAD, OPTIONS"
+      },
+      "response": "{\"detail\":\"Falsche Anmeldedaten.\"}"
+    }
+  ],
+  "suggestions": [
+    {
+      "jobdata_id": "00000000-0000-0000-0000-000000000101",
+      "title": "Job 1",
+      "company": "ACME",
+      "location": "Berlin",
+      "url": "https://hits.example/1",
+      "snippet": "…",
+      "tags": [
+        "45.000–60.000 € / Jahr",
+        "Hybrid",
+        "Vollzeit",
+        "Werkstudent",
+        "Berufseinstieg",
+        "Veröffentlicht 30.11.2026"
+      ],
+      "fit_reason": "Python und Werkstudent, wie gewünscht.",
+      "posted_at": "2026-11-30T08:00:00+00:00",
+      "agent_watch": 4
+    },
+    {
+      "jobdata_id": "00000000-0000-0000-0000-000000000104",
+      "title": "Job 4",
+      "company": "ACME",
+      "location": "Berlin",
+      "url": "https://hits.example/4",
+      "snippet": "…",
+      "tags": [],
+      "fit_reason": "",
+      "posted_at": null,
+      "agent_watch": 4
+    },
+    {
+      "jobdata_id": "00000000-0000-0000-0000-000000000105",
+      "title": "Job 5",
+      "company": "ACME",
+      "location": "Berlin",
+      "url": "https://hits.example/5",
+      "snippet": "…",
+      "tags": [],
+      "fit_reason": "",
+      "posted_at": null,
+      "agent_watch": null
+    },
+    {
+      "jobdata_id": "00000000-0000-0000-0000-000000000106",
+      "title": "Job 6",
+      "company": "ACME",
+      "location": "Berlin",
+      "url": "https://hits.example/6",
+      "snippet": "…",
+      "tags": [],
+      "fit_reason": "",
+      "posted_at": null,
+      "agent_watch": null
+    }
+  ],
+  "agents": [
+    {
+      "watch_id": 4,
+      "found": 2
+    }
+  ]
+}

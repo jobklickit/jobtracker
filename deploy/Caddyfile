@@ -1,0 +1,92 @@
+# Public entry for jobklick.it. DOMAIN comes from .env; with a real domain Caddy fetches HTTPS certificates itself.
+{
+	servers {
+		# Requests come through Cloudflare (the firewall admits nobody else, see ../../deploy/site.yml). The visitor's
+		# address is in CF-Connecting-IP, believed only from Cloudflare's ranges, which deploy writes to .env.
+		trusted_proxies static {$TRUSTED_PROXIES:private_ranges}
+		client_ip_headers CF-Connecting-IP
+		# Slow or stalled clients get dropped instead of holding a connection open.
+		timeouts {
+			read_header 10s
+			read_body 30s
+			write 3m
+			idle 2m
+		}
+	}
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	# Largest legit request: a CV upload (10 MB) plus form overhead.
+	request_body {
+		max_size 12MB
+	}
+
+	reverse_proxy 127.0.0.1:{$PORT:8000} {
+		header_up X-Real-IP {client_ip}
+		transport http {
+			response_header_timeout 160s
+		}
+	}
+
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+	# Only documentation, the privacy policy and the features are public indexable HTML.
+	@private not path /docs/* /datenschutz /funktionen /.well-known/* /auth.md /openapi.json /sitemap.xml /robots.txt
+	header @private X-Robots-Tag "noindex, nofollow"
+}
+
+# The website: the job search (jobdata/, its own Compose stack) and the help under /docs (docs/dist, copied here by
+# deploy). jobdata's Nginx listens on the server's port 8001 (PROXY_PORT in jobdata/.env.production) and takes the
+# visitor's address from X-Real-IP for its rate limits.
+{$SITE_DOMAIN:site.localhost} {
+	# jobklick.it/https://… opens the ad behind it in the app.
+	@shortcut path_regexp ^/https?:/
+	redir @shortcut https://{$DOMAIN}{uri}
+
+	# The features of an account were described here first.
+	redir /funktionen https://{$DOMAIN}/funktionen permanent
+
+	redir /docs /docs/ permanent
+	handle_path /docs/* {
+		root * /srv/docs
+		encode zstd gzip
+		file_server
+	}
+	handle {
+		reverse_proxy 127.0.0.1:8001 {
+			header_up X-Real-IP {client_ip}
+		}
+	}
+	# Only the help's files: an answer of jobdata, 404 or not, passes as it is.
+	handle_errors 404 {
+		root * /srv/docs
+		rewrite * /404.html
+		file_server
+	}
+	header -Server
+}
+www.{$SITE_DOMAIN:site.localhost} {
+	redir https://{$SITE_DOMAIN:site.localhost}{uri} permanent
+}
+
+# The job search's first address, still used by the app and other API and MCP clients. jobdata's MCP server only
+# answers for its public host, so it gets that one.
+{$DATA_DOMAIN:data.localhost} {
+	reverse_proxy 127.0.0.1:8001 {
+		header_up Host {$SITE_DOMAIN:site.localhost}
+		header_up X-Real-IP {client_ip}
+	}
+	header -Server
+}
+
+# The job agent (agent/ in the workspace, its own Compose stack) on the server's port 8002. Only the app calls it
+# (with AGENT_SECRET); /health is the one public path.
+{$AGENT_DOMAIN:agent.localhost} {
+	reverse_proxy 127.0.0.1:8002
+	header -Server
+}

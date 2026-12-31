@@ -1,0 +1,786 @@
+/* The page frame: top bar (signed out), sidebar and phone dock (signed in), page column and head, toasts, footer,
+   error page. The page-kind classes (.has-sidebar, .onboarding-page) sit on the layout's wrapper element, not on
+   <body>, so the server-rendered HTML carries them without a hook. */
+
+/* The page column of public pages. */
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--page-gutter) var(--space-24);
+}
+/* ---------- Navigation ---------- */
+/* Signed out (the public layout): a plain top bar with the logo, Anmelden/Registrieren and the theme toggle. */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+  flex-wrap: wrap;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--page-gutter);
+  font-weight: 600;
+}
+.navbar a {
+  text-decoration: none;
+}
+.navbar .brand {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-right: var(--space-3);
+}
+.navbar > a:not(.brand, .nav-account) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-small);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-item);
+}
+.navbar > a:not(.brand, .nav-account):hover {
+  background: var(--hover);
+}
+.navbar > a:not(.brand, .nav-account)[aria-current="page"] {
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+}
+.navbar > a svg.lucide {
+  width: var(--icon);
+  height: var(--icon);
+  margin: 0;
+}
+.nav-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.navbar .theme-toggle,
+.navbar .nav-account {
+  display: inline-grid;
+  place-items: center;
+  width: var(--control);
+  height: var(--control);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.navbar .theme-toggle:hover,
+.navbar .nav-account:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.navbar .nav-account[aria-current="page"] {
+  background: var(--marker);
+  color: var(--on-marker);
+}
+.theme-toggle svg,
+.nav-account svg.lucide {
+  width: var(--icon);
+  height: var(--icon);
+  margin: 0;
+}
+.nav-label {
+  display: none; /* the theme toggle's written-out name, for screen readers only */
+}
+.theme-toggle .moon,
+:root[data-theme="dark"] .theme-toggle .sun {
+  display: none;
+}
+:root[data-theme="dark"] .theme-toggle svg.moon {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .sun {
+    display: none;
+  }
+  :root:not([data-theme="light"]) .theme-toggle svg.moon {
+    display: block;
+  }
+}
+
+/* Signed in: the links live in .nav-main; each is an item with a Lucide icon, its label and maybe a count. */
+.nav-main {
+  display: contents;
+}
+.nav-main > a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  height: var(--control);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-item);
+  color: var(--ink-soft);
+  font-size: var(--text-ui);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.nav-main > a svg.lucide {
+  flex: none;
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+  margin: 0;
+  stroke-width: 2;
+}
+.nav-main > a:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+/* The current page: a white card lifted off the page. */
+.nav-main > a[aria-current="page"] {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: var(--shadow-card);
+}
+.nav-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Open suggestions beside Entdecken: always marked. */
+.nav-count {
+  flex: none;
+  margin-left: auto;
+  padding: var(--space-half) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--marker);
+  color: var(--on-marker);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+/* "Stelle hinzufügen": the one filled ink button, its plus on a lime dot, pressed in on click. */
+.nav-main > .nav-new,
+.nav-main > .nav-new[aria-current="page"] {
+  height: var(--control);
+  margin-bottom: var(--space-5);
+  padding-left: var(--space-2);
+  gap: var(--space-3);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  box-shadow:
+    inset 0 -2px 0 rgb(0 0 0 / 0.25),
+    0 1px 2px rgb(12 13 11 / 0.16),
+    0 6px 16px -6px rgb(12 13 11 / 0.35);
+  transition:
+    transform 80ms ease,
+    box-shadow 80ms ease,
+    background 120ms ease;
+}
+.nav-main > .nav-new svg.lucide {
+  box-sizing: content-box;
+  width: var(--icon-md);
+  height: var(--icon-md);
+  padding: var(--space-1);
+  border-radius: 50%;
+  background: var(--marker);
+  color: var(--on-marker);
+  stroke-width: 3;
+}
+.nav-main > .nav-new:hover,
+.nav-main > .nav-new[aria-current="page"] {
+  background: var(--fill-hover);
+  color: var(--paper);
+}
+.nav-main > .nav-new:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.25);
+}
+/* Browser-Erweiterung, Einstellungen, Feedback geben, Admin: quiet text at the bottom; icons only in the rail. */
+.nav-main > .nav-sec {
+  order: 2; /* after the spacer (.navbar::after) */
+  height: var(--control-small);
+  color: var(--grey);
+  font-size: var(--text-small);
+}
+.nav-main > .nav-sec svg.lucide {
+  display: none;
+}
+.nav-main > .nav-sec svg.lucide.nav-out {
+  display: block;
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+  margin-left: auto;
+  stroke-width: 2.5;
+}
+.navbar > .nav-account,
+.nav-collapse {
+  display: none; /* phones / the sidebar only, below */
+}
+/* Signed in beside a phone: the sidebar on the left, on the page's own background. */
+@media (min-width: 761px) {
+  .has-sidebar {
+    --nav-width: 248px;
+    --sidebar-toggle-top: calc(var(--space-7) - 3px); /* level with the logo; the job list's toggle too */
+    --sidebar-toggle-size: 34px;
+    --sidebar-toggle-icon-size: var(--icon);
+    padding-left: var(--nav-width);
+    transition: padding-left 180ms ease;
+  }
+  .has-sidebar .navbar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 50;
+    width: var(--nav-width);
+    max-width: none;
+    margin: 0;
+    padding: var(--space-7) var(--space-4);
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: var(--nav-gap);
+    overflow-y: auto;
+    overflow-x: hidden;
+    transition:
+      width 180ms ease,
+      padding 180ms ease;
+  }
+  /* The spacer between the places and the secondary links: at least 32px, otherwise all the room left. */
+  .has-sidebar .navbar::after {
+    content: "";
+    order: 1;
+    flex: 1 0 var(--space-8);
+  }
+  .has-sidebar .navbar .brand {
+    margin: 0;
+    padding: 0 var(--space-3) var(--space-7);
+    line-height: 1.25;
+  }
+  /* Collapse (rail) toggle: a quiet icon level with the logo, remembered per browser. */
+  .has-sidebar .nav-collapse {
+    position: absolute;
+    top: var(--sidebar-toggle-top);
+    right: var(--space-4);
+    display: grid;
+    place-items: center;
+    width: var(--sidebar-toggle-size);
+    height: var(--sidebar-toggle-size);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--grey);
+    transition: right 180ms ease;
+  }
+  .has-sidebar .nav-collapse:hover {
+    background: var(--hover);
+    color: var(--ink);
+  }
+  .has-sidebar .nav-collapse svg.lucide {
+    width: var(--sidebar-toggle-icon-size);
+    height: var(--sidebar-toggle-icon-size);
+    margin: 0;
+    transition: transform 180ms ease;
+  }
+  :root[data-nav="rail"] .has-sidebar {
+    --nav-width: 76px;
+  }
+  :root[data-nav="rail"] .has-sidebar .navbar {
+    padding-inline: var(--space-4); /* 76px - 2 x 16px = the 44px items */
+  }
+  :root[data-nav="rail"] .has-sidebar .nav-collapse {
+    right: calc((var(--nav-width) - var(--sidebar-toggle-size)) / 2); /* centred in the rail */
+  }
+  :root[data-nav="rail"] .has-sidebar .nav-collapse svg.lucide {
+    transform: rotate(180deg);
+  }
+  :root[data-nav="rail"] .has-sidebar .navbar .brand {
+    visibility: hidden; /* keeps its row: the button sits there */
+  }
+  :root[data-nav="rail"] .has-sidebar .nav-main > a {
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+    height: var(--control);
+  }
+  :root[data-nav="rail"] .has-sidebar .nav-main > .nav-new {
+    padding: 0;
+  }
+  :root[data-nav="rail"] .has-sidebar .nav-main > .nav-sec svg.lucide {
+    display: block;
+  }
+  :root[data-nav="rail"] .has-sidebar .nav-text {
+    position: absolute; /* icons only; the name stays for screen readers */
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  :root[data-nav="rail"] .has-sidebar .nav-count,
+  :root[data-nav="rail"] .has-sidebar .nav-main > .nav-sec svg.lucide.nav-out {
+    display: none;
+  }
+  .has-sidebar .toast {
+    left: calc(var(--nav-width) + var(--space-6)); /* not over the sidebar's buttons */
+  }
+}
+
+/* Phones: the four places become a translucent dock at the bottom; the top row keeps the logo and Einstellungen. */
+@media (max-width: 760px) {
+  .has-sidebar {
+    --dock: 80px; /* height of the bottom bar: fixed things (toasts, chat) sit above it */
+    padding-bottom: calc(var(--dock) + env(safe-area-inset-bottom));
+  }
+  .has-sidebar .navbar {
+    flex-wrap: nowrap;
+    padding: var(--space-3) var(--page-gutter) 0;
+  }
+  .has-sidebar .navbar > .nav-account {
+    display: inline-grid;
+    margin-left: auto;
+  }
+  .has-sidebar .nav-main {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: flex;
+    justify-content: space-around;
+    padding: var(--space-2) var(--space-2) calc(var(--space-4) + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--dock-bg);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+  .has-sidebar .nav-main > a {
+    flex: 1 1 0; /* equal slots */
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-1);
+    height: 56px;
+    padding: 0;
+    overflow: hidden; /* a label too long for its slot is clipped, never overlaps its neighbour */
+    background: transparent;
+    box-shadow: none;
+    color: var(--grey);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+  .has-sidebar .nav-main > a:hover {
+    background: transparent;
+  }
+  .has-sidebar .nav-main > a svg.lucide {
+    width: var(--icon-xl);
+    height: var(--icon-xl);
+  }
+  /* The current page: its icon sits on a lime pill, the label turns ink. */
+  .has-sidebar .nav-main > a[aria-current="page"] {
+    color: var(--ink);
+  }
+  .has-sidebar .nav-main > a[aria-current="page"] svg.lucide {
+    box-sizing: content-box;
+    padding: 3px var(--space-4);
+    border-radius: var(--radius-pill);
+    background: var(--marker);
+    color: var(--on-marker);
+  }
+  .has-sidebar .nav-main > .nav-new, /* the add action sits in Start's header on phones */
+  .has-sidebar .nav-main > .nav-sec, /* Einstellungen: the cog above; Feedback: the footer */
+  .has-sidebar .nav-count {
+    display: none;
+  }
+  .has-sidebar .toast {
+    bottom: calc(var(--dock) + var(--space-4) + env(safe-area-inset-bottom));
+  }
+}
+/* One page width for every app page, centered beside the app navigation. Only the job's document editor and
+   interview workspace (tabs other than the overview) get the wide column. */
+.has-sidebar main {
+  width: 100%;
+  margin-inline: auto;
+}
+.has-sidebar main > .wrap {
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+.has-sidebar main > .wrap.job-page:not([data-tab="uebersicht"]) {
+  max-width: var(--page-width-wide);
+}
+/* Page head: the same distance from the top and to the first content on every page,
+   also when a component renders the header one level deeper (.page-header). */
+.has-sidebar main > .wrap > header,
+.has-sidebar main > .wrap > h1,
+.has-sidebar main .page-header {
+  margin-top: var(--space-8);
+}
+.has-sidebar main > .wrap > header .head-row {
+  align-items: flex-start;
+}
+@media (max-width: 999px) {
+  .has-sidebar main > .wrap > header,
+  .has-sidebar main > .wrap > h1,
+  .has-sidebar main .page-header {
+    margin-top: var(--space-6);
+  }
+}
+/* Phones: the top bar is right above, so the heading starts close under it (the wrap's padding is the gap). */
+@media (max-width: 760px) {
+  .has-sidebar main > .wrap {
+    padding-top: var(--space-6);
+  }
+  .has-sidebar main > .wrap > header,
+  .has-sidebar main > .wrap > h1,
+  .has-sidebar main .page-header {
+    margin-top: 0;
+  }
+}
+/* Page introductions, section explanations and field hints have distinct roles.
+   Keep page spacing here; page styles only arrange their content. */
+.page-header .subtitle {
+  max-width: 70ch;
+}
+.page-header.head-row,
+.page-header > .head-row {
+  align-items: flex-start;
+}
+.page-header.head-row > .actions,
+.page-header > .head-row > .actions {
+  margin: 0;
+}
+/* Phones: a page's header actions (Jobs entdecken, Schnellnotiz) wrap below the subtitle, not beside the title. */
+@media (max-width: 760px) {
+  .page-header:has(> .subtitle) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page-header:has(> .subtitle) > .head-row {
+    display: contents;
+  }
+  .page-header:has(> .subtitle) > .head-row > :not(h1) {
+    grid-row: 3;
+    justify-self: start;
+    margin-top: var(--space-3);
+  }
+}
+/* ---------- Toasts (ToastHost.svelte) ---------- */
+/* Toasts (design): a black pill with a status dot. It grows out of a circle into the pill (cubic ease), the text
+   fades in once there is room, and after 10 s it shrinks back to the circle and fades. With an action
+   ("Aktualisieren") it stays until used or closed. */
+.toast {
+  --toast-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  position: fixed;
+  left: var(--space-6);
+  bottom: var(--space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 52px;
+  max-width: min(560px, calc(100vw - 2 * var(--space-6)));
+  padding: var(--space-3) 26px var(--space-3) 22px;
+  border-radius: var(--radius-pill);
+  background: var(--fill);
+  color: var(--on-fill);
+  box-shadow: var(--shadow-lg);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  pointer-events: none;
+  transform-origin: 26px 50%; /* grows from the circle at the left */
+  animation:
+    toast-grow 1200ms var(--toast-ease) both,
+    toast-shrink 600ms var(--toast-ease) 10s forwards;
+}
+.toast::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--marker);
+}
+.toast.error::before,
+.toast.warning::before {
+  background: var(--on-fill-danger);
+}
+.toast.info::before {
+  background: var(--on-fill-soft);
+}
+.toast > * {
+  animation: toast-text 450ms ease-out 700ms both;
+}
+.toast.sticky {
+  animation: toast-grow 1200ms var(--toast-ease) both;
+  pointer-events: auto;
+}
+/* Clicked: it folds away at once. */
+#toasts .toast {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.toast.leaving,
+.toast.sticky.leaving {
+  animation: toast-fold 600ms var(--toast-ease) forwards; /* own name: a restarted toast-shrink would count as already done */
+}
+.toast button {
+  flex: none;
+  min-height: 0;
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  color: var(--marker);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.toast button[aria-label] {
+  color: var(--on-fill-soft);
+}
+.toast button svg.lucide {
+  width: var(--icon-md);
+  height: var(--icon-md);
+  margin: 0;
+}
+@keyframes toast-grow {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+    clip-path: inset(0 calc(100% - 52px) 0 0 round 999px);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1);
+    clip-path: inset(0 calc(100% - 52px) 0 0 round 999px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    clip-path: inset(0 0 0 0 round 999px);
+  }
+}
+@keyframes toast-shrink {
+  from {
+    clip-path: inset(0 0 0 0 round 999px);
+  }
+  70% {
+    opacity: 1;
+    clip-path: inset(0 calc(100% - 52px) 0 0 round 999px);
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.3);
+    clip-path: inset(0 calc(100% - 52px) 0 0 round 999px);
+  }
+}
+@keyframes toast-fold {
+  from {
+    clip-path: inset(0 0 0 0 round 999px);
+  }
+  70% {
+    opacity: 1;
+    clip-path: inset(0 calc(100% - 52px) 0 0 round 999px);
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.3);
+    clip-path: inset(0 calc(100% - 52px) 0 0 round 999px);
+  }
+}
+@keyframes toast-text {
+  from {
+    opacity: 0;
+  }
+}
+/* Reduced motion: no movement, but the toast still disappears on time (the store removes it from the DOM by timer,
+   src/lib/ui/toast.svelte.ts). !important beats the global "animation: none". */
+@media (prefers-reduced-motion: reduce) {
+  .toast:not(.sticky) {
+    animation: toast-fade 10.3s steps(1, end) forwards !important;
+  }
+  .toast.leaving {
+    animation: toast-gone 1ms steps(1, end) forwards !important; /* own name, like toast-fold */
+  }
+  @keyframes toast-fade {
+    to {
+      visibility: hidden;
+    }
+  }
+  @keyframes toast-gone {
+    to {
+      visibility: hidden;
+    }
+  }
+}
+/* Phones: the page column and the top bar keep the phone gutter. */
+@media (max-width: 760px) {
+  .wrap,
+  .navbar {
+    padding-left: var(--page-gutter);
+    padding-right: var(--page-gutter);
+  }
+}
+/* ---------- Footer ---------- */
+/* The links stand apart by their gap, no separators. */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  max-width: 1120px;
+  margin: var(--space-8) auto 0;
+  padding: var(--space-4) var(--page-gutter) var(--space-8);
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--grey);
+}
+.site-footer a {
+  color: inherit;
+}
+/* Same gutter as the page content, so the footer text lines up with it. */
+.has-sidebar .site-footer {
+  width: 100%;
+  max-width: var(--page-width);
+  padding-inline: var(--page-gutter);
+}
+.has-sidebar:has(main > .job-page:not([data-tab="uebersicht"])) .site-footer {
+  max-width: var(--page-width-wide);
+}
+/* ---------- Onboarding (the (onboarding) layout's wrapper): the tinted page, no app chrome ---------- */
+body:has(.onboarding-page) {
+  background: var(--surface);
+}
+.onboarding-page main {
+  padding: 0;
+  overflow-x: clip;
+}
+.onboarding-page .site-footer {
+  border: 0;
+  background: var(--surface);
+}
+/* ---------- Error pages (design NotFound): src/lib/ui/shell/ErrorPage.svelte and the root +error.svelte ---------- */
+/* Standalone (signed out or outside the shell): the page sits on the tinted surface, like the mockup. */
+body:has(.error-top) {
+  background: var(--surface);
+}
+.error-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 76px;
+  margin: 0;
+  padding: 0 max(40px, calc((100% - 1080px) / 2));
+}
+.error-top .brand {
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.error-top .grow {
+  flex: 1;
+}
+.error-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-12) var(--page-gutter) var(--space-16);
+}
+.error-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.error-code {
+  font-family: var(--font-display);
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+.error-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  font-size: 13px;
+  font-weight: 600;
+}
+.error-page h1 {
+  max-width: none;
+  margin: 0;
+  font-size: 44px;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.error-page .lead {
+  margin: 0;
+  color: var(--grey);
+  font-size: 17px;
+  line-height: 1.45;
+}
+.error-page .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+}
+/* Secondary actions: white pills on the tinted page. */
+.error-top .btn,
+.error-page .actions .btn:not(.btn-ink) {
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding-inline: 20px;
+  background: var(--paper);
+}
+.error-top .btn:hover,
+.error-page .actions .btn:not(.btn-ink):hover {
+  background: var(--hover);
+}
+.error-help {
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-2) 0 0;
+  padding: var(--space-2) var(--space-6);
+  list-style: none;
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+}
+.error-help li {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3) 0;
+  font-size: 15px;
+}
+.error-help li + li {
+  border-top: 1px solid var(--line-soft);
+}
+.error-help strong {
+  font-weight: 600;
+}
+.error-help span {
+  color: var(--grey);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.error-help a {
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  .error-top {
+    padding-inline: 20px;
+  }
+  .error-page h1 {
+    font-size: 32px;
+  }
+}
+@media (max-width: 760px) {
+  .error-page {
+    padding-top: var(--space-8);
+  }
+  .error-code {
+    font-size: 72px;
+  }
+}

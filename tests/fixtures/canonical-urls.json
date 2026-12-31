@@ -1,0 +1,91 @@
+{
+  "source": "Recorded on 2026-12-10.",
+  "cases": [
+    {
+      "url": "https://Example.COM/Jobs/123/?utm_source=x&b=2&a=1#frag",
+      "canonical": "https://example.com/Jobs/123?a=1&b=2",
+      "aliases": ["https://example.com/Jobs/123?a=1&b=2"]
+    },
+    {
+      "url": "  HTTPS://www.Stepstone.de/stellenangebote--Dev--123-inline.html?rltr=1_1_25&trk=abc&Ref=y  ",
+      "canonical": "https://www.stepstone.de/stellenangebote--Dev--123-inline.html?rltr=1_1_25",
+      "aliases": ["https://www.stepstone.de/stellenangebote--Dev--123-inline.html?rltr=1_1_25"]
+    },
+    {
+      "url": "https://example.com",
+      "canonical": "https://example.com/",
+      "aliases": ["https://example.com/"]
+    },
+    {
+      "url": "https://example.com/",
+      "canonical": "https://example.com/",
+      "aliases": ["https://example.com/"]
+    },
+    {
+      "url": "https://example.com/a//",
+      "canonical": "https://example.com/a",
+      "aliases": ["https://example.com/a"]
+    },
+    {
+      "url": "https://example.com/search?q=python+entwickler&page=2&gclid=zzz&fbclid=1",
+      "canonical": "https://example.com/search?page=2&q=python+entwickler",
+      "aliases": ["https://example.com/search?page=2&q=python+entwickler"]
+    },
+    {
+      "url": "https://example.com/x?a=&b&c=1&c=0&UTM_medium=m",
+      "canonical": "https://example.com/x?c=0&c=1",
+      "aliases": ["https://example.com/x?c=0&c=1"]
+    },
+    {
+      "url": "https://example.com/x?name=M%C3%BCller&sp=a%20b&plus=a+b&slash=a/b",
+      "canonical": "https://example.com/x?name=M%C3%BCller&plus=a+b&slash=a%2Fb&sp=a+b",
+      "aliases": ["https://example.com/x?name=M%C3%BCller&plus=a+b&slash=a%2Fb&sp=a+b"]
+    },
+    {
+      "url": "https://www.schwarz-digits.de/jobsearch/hr/data-engineer-GT12345?dialog=rocketapply&x=1",
+      "canonical": "https://www.schwarz-digits.de/jobsearch/hr/data-engineer-GT12345?x=1",
+      "aliases": [
+        "https://www.schwarz-digits.de/jobsearch/hr/data-engineer-GT12345?x=1",
+        "https://www.schwarz-digits.de/jobsearch/hr/data-engineer-GT12345?dialog=rocketapply&x=1"
+      ]
+    },
+    {
+      "url": "https://schwarz-digits.de/jobsearch/hr/data-engineer-GT12345/",
+      "canonical": "https://schwarz-digits.de/jobsearch/hr/data-engineer-GT12345",
+      "aliases": [
+        "https://schwarz-digits.de/jobsearch/hr/data-engineer-GT12345",
+        "https://schwarz-digits.de/jobsearch/hr/data-engineer-GT12345?dialog=rocketapply"
+      ]
+    },
+    {
+      "url": "https://user:Pass@Example.com:8443/Path?Z=1&z=2&a=b%26c",
+      "canonical": "https://user:pass@example.com:8443/Path?Z=1&a=b%26c&z=2",
+      "aliases": ["https://user:pass@example.com:8443/Path?Z=1&a=b%26c&z=2"]
+    },
+    {
+      "url": "https://example.com/ümlaut?ä=ö&é=1",
+      "canonical": "https://example.com/ümlaut?%C3%A4=%C3%B6&%C3%A9=1",
+      "aliases": ["https://example.com/ümlaut?%C3%A4=%C3%B6&%C3%A9=1"]
+    },
+    {
+      "url": "https://example.com/x?a=%zz&b=%41",
+      "canonical": "https://example.com/x?a=%25zz&b=A",
+      "aliases": ["https://example.com/x?a=%25zz&b=A"]
+    },
+    {
+      "url": "http://example.com/x;params?y=1",
+      "canonical": "http://example.com/x;params?y=1",
+      "aliases": ["http://example.com/x;params?y=1"]
+    },
+    {
+      "url": "https://example.com?only=1",
+      "canonical": "https://example.com/?only=1",
+      "aliases": ["https://example.com/?only=1"]
+    },
+    {
+      "url": "https://example.com/x?emoji=%F0%9F%98%80&a=%E2%82%AC",
+      "canonical": "https://example.com/x?a=%E2%82%AC&emoji=%F0%9F%98%80",
+      "aliases": ["https://example.com/x?a=%E2%82%AC&emoji=%F0%9F%98%80"]
+    }
+  ]
+}

@@ -1,0 +1,997 @@
+/* Global component classes: type roles, buttons, fields, menus, tabs, pills, cards. In the old stylesheet's order,
+   so rules of equal specificity still resolve the same way. */
+
+/* Headings have three roles: the page title (h1), a section of the page (h2) and the name of a card. A card's
+   heading takes .title-card; side cards, compact lists and headings inside a card take .title-small. Components
+   don't set heading sizes of their own. */
+.title-card {
+  font-size: var(--text-subtitle);
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.title-small {
+  font-size: var(--text-body);
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+/* Secondary text: the line under a title, counts, dates and hints inside rows. */
+.text-meta {
+  color: var(--grey);
+  font-size: var(--text-meta);
+  line-height: 1.4;
+}
+.subtitle {
+  color: var(--grey);
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+.section-description {
+  margin: 0 0 var(--space-4);
+  color: var(--grey);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  color: var(--grey);
+  margin: var(--space-3) 0 0;
+  font-size: 17px;
+}
+.quiet {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.quiet:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+/* The one tab and filter bar (design .seg): round pills on a pale track, the current one raised in white. */
+.segmented-tabs {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: var(--space-1);
+  gap: var(--space-1);
+  background: var(--hover);
+  border-radius: var(--radius-pill);
+}
+.segmented-tabs > :is(a, button) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: 0 var(--space-4);
+  border: 0;
+  color: var(--ink-soft);
+  background: none;
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.segmented-tabs > :is([aria-current], [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"]) {
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 1px 3px rgb(12 13 11 / 0.1);
+}
+/* The search field (design Start): a pill with a grey lens. Pages set background and width. */
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--control);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+}
+.search-field:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.search-field svg.lucide {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  color: var(--grey);
+}
+.search-field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding: 0 2px; /* room for the caret, else the input clips it at its edge */
+  border: 0;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  font-size: 15px;
+}
+/* Menu rows (design .mi), inside ActionMenu: 40px, corners concentric with the panel, a page-coloured hover. */
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.menu-item:hover:not(:disabled) {
+  background: var(--surface);
+  color: var(--ink);
+}
+.menu-item:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.menu-item.danger {
+  color: var(--danger);
+}
+.menu-item svg.lucide {
+  flex: none;
+  width: var(--icon-md);
+  height: var(--icon-md);
+  margin: 0;
+}
+/* A group heading inside a menu. */
+.menu-label {
+  margin: var(--space-2) var(--space-3) var(--space-1);
+  color: var(--grey);
+  font-size: 12px;
+  font-weight: 600;
+}
+/* Titles keep their natural width. Actions share the row when they fit and
+   otherwise wrap below, aligned to the start of the heading. */
+.head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--space-3) var(--space-4);
+}
+/* A row of chips. */
+.chips {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+/* A 40px square icon button (an ActionMenu trigger, triggerClass="icon-btn"). */
+.icon-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: var(--border) solid transparent;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+.icon-btn::-webkit-details-marker {
+  display: none;
+}
+.icon-btn:hover {
+  background: var(--chip);
+  color: var(--ink);
+}
+/* Framed while open. */
+.icon-btn[aria-expanded="true"] {
+  border-color: var(--edge);
+}
+.icon-btn svg.lucide {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+  margin: 0;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-half) var(--space-3);
+  color: var(--grey);
+  font-size: 14px;
+  margin-top: var(--space-half);
+}
+.meta a {
+  color: inherit;
+}
+td form {
+  margin: 0;
+}
+button.link {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-right: var(--space-3);
+  cursor: pointer;
+}
+.warn {
+  color: var(--danger);
+}
+/* ---------- Login and registration ---------- */
+.auth {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 440px;
+}
+.auth .actions {
+  margin-top: var(--space-1);
+}
+.feedback-form {
+  max-width: none;
+}
+
+/* ---------- The user's skills, marked in the saved ad text (the server's highlighter emits mark.skill) ---------- */
+mark.skill {
+  /* Profile matches: pale lime, like the "Im Profil" badges; the full marker is for actions and selection. */
+  color: var(--ink);
+  background: var(--marker-soft);
+  border-radius: 3px;
+  padding: 0 0.1em;
+}
+
+/* ---------- Destructive buttons (Button variant="danger") ---------- */
+.btn.btn-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.btn.btn-danger:hover {
+  background: var(--danger);
+  color: var(--paper);
+}
+.job-archive {
+  margin-top: var(--space-6);
+  border: 1.5px dashed var(--hollow);
+  border-radius: var(--radius-lg);
+}
+.job-archive > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  color: var(--grey);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.job-archive > summary::-webkit-details-marker {
+  display: none;
+}
+.job-archive > summary > svg.lucide {
+  margin: 0 0 0 auto;
+  transition: transform 0.2s;
+}
+.job-archive[open] > summary > svg.lucide {
+  transform: rotate(180deg);
+}
+.archive-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-2);
+}
+.archive-job {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--line);
+}
+.archive-name {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.archive-name:hover strong {
+  text-decoration: underline;
+}
+.archive-name span {
+  color: var(--grey);
+  font-size: 14px;
+}
+.archive-job form {
+  flex: none;
+  margin: 0;
+}
+.archive-job .btn {
+  font-size: 14px;
+}
+.job-archive[hidden],
+.archive-job[hidden] {
+  display: none !important;
+}
+@media (max-width: 600px) {
+  .archive-job {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+}
+/* ---------- Content sections and forms ---------- */
+.card {
+  margin: 0;
+  min-width: 0;
+  padding: var(--card-padding) 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: transparent;
+}
+.card.pad {
+  padding: var(--card-padding) 0;
+}
+
+.card > :first-child {
+  margin-top: 0;
+}
+.card > :last-child {
+  margin-bottom: 0;
+}
+/* Heading elements have no margins; section structure owns the content gap. */
+.card > :is(h2, h3) + :not([hidden]) {
+  margin-top: var(--space-4);
+}
+.field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field label,
+dt {
+  font-size: 15px;
+  font-weight: 700;
+}
+.field
+  input:not(
+    [type="checkbox"],
+    [type="radio"],
+    [type="hidden"],
+    [type="range"],
+    [type="color"],
+    [type="button"],
+    [type="submit"],
+    [type="reset"],
+    [type="image"]
+  ),
+.field select,
+.field textarea {
+  width: 100%;
+}
+/* ---------- Floating labels ----------
+   The label sits in the empty field like a placeholder and moves onto the border on focus or once there's a value.
+   Empty is told by :placeholder-shown, so text fields need placeholder=" " (the component sets it); a field without
+   one, a select or a date keeps its label on the border. The label stays first in the markup for screen readers. */
+.field:has(> input:not([type="checkbox"], [type="radio"], [type="file"], [type="hidden"]), > textarea, > select) {
+  position: relative;
+  margin-top: var(--space-3); /* room for the label on the border, which sticks out above the field */
+}
+.field:has(> input:not([type="checkbox"], [type="radio"], [type="file"], [type="hidden"]), > textarea, > select)
+  > label {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 9px;
+  max-width: calc(100% - 18px);
+  padding: 0 var(--space-1);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--grey);
+  /* the lower half covers the border line; the upper half lets the page (a gradient in dark mode) show through */
+  background: linear-gradient(to bottom, transparent 50%, var(--field) 50%);
+  transform: translateY(-50%);
+  pointer-events: none; /* clicks reach the field below */
+  transition:
+    top 0.15s,
+    font-size 0.15s,
+    color 0.15s;
+}
+.field:has(> input:placeholder-shown:not(:focus), > textarea:placeholder-shown:not(:focus)) > label {
+  top: calc(var(--control) / 2);
+  font-size: var(--text-ui); /* the field's own text size */
+  font-weight: 400;
+  background: none;
+}
+.field:has(> input:focus, > textarea:focus, > select:focus) > label {
+  color: var(--ink);
+}
+.field:has(> label) > input::placeholder,
+.field:has(> label) > textarea::placeholder {
+  opacity: 0; /* the label stands in for it until the field has focus */
+}
+.field:has(> label) > input:focus::placeholder,
+.field:has(> label) > textarea:focus::placeholder {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .field > label {
+    transition: none;
+  }
+}
+/* .labels-above: plain labels over the fields instead of floating ones (Einstellungen). Same specificity as the
+   resting-label rule above, so this later rule wins. */
+.labels-above .field:has(> input:not([type="checkbox"]), > textarea, > select) {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: 0;
+}
+.labels-above .field:has(> input:not([type="checkbox"]), > textarea, > select) > label {
+  position: static;
+  max-width: none;
+  padding: 0;
+  background: none;
+  color: var(--grey);
+  font-size: 13px;
+  font-weight: 600;
+  transform: none;
+}
+
+/* A checkbox with its sentence next to it, not a full-width field. */
+.field label.check {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  font-weight: 400;
+}
+.field label.check input {
+  margin-top: var(--space-half);
+}
+.field label.check.switch-row {
+  align-items: center;
+  gap: var(--space-3);
+}
+.helptext {
+  color: var(--grey);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+.status-message,
+.field > :is(.helptext, .errorlist) {
+  margin: 0;
+}
+.errorlist {
+  color: var(--danger);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+.actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: var(--space-6);
+}
+.btn {
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control);
+  border: var(--border) solid var(--line); /* design: a white pill with a hairline, like "Als Beworben markieren" */
+  background: var(--paper);
+  padding: var(--space-1) 18px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  max-width: 100%;
+  list-style: none;
+}
+.btn::-webkit-details-marker {
+  display: none;
+}
+.btn svg.lucide {
+  flex: none;
+  width: var(--icon);
+  height: var(--icon);
+  margin: 0;
+}
+.btn:hover {
+  background: var(--chip);
+}
+.btn-icon {
+  flex: none;
+  width: var(--control);
+  padding: 0;
+}
+.btn-icon svg.lucide {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+  margin-right: 0;
+}
+/* Primary = commit a form; neutral = secondary action; quiet = inline tool.
+   Compact changes density, while suggestions share one appearance in both chats. */
+.btn-small {
+  min-height: var(--control-compact);
+  padding: var(--space-1) 14px;
+  font-size: var(--text-small);
+}
+.btn-small.btn-icon {
+  width: var(--control-compact);
+  padding: 0;
+}
+.btn-small svg.lucide {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+/* Phones: the small variant keeps a full touch target. */
+@media (max-width: 760px) {
+  .btn-small {
+    min-height: var(--control);
+  }
+  .btn-small.btn-icon {
+    width: var(--control);
+  }
+}
+.btn-quiet {
+  border-color: transparent;
+  background: none;
+}
+.btn-quiet:hover {
+  background: var(--chip);
+}
+/* The dashed plus circle of an add row. No colour of its own: it takes the row's (grey, ink on hover). */
+.add-plus {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border: 1.5px dashed var(--hollow-strong);
+  border-radius: var(--radius-pill);
+}
+.add-plus svg.lucide {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+  margin: 0;
+  stroke-width: 2.6;
+}
+/* Unavailable (e.g. nothing typed yet): clearly grey, not just faded, for every variant. */
+.btn:disabled:not([aria-busy="true"]) {
+  cursor: not-allowed;
+  transform: none;
+  opacity: 1;
+  border-color: transparent;
+  background: var(--chip);
+  color: var(--grey);
+  box-shadow: none;
+}
+/* The KI tag (AiTag.svelte): a lime pill on everything the AI wrote, found or will do. */
+.ai-tag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  height: var(--control-tag);
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  background: var(--marker-soft);
+  color: var(--on-marker-soft);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.ai-tag svg.lucide {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+  margin: 0;
+  stroke-width: 2.6;
+}
+/* On a black (--fill) surface: a soft light chip. */
+.on-fill .ai-tag {
+  background: var(--fill-track);
+  color: var(--on-fill-soft);
+}
+/* On a lime surface the lime pill would vanish: white instead. */
+:is(.callout.lime, .on-marker) .ai-tag {
+  background: var(--paper);
+}
+/* Buttons that ask the AI: their own icon for what they do, plus a mini AI tag (sparkles + "KI") always at the
+   right end inside. ::before moved to the end (order), so a busy button's loader sits before it. Its "KI" is read out
+   with the button's text. */
+.btn-ai::before {
+  content: "KI";
+  flex: none;
+  order: 1;
+  margin-right: calc(-1 * var(--space-1));
+  padding: 0 5px 0 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--paper) var(--ai-icon) 4px center / 9px no-repeat;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  color: var(--grey);
+}
+
+/* Icon-only remove buttons, the same everywhere: a quiet grey icon that turns red on hover.
+   x takes a tag or skill off a list; trash-2 deletes an entry. .small sits inside a pill (24px: the minimum target). */
+.btn-remove {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--grey);
+  cursor: pointer;
+}
+.btn-remove svg.lucide {
+  width: var(--icon);
+  height: var(--icon);
+  margin: 0;
+}
+.btn-remove:hover {
+  background: var(--chip);
+  color: var(--danger);
+}
+.btn-remove.small {
+  width: 24px;
+  height: 24px;
+  margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-1)) calc(-1 * var(--space-1)) calc(-1 * var(--space-half)); /* the pill keeps its height */
+}
+.btn-remove.small svg.lucide {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+/* The main action (design .btn): an ink pill (ink in light, light in dark), like the sidebar's "Stelle hinzufügen".
+   btn-primary and btn-ink are the same button. */
+.btn-primary,
+.btn-ink {
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding-inline: 20px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn-primary:hover,
+.btn-ink:hover,
+a.btn-primary:hover,
+a.btn-ink:hover {
+  background: var(--fill-hover);
+  color: var(--paper);
+}
+/* Soft: a grey pill for the second action beside an ink one. Lime: the marker pill for the one bright action.
+   Paper: a white pill lifted off a grey surface. */
+.btn-soft,
+.btn-lime,
+.btn-paper {
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding-inline: 20px;
+}
+.btn-soft {
+  background: var(--chip);
+  color: var(--ink);
+}
+.btn-soft:hover {
+  background: var(--line);
+  color: var(--ink);
+}
+.btn-lime {
+  background: var(--marker);
+  color: var(--on-marker);
+}
+.btn-lime:hover {
+  background: var(--marker-strong);
+  color: var(--on-marker);
+}
+.btn-paper {
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+}
+.btn-paper:hover {
+  background: var(--chip);
+}
+.btn-primary.btn-small,
+.btn-ink.btn-small,
+.btn-soft.btn-small,
+.btn-lime.btn-small {
+  min-height: var(--control-compact);
+  padding-inline: 14px;
+  font-size: 13px;
+}
+/* ---------- Busy ---------- */
+button:disabled {
+  cursor: progress;
+  opacity: 0.5;
+}
+button[aria-busy="true"] {
+  opacity: 1;
+}
+/* The one loading animation: two rings chasing round a square. Sized by font-size (1em), coloured by currentColor;
+   insets are in % so it scales. A busy Button renders one after its label. */
+.loader {
+  flex: none;
+  display: inline-block;
+  width: 1em;
+  aspect-ratio: 1;
+  position: relative;
+  vertical-align: -0.125em;
+}
+.loader::before,
+.loader::after {
+  content: "";
+  position: absolute;
+  border-radius: 50px;
+  box-shadow: 0 0 0 max(1.5px, 0.08em) inset currentColor;
+  animation: loader 2.5s infinite;
+}
+.loader::after {
+  animation-delay: -1.25s;
+}
+@keyframes loader {
+  0%,
+  100% {
+    inset: 0 54% 54% 0;
+  }
+  12.5% {
+    inset: 0 54% 0 0;
+  }
+  25% {
+    inset: 54% 54% 0 0;
+  }
+  37.5% {
+    inset: 54% 0 0 0;
+  }
+  50% {
+    inset: 54% 0 0 54%;
+  }
+  62.5% {
+    inset: 0 0 0 54%;
+  }
+  75% {
+    inset: 0 0 54% 54%;
+  }
+  87.5% {
+    inset: 0 0 54% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader::before,
+  .loader::after {
+    animation-duration: 10s;
+  }
+}
+button[aria-busy="true"] > .loader {
+  margin-left: var(--space-2);
+}
+/* Phones: a compact view switch, so it fits beside a short heading instead of wrapping below. */
+@media (max-width: 760px) {
+  .head-row {
+    column-gap: var(--space-3);
+  }
+}
+/* ---------- Long text (Impressum, Datenschutz, Nutzungsbedingungen, API docs): the one place headings and
+   paragraphs bring their own spacing ---------- */
+.prose :is(h2, h3) {
+  margin-top: var(--space-6);
+}
+.prose :is(h2, h3) + *,
+.prose :is(p, ul, pre, .datamap) {
+  margin-block: var(--space-3) 0;
+}
+.prose :is(h1, h2, h3):first-child {
+  margin-top: 0;
+}
+.prose li + li {
+  margin-top: var(--space-1);
+}
+/* ---------- Privacy page: data × recipient matrix; marked cells = that recipient sees it ---------- */
+.datamap {
+  overflow-x: auto;
+  margin: var(--space-3) 0;
+}
+.datamap table {
+  min-width: 760px;
+  font-size: 14px;
+}
+.datamap th,
+.datamap td {
+  padding: var(--space-2) var(--space-3);
+  text-align: center;
+  vertical-align: middle;
+}
+.datamap thead th {
+  font-size: 13px;
+  hyphens: manual;
+}
+.datamap tbody th {
+  text-align: left;
+  font-weight: 700;
+  position: sticky;
+  left: 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  min-width: 150px;
+}
+.datamap td.on {
+  background: var(--marker-soft);
+  color: inherit;
+  font-size: 13px;
+}
+.datamap tbody tr:hover th,
+.datamap tbody tr:hover td:not(.on) {
+  background: var(--surface);
+}
+.datamap-notes {
+  color: var(--grey);
+  font-size: 13px;
+}
+/* A tab's panel (job page): the same gap below every tab bar. */
+.tab-panel {
+  padding-top: var(--tab-content-gap);
+}
+.tab-panel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap);
+  min-width: 0;
+}
+.tab-panel[hidden] {
+  display: none;
+}
+/* ---------- Choice pills (onboarding and search preferences): checkboxes as pills, lime when checked ---------- */
+.preference-group {
+  padding: 0;
+  margin: 0 0 var(--space-6);
+  border: 0;
+  min-width: 0;
+}
+.preference-group legend {
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+}
+.preference-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+/* The old app's tag-input.css overrode this rule's size, surface and weight; this is the merged result. */
+.preference-choices label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: 44px;
+  max-width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.5;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.preference-choices label:hover {
+  border-color: var(--ink);
+}
+.preference-choices label:has(input:checked) {
+  background: var(--marker);
+  color: var(--on-marker);
+  border-color: var(--on-marker);
+}
+.preference-choices label:has(input:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.preference-choices input[type="checkbox"] {
+  margin: 0;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+/* Cards. Paper: white with the card shadow (the default). Flat: white without it, on pages whose cards sit on a
+   tinted area. Ink: the dark highlight card (Start's next step, the search preview, usage). Components keep their
+   own layout (display, gap) and may set their own padding. */
+.paper-card,
+.ink-card {
+  min-width: 0;
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+}
+.paper-card {
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+}
+.paper-card.flat {
+  box-shadow: none;
+}
+.ink-card {
+  background: var(--fill);
+  color: var(--on-fill);
+}
+@media (max-width: 760px) {
+  .paper-card,
+  .ink-card {
+    padding: var(--space-5);
+  }
+}
+
+/* Callout: a tinted box inside a card for a hint, a found value or a quoted text. Lime: something the app found or
+   suggests (marker tint). Components keep their layout and may set their own padding. */
+.callout {
+  padding: var(--space-3) 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.callout.lime {
+  background: var(--marker-soft);
+  color: var(--on-marker-soft);
+}
+
+/* Pill: a small rounded label or chip (fit, tags, filters, wishes, interview rounds). Colours, height and weight
+   stay with the component; this is the shape and the type. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Grey pill: the chip look for skills, wishes, filters, notes, evidence and the done feed. One hover for all of
+   them. The hover's specificity is low on purpose, so pressed, checked or strong variants in the components keep
+   their colours. */
+.pill-grey {
+  border: 0;
+  background: var(--chip);
+  color: var(--ink);
+}
+.pill-grey:is(a, button, label):hover:where(:not(:disabled)) {
+  background: var(--line);
+  color: var(--ink);
+}

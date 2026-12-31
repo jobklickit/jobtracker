@@ -1,0 +1,79 @@
+/* Helpers that must win over every single-class rule, so this file loads last. Hidden from sight, read by screen
+   readers (two names for one rule; both are in use). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Layout helpers: the flex rows and columns that every screen repeated. Last in the cascade so they win over earlier
+   single-class rules; a component's own rule for the same element (scoped, more specific) still overrides them. */
+.l-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.l-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.l-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.l-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.l-cluster-center {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.l-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Icon sizes (HeaderIcon size="…"). A sized icon sits in a row with its own gap, so it drops the text margin. */
+svg.lucide:is(.icon-xs, .icon-sm, .icon-md, .icon-lg, .icon-xl) {
+  margin: 0;
+}
+svg.lucide.icon-xs {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+svg.lucide.icon-sm {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+svg.lucide.icon-md {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+svg.lucide.icon-lg {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+}
+svg.lucide.icon-xl {
+  width: var(--icon-xl);
+  height: var(--icon-xl);
+}

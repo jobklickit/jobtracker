@@ -1,0 +1,261 @@
+/* The settings page (old routes/(app)/settings/Settings.svelte styles). Shared by its panels, so global but scoped
+   under .settings-page. A section list on the left, the chosen section's cards on the right; stacked on phones. */
+.settings-page .settings-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+.settings-page .section-nav {
+  padding: var(--space-2);
+}
+.settings-page .section-nav [role="tablist"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-half);
+}
+.settings-page .section-nav button {
+  display: flex;
+  align-items: center;
+  min-height: var(--control);
+  padding: 0 var(--space-4);
+  /* Concentric with the card: its radius minus its padding. */
+  border-radius: calc(var(--radius-lg) - var(--space-2));
+  color: var(--ink);
+  font-size: var(--text-ui);
+  font-weight: 500;
+  text-align: left;
+}
+.settings-page .section-nav button:hover {
+  background: var(--surface);
+}
+.settings-page .section-nav button[aria-selected="true"] {
+  background: var(--chip);
+  font-weight: 600;
+}
+.settings-page .section-nav button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+.settings-page .panel[hidden] {
+  display: none;
+}
+.settings-page .box {
+  padding: var(--card-padding);
+  scroll-margin-top: var(--space-4);
+}
+.settings-page .box.danger h2 {
+  color: var(--danger);
+}
+/* A row's second line under its bold label. */
+.settings-page .sub {
+  display: block;
+  margin-top: var(--space-half);
+}
+.settings-page .muted {
+  color: var(--grey);
+}
+/* A card of rows (label left, value or action right), divided by hairlines. */
+.settings-page .box.rows {
+  gap: 0;
+  padding-block: var(--space-2);
+}
+.settings-page .lrow {
+  min-height: 52px;
+  padding: var(--space-2) 0;
+  font-size: var(--text-ui);
+}
+.settings-page .rows > * + * {
+  border-top: 1px solid var(--line-soft);
+}
+.settings-page .lrow > span {
+  min-width: 0;
+}
+.settings-page .lrow strong {
+  font-weight: 600;
+}
+.settings-page .value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+.settings-page .lrow svg.lucide {
+  color: var(--hollow-strong);
+  transition: transform 0.2s;
+}
+.settings-page summary.lrow {
+  list-style: none;
+  cursor: pointer;
+}
+.settings-page summary.lrow::-webkit-details-marker {
+  display: none;
+}
+.settings-page details[open] > summary.lrow svg.lucide {
+  transform: rotate(90deg);
+}
+.settings-page .more {
+  padding: var(--space-1) 0 var(--space-4);
+}
+.settings-page a.link-row {
+  color: var(--ink);
+  text-decoration: none;
+}
+.settings-page a.link-row:hover > * {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.settings-page .settings-form {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+/* .actions (components.css) is the wrapping row, with room above it that the card's gap already gives. */
+.settings-page .actions {
+  margin: 0;
+  gap: var(--space-3); /* room for the primary button's drop shadow when the row wraps */
+}
+.settings-page .copy-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.settings-page :is(.copy-row, .new-token) .field {
+  display: grid;
+  flex: 1 1 auto;
+  gap: var(--space-1);
+  min-width: 0;
+  color: var(--grey);
+  font-size: var(--text-meta);
+  font-weight: 600;
+}
+.settings-page .copy-row input {
+  border: 0;
+  background: var(--surface);
+  color: var(--grey);
+}
+.settings-page .copy-row .btn {
+  flex: none;
+}
+.settings-page .token-list li {
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--line-soft);
+}
+.settings-page .token-list li > div {
+  min-width: 0;
+}
+.settings-page .token-list .revoke {
+  flex: none;
+  color: var(--danger);
+}
+/* Name field and "Token erstellen" on one row; messages below. */
+.settings-page .token-new {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line-soft);
+}
+.settings-page .token-new > :not(.field, .actions) {
+  grid-column: 1 / -1;
+}
+/* The scope above name and button, across the row. */
+.settings-page .token-new .token-scope {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.settings-page .token-scope legend {
+  margin-bottom: var(--space-1);
+  padding: 0;
+  font-weight: 600;
+}
+.settings-page .token-scope .helptext {
+  display: block;
+}
+.settings-page .new-token {
+  display: grid;
+  gap: var(--space-3);
+}
+.settings-page .new-token input {
+  font-family: ui-monospace, monospace;
+}
+@media (prefers-reduced-motion: reduce) {
+  .settings-page .lrow svg.lucide {
+    transition: none;
+  }
+}
+@media (max-width: 760px) {
+  .settings-page .settings-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .settings-page .token-new {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* KI: this month's requests on an ink card. */
+.settings-page .usage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--card-padding);
+}
+.settings-page .usage-main {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+/* An eyebrow on the ink card, not a card name: the count below is the card's headline. */
+.settings-page .usage-label {
+  color: var(--marker);
+  font-family: inherit;
+  font-size: var(--text-meta);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.settings-page .usage-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+.settings-page .usage-count strong {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.settings-page :is(.usage-count span, .usage-left) {
+  color: var(--on-fill-soft);
+}
+.settings-page .usage-left {
+  font-size: var(--text-meta);
+}
+.settings-page .usage progress {
+  max-width: 100%;
+  accent-color: var(--marker);
+}
+.settings-page .usage-top {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 200px;
+  color: var(--on-fill-soft);
+  font-size: var(--text-meta);
+}
+.settings-page .usage-top li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.settings-page .usage-top .num {
+  color: var(--on-fill);
+  font-weight: 600;
+}
+.settings-page .own-model summary > span > strong {
+  display: block;
+}

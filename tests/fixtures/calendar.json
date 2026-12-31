@@ -1,0 +1,108 @@
+{
+  "source": "Recorded on 2026-12-10 with the secret 'test-secret', APP_SITE_URL='https://app.example.com', PUBLIC_SITE_URL='https://jobklick.example', at a fixed time.",
+  "host": "app.example.com",
+  "origin": "https://app.example.com",
+  "now": "2026-12-10T07:08:09Z",
+  "actions": [
+    {
+      "id": 1,
+      "title": "Bewerbung senden",
+      "jobId": 12,
+      "company": "Acme, \"Söhne\"; GmbH",
+      "jobTitle": "Backend\\Dev",
+      "dueDate": "2028-02-29",
+      "dueTime": null,
+      "completed": false
+    },
+    {
+      "id": 2,
+      "title": "Vorstellungsgespräch",
+      "jobId": 12,
+      "company": "Acme, \"Söhne\"; GmbH",
+      "jobTitle": "Backend\\Dev",
+      "dueDate": "2026-11-03",
+      "dueTime": "14:30:00",
+      "completed": false
+    },
+    {
+      "id": 3,
+      "title": "Erledigt; mit, Zeichen\nund Zeile",
+      "jobId": 13,
+      "company": "",
+      "jobTitle": "Fachinformatiker (m/w/d)",
+      "dueDate": "2026-12-31",
+      "dueTime": "23:30:15",
+      "completed": true
+    },
+    {
+      "id": 4,
+      "title": "Lebenslauf aktualisieren",
+      "jobId": null,
+      "company": null,
+      "jobTitle": null,
+      "dueDate": "2026-12-08",
+      "dueTime": null,
+      "completed": false
+    },
+    {
+      "id": 5,
+      "title": "Nachfragen, bitte; ääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääää",
+      "jobId": 12,
+      "company": "Acme, \"Söhne\"; GmbH",
+      "jobTitle": "Backend\\Dev",
+      "dueDate": "2026-12-09",
+      "dueTime": null,
+      "completed": false
+    },
+    {
+      "id": 6,
+      "title": "Kein Datum",
+      "jobId": 12,
+      "company": "Acme, \"Söhne\"; GmbH",
+      "jobTitle": "Backend\\Dev",
+      "dueDate": null,
+      "dueTime": null,
+      "completed": false
+    },
+    {
+      "id": 7,
+      "title": "Emoji 🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉",
+      "jobId": 13,
+      "company": "",
+      "jobTitle": "Fachinformatiker (m/w/d)",
+      "dueDate": "2027-01-01",
+      "dueTime": "00:00:00",
+      "completed": false
+    },
+    {
+      "id": 8,
+      "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxäöü\r\n\\ende",
+      "jobId": null,
+      "company": null,
+      "jobTitle": null,
+      "dueDate": "2027-01-02",
+      "dueTime": null,
+      "completed": false
+    }
+  ],
+  "body": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//jobklick.it//Kalender//DE\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Bewerbungen\r\nREFRESH-INTERVAL;VALUE=DURATION:PT6H\r\nBEGIN:VEVENT\r\nUID:action-1@app.example.com\r\nDTSTAMP:20261210T070809Z\r\nDTSTART;VALUE=DATE:20280229\r\nDTEND;VALUE=DATE:20280301\r\nSUMMARY:Bewerbung senden (Acme\\, \"Söhne\"\\; GmbH)\r\nDESCRIPTION:Backend\\\\Dev\r\nURL:https://app.example.com/jobs/12#action-1\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:action-2@app.example.com\r\nDTSTAMP:20261210T070809Z\r\nDTSTART:20261103T143000\r\nDTEND:20261103T153000\r\nSUMMARY:Vorstellungsgespräch (Acme\\, \"Söhne\"\\; GmbH)\r\nDESCRIPTION:Backend\\\\Dev\r\nURL:https://app.example.com/jobs/12#action-2\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:action-3@app.example.com\r\nDTSTAMP:20261210T070809Z\r\nDTSTART:20261231T233015\r\nDTEND:20270101T003015\r\nSUMMARY:✓ Erledigt\\; mit\\, Zeichen\\nund Zeile (Fachinformatiker (m/w/d))\r\nDESCRIPTION:Fachinformatiker (m/w/d)\r\nURL:https://app.example.com/jobs/13#action-3\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:action-4@app.example.com\r\nDTSTAMP:20261210T070809Z\r\nDTSTART;VALUE=DATE:20261208\r\nDTEND;VALUE=DATE:20261209\r\nSUMMARY:Lebenslauf aktualisieren\r\nDESCRIPTION:Aufgabe\r\nURL:https://app.example.com/\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:action-5@app.example.com\r\nDTSTAMP:20261210T070809Z\r\nDTSTART;VALUE=DATE:20261209\r\nDTEND;VALUE=DATE:20261210\r\nSUMMARY:Nachfragen\\, bitte\\; äääääääääääääääääääääää\r\n äääääääääääääääääääääääääääääääääääää\r\n ääääääääääääääääääää (Acme\\, \"Söhne\"\\; GmbH)\r\nDESCRIPTION:Backend\\\\Dev\r\nURL:https://app.example.com/jobs/12#action-5\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:action-7@app.example.com\r\nDTSTAMP:20261210T070809Z\r\nDTSTART:20270101T000000\r\nDTEND:20270101T010000\r\nSUMMARY:Emoji 🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉\r\n 🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉 (Fachinformat\r\n iker (m/w/d))\r\nDESCRIPTION:Fachinformatiker (m/w/d)\r\nURL:https://app.example.com/jobs/13#action-7\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:action-8@app.example.com\r\nDTSTAMP:20261210T070809Z\r\nDTSTART;VALUE=DATE:20270102\r\nDTEND;VALUE=DATE:20270103\r\nSUMMARY:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n xxxäöü\\n\\\\ende\r\nDESCRIPTION:Aufgabe\r\nURL:https://app.example.com/\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+  "folds": {
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\r\n a",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\r\n aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaäbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\r\n äbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\r\n bbbbbbbb",
+    "ääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääää": "äääääääääääääääääääääääääääääääääääää\r\n äääääääääääääääääääääääääääääääääääää\r\n ääääääääääääääääääääääääää",
+    "🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉": "🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉\r\n 🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉\r\n 🎉🎉🎉🎉"
+  },
+  "texts": {
+    "a;b,c\\d\ne\rf": "a\\;b\\,c\\\\d\\nef",
+    "plain": "plain"
+  },
+  "feedTokens": [
+    {
+      "userId": 42,
+      "version": "0123456789abcdef0123456789abcdef",
+      "token": "42:0123456789abcdef0123456789abcdef:jSxg0aHONCs9W5cV4VPHRYZmdwOWYxCb-KsXvR0q49c"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+CREATE INDEX "suggestions_owner_dismissed_idx" ON "suggestions" USING btree ("owner_id","dismissed_at" DESC NULLS LAST) WHERE "suggestions"."dismissed_at" is not null;--> statement-breakpoint
+CREATE INDEX "jobs_owner_unavailable_idx" ON "jobs" USING btree ("owner_id","listing_unavailable_at") WHERE "jobs"."listing_unavailable_at" is not null and "jobs"."archived_at" is null;

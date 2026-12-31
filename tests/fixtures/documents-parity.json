@@ -1,0 +1,1042 @@
+{
+  "base": {
+    "name": "Max Müßig",
+    "headline": "M.Sc. Informatik",
+    "contacts": ["72070 Tübingen", "max@example.com", "https://max.example"],
+    "summary": "",
+    "experience": [
+      {
+        "id": 11,
+        "title": "Werkstudent Data Science",
+        "org": "Bosch, Stuttgart",
+        "when": "seit 04/2023",
+        "description": "Modelle für Ausfallvorhersage gebaut."
+      },
+      {
+        "id": 12,
+        "title": "Praktikum",
+        "org": "Erbe",
+        "when": "09/2021 – 02/2022",
+        "description": "Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet."
+      }
+    ],
+    "education": [
+      {
+        "id": 21,
+        "title": "M.Sc. Informatik",
+        "org": "Universität Tübingen, Tübingen",
+        "when": "seit 10/2022",
+        "description": ""
+      },
+      {
+        "id": 22,
+        "title": "Gymnasium",
+        "org": "",
+        "when": "06/2017",
+        "description": "Abitur 1,4"
+      }
+    ],
+    "skills": ["Python", "SQL", "Docker", "Ähnlichkeitssuche"],
+    "languages": ["Deutsch (Muttersprache)", "Englisch C1"]
+  },
+  "clean": {
+    "headline": "Data Engineer mit ML-Erfahrung",
+    "summary": "Ich baue Datenpipelines.",
+    "experience": [
+      {
+        "id": 12,
+        "description": "Daten aufbereitet."
+      },
+      {
+        "id": 11,
+        "description": "Modelle gebaut."
+      }
+    ],
+    "education": [],
+    "skills": ["SQL", "Python"]
+  },
+  "changes": [
+    {
+      "key": "headline",
+      "title": "Titelzeile angepasst",
+      "why": "",
+      "applied": true
+    },
+    {
+      "key": "summary",
+      "title": "Kurzprofil auf die Stelle zugeschnitten",
+      "why": "",
+      "applied": true
+    },
+    {
+      "key": "experience_order",
+      "title": "„Praktikum, Erbe“ nach oben",
+      "why": "",
+      "applied": true
+    },
+    {
+      "key": "experience:12",
+      "title": "„Praktikum, Erbe“ gekürzt",
+      "why": "passt",
+      "applied": true
+    },
+    {
+      "key": "experience:11",
+      "title": "„Werkstudent Data Science, Bosch“ gekürzt",
+      "why": "",
+      "applied": true
+    },
+    {
+      "key": "skills",
+      "title": "Skills sortiert und gekürzt",
+      "why": "Fokus",
+      "applied": false
+    }
+  ],
+  "tailored": {
+    "data": {
+      "headline": "Data Engineer mit ML-Erfahrung",
+      "summary": "Ich baue Datenpipelines.",
+      "experience": [
+        {
+          "id": 12,
+          "description": "Daten aufbereitet."
+        },
+        {
+          "id": 11,
+          "description": "Modelle gebaut."
+        },
+        {
+          "id": 99,
+          "description": "erfunden"
+        }
+      ],
+      "education": [],
+      "skills": ["sql", "Python", "Kochen"]
+    },
+    "reasons": [
+      {
+        "part": "experience",
+        "id": 12,
+        "why": "passt"
+      },
+      {
+        "part": "skills",
+        "id": 0,
+        "why": "Fokus"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "kind": "letter",
+      "file": "letter-0.pdf",
+      "docx": {
+        "formal": {
+          "[Content_Types].xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/><Override PartName=\"/word/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml\"/><Override PartName=\"/docProps/core.xml\" ContentType=\"application/vnd.openxmlformats-package.core-properties+xml\"/></Types>",
+          "_rels/.rels": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/><Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties\" Target=\"docProps/core.xml\"/></Relationships>",
+          "word/_rels/document.xml.rels": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/></Relationships>",
+          "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:pPr><w:spacing w:after=\"480\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Max Müßig</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">Hauptstraße 1</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">72070 Tübingen</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">max@example.com, +49 170 1234567</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"360\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Erbe Elektromedizin GmbH</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">z. Hd. Frau Eva Schmidt</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">Tübingen</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"360\"/><w:jc w:val=\"right\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Tübingen, 10.12.2026</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"360\"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">Bewerbung als Data Engineer (m/w/d)</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Sehr geehrte Frau Schmidt,</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">mit großem Interesse habe ich Ihre Ausschreibung „Data Engineer“ gelesen. Ich bringe Erfahrung mit Python, SQL und Ähnlichem mit – und Freude an Daten.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Im Studium an der Universität Tübingen habe ich …</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Mit freundlichen Grüßen</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">Max Müßig</w:t></w:r></w:p><w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1418\" w:header=\"709\" w:footer=\"709\" w:gutter=\"0\"/></w:sectPr></w:body></w:document>",
+          "word/styles.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:styles xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii=\"Arial\" w:hAnsi=\"Arial\" w:cs=\"Arial\" w:eastAsia=\"Arial\"/><w:sz w:val=\"22\"/><w:szCs w:val=\"22\"/><w:lang w:val=\"de-DE\"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after=\"240\" w:line=\"276\" w:lineRule=\"auto\"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>",
+          "docProps/core.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><cp:coreProperties xmlns:cp=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Bewerbung als Data Engineer (m/w/d)</dc:title><dc:creator>Max Müßig</dc:creator></cp:coreProperties>"
+        },
+        "text": {
+          "[Content_Types].xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/><Override PartName=\"/word/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml\"/><Override PartName=\"/docProps/core.xml\" ContentType=\"application/vnd.openxmlformats-package.core-properties+xml\"/></Types>",
+          "_rels/.rels": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/><Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties\" Target=\"docProps/core.xml\"/></Relationships>",
+          "word/_rels/document.xml.rels": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/></Relationships>",
+          "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:pPr><w:spacing w:after=\"360\"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">Bewerbung als Data Engineer (m/w/d)</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Sehr geehrte Frau Schmidt,</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">mit großem Interesse habe ich Ihre Ausschreibung „Data Engineer“ gelesen. Ich bringe Erfahrung mit Python, SQL und Ähnlichem mit – und Freude an Daten.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Im Studium an der Universität Tübingen habe ich …</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Mit freundlichen Grüßen</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">Max Müßig</w:t></w:r></w:p><w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1418\" w:header=\"709\" w:footer=\"709\" w:gutter=\"0\"/></w:sectPr></w:body></w:document>",
+          "word/styles.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:styles xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii=\"Arial\" w:hAnsi=\"Arial\" w:cs=\"Arial\" w:eastAsia=\"Arial\"/><w:sz w:val=\"22\"/><w:szCs w:val=\"22\"/><w:lang w:val=\"de-DE\"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after=\"240\" w:line=\"276\" w:lineRule=\"auto\"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>",
+          "docProps/core.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><cp:coreProperties xmlns:cp=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Bewerbung als Data Engineer (m/w/d)</dc:title><dc:creator>Max Müßig</dc:creator></cp:coreProperties>"
+        }
+      },
+      "input": {
+        "text": "Sehr geehrte Frau Schmidt,\n\nmit großem Interesse habe ich Ihre Ausschreibung „Data Engineer“ gelesen. Ich bringe Erfahrung mit Python, SQL und Ähnlichem mit – und Freude an Daten.\r\n\r\nIm Studium an der Universität Tübingen habe ich …\n  \nMit freundlichen Grüßen\nMax Müßig",
+        "job": {
+          "company": "Erbe Elektromedizin GmbH",
+          "location": "Tübingen"
+        },
+        "sender": {
+          "name": "Max Müßig",
+          "street": "Hauptstraße 1",
+          "postalCode": "72070",
+          "city": "Tübingen",
+          "email": "max@example.com",
+          "phone": "+49 170 1234567",
+          "letterFont": "Liberation Sans"
+        },
+        "contact": "Frau Eva Schmidt",
+        "subject": "Bewerbung als Data Engineer (m/w/d)",
+        "today": "2026-12-10"
+      },
+      "payload": {
+        "sender": {
+          "name": "Max Müßig",
+          "lines": ["Hauptstraße 1", "72070 Tübingen", "max@example.com, +49 170 1234567"]
+        },
+        "return_line": "Max Müßig, Hauptstraße 1, 72070 Tübingen",
+        "recipient": ["Erbe Elektromedizin GmbH", "z. Hd. Frau Eva Schmidt", "Tübingen"],
+        "date": "Tübingen, 10.12.2026",
+        "font": "Liberation Sans",
+        "subject": "Bewerbung als Data Engineer (m/w/d)",
+        "paragraphs": [
+          ["Sehr geehrte Frau Schmidt,"],
+          [
+            "mit großem Interesse habe ich Ihre Ausschreibung „Data Engineer“ gelesen. Ich bringe Erfahrung mit Python, SQL und Ähnlichem mit – und Freude an Daten."
+          ],
+          ["Im Studium an der Universität Tübingen habe ich …"],
+          ["Mit freundlichen Grüßen", "Max Müßig"]
+        ]
+      },
+      "warnings": [],
+      "pages": 1,
+      "text": [
+        "Max Müßig\nHauptstraße 1\n72070 Tübingen\nmax@example.com, +49 170 1234567\nErbe Elektromedizin GmbH\nz. Hd. Frau Eva Schmidt\nTübingen\nTübingen, 10.12.2026\nBewerbung als Data Engineer (m/w/d)\nSehr geehrte Frau Schmidt,\nmit großem Interesse habe ich Ihre Ausschreibung „Data Engineer“ gelesen. Ich bringe\nErfahrung mit Python, SQL und Ähnlichem mit – und Freude an Daten.\nIm Studium an der Universität Tübingen habe ich …\nMit freundlichen Grüßen\nMax Müßig"
+      ]
+    },
+    {
+      "kind": "letter",
+      "file": "letter-1.pdf",
+      "docx": {
+        "formal": {
+          "[Content_Types].xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/><Override PartName=\"/word/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml\"/><Override PartName=\"/docProps/core.xml\" ContentType=\"application/vnd.openxmlformats-package.core-properties+xml\"/></Types>",
+          "_rels/.rels": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/><Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties\" Target=\"docProps/core.xml\"/></Relationships>",
+          "word/_rels/document.xml.rels": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/></Relationships>",
+          "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:pPr><w:spacing w:after=\"480\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Max Müßig</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">Hauptstraße 1</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">72070 Tübingen</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">max@example.com, +49 170 1234567</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"360\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Erbe Elektromedizin GmbH</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">Tübingen</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"360\"/><w:jc w:val=\"right\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Tübingen, 10.12.2026</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"360\"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">Bewerbung als Data Engineer (m/w/d)</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Sehr geehrte Frau Schmidt,</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">mit großem Interesse habe ich Ihre Ausschreibung „Data Engineer“ gelesen. Ich bringe Erfahrung mit Python, SQL und Ähnlichem mit – und Freude an Daten.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Im Studium an der Universität Tübingen habe ich …</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Mit freundlichen Grüßen</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">Max Müßig</w:t></w:r></w:p><w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1418\" w:header=\"709\" w:footer=\"709\" w:gutter=\"0\"/></w:sectPr></w:body></w:document>",
+          "word/styles.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:styles xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii=\"Georgia\" w:hAnsi=\"Georgia\" w:cs=\"Georgia\" w:eastAsia=\"Georgia\"/><w:sz w:val=\"22\"/><w:szCs w:val=\"22\"/><w:lang w:val=\"de-DE\"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after=\"240\" w:line=\"276\" w:lineRule=\"auto\"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>",
+          "docProps/core.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><cp:coreProperties xmlns:cp=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Bewerbung als Data Engineer (m/w/d)</dc:title><dc:creator>Max Müßig</dc:creator></cp:coreProperties>"
+        },
+        "text": {
+          "[Content_Types].xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/><Override PartName=\"/word/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml\"/><Override PartName=\"/docProps/core.xml\" ContentType=\"application/vnd.openxmlformats-package.core-properties+xml\"/></Types>",
+          "_rels/.rels": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/><Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties\" Target=\"docProps/core.xml\"/></Relationships>",
+          "word/_rels/document.xml.rels": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/></Relationships>",
+          "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:pPr><w:spacing w:after=\"360\"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">Bewerbung als Data Engineer (m/w/d)</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Sehr geehrte Frau Schmidt,</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">mit großem Interesse habe ich Ihre Ausschreibung „Data Engineer“ gelesen. Ich bringe Erfahrung mit Python, SQL und Ähnlichem mit – und Freude an Daten.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Im Studium an der Universität Tübingen habe ich …</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Mit freundlichen Grüßen</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">Max Müßig</w:t></w:r></w:p><w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1418\" w:header=\"709\" w:footer=\"709\" w:gutter=\"0\"/></w:sectPr></w:body></w:document>",
+          "word/styles.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:styles xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii=\"Georgia\" w:hAnsi=\"Georgia\" w:cs=\"Georgia\" w:eastAsia=\"Georgia\"/><w:sz w:val=\"22\"/><w:szCs w:val=\"22\"/><w:lang w:val=\"de-DE\"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after=\"240\" w:line=\"276\" w:lineRule=\"auto\"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>",
+          "docProps/core.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><cp:coreProperties xmlns:cp=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Bewerbung als Data Engineer (m/w/d)</dc:title><dc:creator>Max Müßig</dc:creator></cp:coreProperties>"
+        }
+      },
+      "input": {
+        "text": "Sehr geehrte Frau Schmidt,\n\nmit großem Interesse habe ich Ihre Ausschreibung „Data Engineer“ gelesen. Ich bringe Erfahrung mit Python, SQL und Ähnlichem mit – und Freude an Daten.\r\n\r\nIm Studium an der Universität Tübingen habe ich …\n  \nMit freundlichen Grüßen\nMax Müßig",
+        "job": {
+          "company": "Erbe Elektromedizin GmbH",
+          "location": "Tübingen"
+        },
+        "sender": {
+          "name": "Max Müßig",
+          "street": "Hauptstraße 1",
+          "postalCode": "72070",
+          "city": "Tübingen",
+          "email": "max@example.com",
+          "phone": "+49 170 1234567",
+          "letterFont": "Libertinus Serif"
+        },
+        "contact": "",
+        "subject": "Bewerbung als Data Engineer (m/w/d)",
+        "today": "2026-12-10"
+      },
+      "payload": {
+        "sender": {
+          "name": "Max Müßig",
+          "lines": ["Hauptstraße 1", "72070 Tübingen", "max@example.com, +49 170 1234567"]
+        },
+        "return_line": "Max Müßig, Hauptstraße 1, 72070 Tübingen",
+        "recipient": ["Erbe Elektromedizin GmbH", "Tübingen"],
+        "date": "Tübingen, 10.12.2026",
+        "font": "Libertinus Serif",
+        "subject": "Bewerbung als Data Engineer (m/w/d)",
+        "paragraphs": [
+          ["Sehr geehrte Frau Schmidt,"],
+          [
+            "mit großem Interesse habe ich Ihre Ausschreibung „Data Engineer“ gelesen. Ich bringe Erfahrung mit Python, SQL und Ähnlichem mit – und Freude an Daten."
+          ],
+          ["Im Studium an der Universität Tübingen habe ich …"],
+          ["Mit freundlichen Grüßen", "Max Müßig"]
+        ]
+      },
+      "warnings": [],
+      "pages": 1,
+      "text": [
+        "Max Müßig\nHauptstraße 1\n72070 Tübingen\nmax@example.com, +49 170 1234567\nErbe Elektromedizin GmbH\nTübingen\nTübingen, 10.12.2026\nBewerbung als Data Engineer (m/w/d)\nSehr geehrte Frau Schmidt,\nmit großem Interesse habe ich Ihre Ausschreibung „Data Engineer“ gelesen. Ich bringe Erfahrung mit\nPython, SQL und Ähnlichem mit – und Freude an Daten.\nIm Studium an der Universität Tübingen habe ich …\nMit freundlichen Grüßen\nMax Müßig"
+      ]
+    },
+    {
+      "kind": "letter",
+      "file": "letter-2.pdf",
+      "docx": {
+        "formal": {
+          "[Content_Types].xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/><Override PartName=\"/word/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml\"/><Override PartName=\"/docProps/core.xml\" ContentType=\"application/vnd.openxmlformats-package.core-properties+xml\"/></Types>",
+          "_rels/.rels": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/><Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties\" Target=\"docProps/core.xml\"/></Relationships>",
+          "word/_rels/document.xml.rels": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/></Relationships>",
+          "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:pPr><w:spacing w:after=\"480\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Max Müßig</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">Hauptstraße 1</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">72070 Tübingen</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">max@example.com, +49 170 1234567</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"360\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Erbe Elektromedizin GmbH</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">z. Hd. Herr Dr. Kai Ölmann</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">Tübingen</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"360\"/><w:jc w:val=\"right\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Tübingen, 10.12.2026</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"360\"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">Ein Betreff mit Umlauten: Größe &amp; „Zitat“</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Sehr geehrte Frau Schmidt,</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">mit großem Interesse habe ich Ihre Ausschreibung „Data Engineer“ gelesen. Ich bringe Erfahrung mit Python, SQL und Ähnlichem mit – und Freude an Daten.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Im Studium an der Universität Tübingen habe ich …</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Mit freundlichen Grüßen</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">Max Müßig</w:t></w:r></w:p><w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1418\" w:header=\"709\" w:footer=\"709\" w:gutter=\"0\"/></w:sectPr></w:body></w:document>",
+          "word/styles.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:styles xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\"/><w:sz w:val=\"22\"/><w:szCs w:val=\"22\"/><w:lang w:val=\"de-DE\"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after=\"240\" w:line=\"276\" w:lineRule=\"auto\"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>",
+          "docProps/core.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><cp:coreProperties xmlns:cp=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Ein Betreff mit Umlauten: Größe &amp; „Zitat“</dc:title><dc:creator>Max Müßig</dc:creator></cp:coreProperties>"
+        },
+        "text": {
+          "[Content_Types].xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/><Override PartName=\"/word/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml\"/><Override PartName=\"/docProps/core.xml\" ContentType=\"application/vnd.openxmlformats-package.core-properties+xml\"/></Types>",
+          "_rels/.rels": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/><Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties\" Target=\"docProps/core.xml\"/></Relationships>",
+          "word/_rels/document.xml.rels": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/></Relationships>",
+          "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:pPr><w:spacing w:after=\"360\"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">Ein Betreff mit Umlauten: Größe &amp; „Zitat“</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Sehr geehrte Frau Schmidt,</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">mit großem Interesse habe ich Ihre Ausschreibung „Data Engineer“ gelesen. Ich bringe Erfahrung mit Python, SQL und Ähnlichem mit – und Freude an Daten.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Im Studium an der Universität Tübingen habe ich …</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Mit freundlichen Grüßen</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">Max Müßig</w:t></w:r></w:p><w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1418\" w:header=\"709\" w:footer=\"709\" w:gutter=\"0\"/></w:sectPr></w:body></w:document>",
+          "word/styles.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:styles xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:cs=\"Times New Roman\" w:eastAsia=\"Times New Roman\"/><w:sz w:val=\"22\"/><w:szCs w:val=\"22\"/><w:lang w:val=\"de-DE\"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after=\"240\" w:line=\"276\" w:lineRule=\"auto\"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>",
+          "docProps/core.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><cp:coreProperties xmlns:cp=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Ein Betreff mit Umlauten: Größe &amp; „Zitat“</dc:title><dc:creator>Max Müßig</dc:creator></cp:coreProperties>"
+        }
+      },
+      "input": {
+        "text": "Sehr geehrte Frau Schmidt,\n\nmit großem Interesse habe ich Ihre Ausschreibung „Data Engineer“ gelesen. Ich bringe Erfahrung mit Python, SQL und Ähnlichem mit – und Freude an Daten.\r\n\r\nIm Studium an der Universität Tübingen habe ich …\n  \nMit freundlichen Grüßen\nMax Müßig",
+        "job": {
+          "company": "Erbe Elektromedizin GmbH",
+          "location": "Tübingen"
+        },
+        "sender": {
+          "name": "Max Müßig",
+          "street": "Hauptstraße 1",
+          "postalCode": "72070",
+          "city": "Tübingen",
+          "email": "max@example.com",
+          "phone": "+49 170 1234567",
+          "letterFont": "New Computer Modern"
+        },
+        "contact": "Herr Dr. Kai Ölmann",
+        "subject": "Ein Betreff mit Umlauten: Größe & „Zitat“",
+        "today": "2026-12-10"
+      },
+      "payload": {
+        "sender": {
+          "name": "Max Müßig",
+          "lines": ["Hauptstraße 1", "72070 Tübingen", "max@example.com, +49 170 1234567"]
+        },
+        "return_line": "Max Müßig, Hauptstraße 1, 72070 Tübingen",
+        "recipient": ["Erbe Elektromedizin GmbH", "z. Hd. Herr Dr. Kai Ölmann", "Tübingen"],
+        "date": "Tübingen, 10.12.2026",
+        "font": "New Computer Modern",
+        "subject": "Ein Betreff mit Umlauten: Größe & „Zitat“",
+        "paragraphs": [
+          ["Sehr geehrte Frau Schmidt,"],
+          [
+            "mit großem Interesse habe ich Ihre Ausschreibung „Data Engineer“ gelesen. Ich bringe Erfahrung mit Python, SQL und Ähnlichem mit – und Freude an Daten."
+          ],
+          ["Im Studium an der Universität Tübingen habe ich …"],
+          ["Mit freundlichen Grüßen", "Max Müßig"]
+        ]
+      },
+      "warnings": [],
+      "pages": 1,
+      "text": [
+        "Max Müßig\nHauptstraße 1\n72070 Tübingen\nmax@example.com, +49 170 1234567\nErbe Elektromedizin GmbH\nz. Hd. Herr Dr. Kai Ölmann\nTübingen\nTübingen, 10.12.2026\nEin Betreff mit Umlauten: Größe & „Zitat“\nSehr geehrte Frau Schmidt,\nmit großem Interesse habe ich Ihre Ausschreibung „Data Engineer“ gelesen. Ich bringe\nErfahrung mit Python, SQL und Ähnlichem mit – und Freude an Daten.\nIm Studium an der Universität Tübingen habe ich …\nMit freundlichen Grüßen\nMax Müßig"
+      ]
+    },
+    {
+      "kind": "letter",
+      "file": "letter-3.pdf",
+      "docx": {
+        "formal": {
+          "[Content_Types].xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/><Override PartName=\"/word/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml\"/><Override PartName=\"/docProps/core.xml\" ContentType=\"application/vnd.openxmlformats-package.core-properties+xml\"/></Types>",
+          "_rels/.rels": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/><Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties\" Target=\"docProps/core.xml\"/></Relationships>",
+          "word/_rels/document.xml.rels": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/></Relationships>",
+          "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:pPr><w:spacing w:after=\"480\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Max Müßig</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">Hauptstraße 1</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">72070 Tübingen</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">max@example.com, +49 170 1234567</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"360\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Erbe Elektromedizin GmbH</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">Tübingen</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"360\"/><w:jc w:val=\"right\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Tübingen, 10.12.2026</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"360\"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">Bewerbung als Data Engineer (m/w/d)</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 0: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 1: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 2: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 3: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 4: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 5: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 6: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 7: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 8: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 9: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 10: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 11: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 12: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 13: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1418\" w:header=\"709\" w:footer=\"709\" w:gutter=\"0\"/></w:sectPr></w:body></w:document>",
+          "word/styles.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:styles xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii=\"Arial\" w:hAnsi=\"Arial\" w:cs=\"Arial\" w:eastAsia=\"Arial\"/><w:sz w:val=\"22\"/><w:szCs w:val=\"22\"/><w:lang w:val=\"de-DE\"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after=\"240\" w:line=\"276\" w:lineRule=\"auto\"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>",
+          "docProps/core.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><cp:coreProperties xmlns:cp=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Bewerbung als Data Engineer (m/w/d)</dc:title><dc:creator>Max Müßig</dc:creator></cp:coreProperties>"
+        },
+        "text": {
+          "[Content_Types].xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/><Override PartName=\"/word/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml\"/><Override PartName=\"/docProps/core.xml\" ContentType=\"application/vnd.openxmlformats-package.core-properties+xml\"/></Types>",
+          "_rels/.rels": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/><Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties\" Target=\"docProps/core.xml\"/></Relationships>",
+          "word/_rels/document.xml.rels": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/></Relationships>",
+          "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:pPr><w:spacing w:after=\"360\"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">Bewerbung als Data Engineer (m/w/d)</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 0: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 1: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 2: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 3: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 4: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 5: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 6: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 7: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 8: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 9: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 10: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 11: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 12: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Absatz 13: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</w:t></w:r></w:p><w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1418\" w:header=\"709\" w:footer=\"709\" w:gutter=\"0\"/></w:sectPr></w:body></w:document>",
+          "word/styles.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:styles xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii=\"Arial\" w:hAnsi=\"Arial\" w:cs=\"Arial\" w:eastAsia=\"Arial\"/><w:sz w:val=\"22\"/><w:szCs w:val=\"22\"/><w:lang w:val=\"de-DE\"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after=\"240\" w:line=\"276\" w:lineRule=\"auto\"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>",
+          "docProps/core.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><cp:coreProperties xmlns:cp=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Bewerbung als Data Engineer (m/w/d)</dc:title><dc:creator>Max Müßig</dc:creator></cp:coreProperties>"
+        }
+      },
+      "input": {
+        "text": "Absatz 0: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. \n\nAbsatz 1: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. \n\nAbsatz 2: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. \n\nAbsatz 3: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. \n\nAbsatz 4: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. \n\nAbsatz 5: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. \n\nAbsatz 6: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. \n\nAbsatz 7: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. \n\nAbsatz 8: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. \n\nAbsatz 9: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. \n\nAbsatz 10: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. \n\nAbsatz 11: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. \n\nAbsatz 12: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. \n\nAbsatz 13: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. ",
+        "job": {
+          "company": "Erbe Elektromedizin GmbH",
+          "location": "Tübingen"
+        },
+        "sender": {
+          "name": "Max Müßig",
+          "street": "Hauptstraße 1",
+          "postalCode": "72070",
+          "city": "Tübingen",
+          "email": "max@example.com",
+          "phone": "+49 170 1234567",
+          "letterFont": "Liberation Sans"
+        },
+        "contact": "",
+        "subject": "Bewerbung als Data Engineer (m/w/d)",
+        "today": "2026-12-10"
+      },
+      "payload": {
+        "sender": {
+          "name": "Max Müßig",
+          "lines": ["Hauptstraße 1", "72070 Tübingen", "max@example.com, +49 170 1234567"]
+        },
+        "return_line": "Max Müßig, Hauptstraße 1, 72070 Tübingen",
+        "recipient": ["Erbe Elektromedizin GmbH", "Tübingen"],
+        "date": "Tübingen, 10.12.2026",
+        "font": "Liberation Sans",
+        "subject": "Bewerbung als Data Engineer (m/w/d)",
+        "paragraphs": [
+          [
+            "Absatz 0: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          ],
+          [
+            "Absatz 1: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          ],
+          [
+            "Absatz 2: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          ],
+          [
+            "Absatz 3: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          ],
+          [
+            "Absatz 4: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          ],
+          [
+            "Absatz 5: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          ],
+          [
+            "Absatz 6: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          ],
+          [
+            "Absatz 7: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          ],
+          [
+            "Absatz 8: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          ],
+          [
+            "Absatz 9: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          ],
+          [
+            "Absatz 10: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          ],
+          [
+            "Absatz 11: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          ],
+          [
+            "Absatz 12: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          ],
+          [
+            "Absatz 13: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          ]
+        ]
+      },
+      "warnings": [],
+      "pages": 2,
+      "text": [
+        "Max Müßig\nHauptstraße 1\n72070 Tübingen\nmax@example.com, +49 170 1234567\nErbe Elektromedizin GmbH\nTübingen\nTübingen, 10.12.2026\nBewerbung als Data Engineer (m/w/d)\nAbsatz 0: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum\ndolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing\nelit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.\nAbsatz 1: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum\ndolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing\nelit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.\nAbsatz 2: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum\ndolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing\nelit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.\nAbsatz 3: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum\ndolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing\nelit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.\nAbsatz 4: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum\ndolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing\nelit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.\nAbsatz 5: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum\ndolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing\nMax Müßig Seite 1 von 2",
+        "elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.\nAbsatz 6: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum\ndolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing\nelit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.\nAbsatz 7: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum\ndolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing\nelit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.\nAbsatz 8: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum\ndolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing\nelit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.\nAbsatz 9: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum\ndolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing\nelit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.\nAbsatz 10: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum\ndolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing\nelit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.\nAbsatz 11: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum\ndolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing\nelit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.\nAbsatz 12: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum\ndolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing\nelit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.\nAbsatz 13: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum\ndolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing\nelit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.\nMax Müßig Seite 2 von 2"
+      ]
+    },
+    {
+      "kind": "letter",
+      "file": "letter-4.pdf",
+      "docx": {
+        "formal": {
+          "[Content_Types].xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/><Override PartName=\"/word/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml\"/><Override PartName=\"/docProps/core.xml\" ContentType=\"application/vnd.openxmlformats-package.core-properties+xml\"/></Types>",
+          "_rels/.rels": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/><Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties\" Target=\"docProps/core.xml\"/></Relationships>",
+          "word/_rels/document.xml.rels": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/></Relationships>",
+          "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:pPr><w:spacing w:after=\"360\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Firma</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"360\"/><w:jc w:val=\"right\"/></w:pPr><w:r><w:t xml:space=\"preserve\">10.12.2026</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"360\"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">Bewerbung als Data Engineer (m/w/d)</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Kurz.</w:t></w:r></w:p><w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1418\" w:header=\"709\" w:footer=\"709\" w:gutter=\"0\"/></w:sectPr></w:body></w:document>",
+          "word/styles.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:styles xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii=\"Georgia\" w:hAnsi=\"Georgia\" w:cs=\"Georgia\" w:eastAsia=\"Georgia\"/><w:sz w:val=\"22\"/><w:szCs w:val=\"22\"/><w:lang w:val=\"de-DE\"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after=\"240\" w:line=\"276\" w:lineRule=\"auto\"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>",
+          "docProps/core.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><cp:coreProperties xmlns:cp=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Bewerbung als Data Engineer (m/w/d)</dc:title><dc:creator></dc:creator></cp:coreProperties>"
+        },
+        "text": {
+          "[Content_Types].xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/><Override PartName=\"/word/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml\"/><Override PartName=\"/docProps/core.xml\" ContentType=\"application/vnd.openxmlformats-package.core-properties+xml\"/></Types>",
+          "_rels/.rels": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/><Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties\" Target=\"docProps/core.xml\"/></Relationships>",
+          "word/_rels/document.xml.rels": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/></Relationships>",
+          "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:pPr><w:spacing w:after=\"360\"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">Bewerbung als Data Engineer (m/w/d)</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Kurz.</w:t></w:r></w:p><w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1418\" w:header=\"709\" w:footer=\"709\" w:gutter=\"0\"/></w:sectPr></w:body></w:document>",
+          "word/styles.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:styles xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii=\"Georgia\" w:hAnsi=\"Georgia\" w:cs=\"Georgia\" w:eastAsia=\"Georgia\"/><w:sz w:val=\"22\"/><w:szCs w:val=\"22\"/><w:lang w:val=\"de-DE\"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after=\"240\" w:line=\"276\" w:lineRule=\"auto\"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>",
+          "docProps/core.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><cp:coreProperties xmlns:cp=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Bewerbung als Data Engineer (m/w/d)</dc:title><dc:creator></dc:creator></cp:coreProperties>"
+        }
+      },
+      "input": {
+        "text": "Kurz.",
+        "job": {
+          "company": "",
+          "location": ""
+        },
+        "sender": {
+          "name": "",
+          "street": "",
+          "postalCode": "",
+          "city": "",
+          "email": "",
+          "phone": "",
+          "letterFont": "Libertinus Serif"
+        },
+        "contact": "",
+        "subject": "Bewerbung als Data Engineer (m/w/d)",
+        "today": "2026-12-10"
+      },
+      "payload": {
+        "sender": {
+          "name": "",
+          "lines": []
+        },
+        "return_line": "",
+        "recipient": ["Firma"],
+        "date": "10.12.2026",
+        "font": "Libertinus Serif",
+        "subject": "Bewerbung als Data Engineer (m/w/d)",
+        "paragraphs": [["Kurz."]]
+      },
+      "warnings": [],
+      "pages": 1,
+      "text": ["Firma\n10.12.2026\nBewerbung als Data Engineer (m/w/d)\nKurz."]
+    },
+    {
+      "kind": "cv",
+      "file": "cv-0.pdf",
+      "input": {
+        "profile": {
+          "name": "Max Müßig",
+          "postalCode": "72070",
+          "city": "Tübingen",
+          "email": "max@example.com",
+          "phone": "",
+          "website": "https://max.example",
+          "skills": ["Python", "SQL", "Deutsch (Muttersprache)", "Englisch C1", "Docker", "Ähnlichkeitssuche"],
+          "experiences": [
+            {
+              "id": 11,
+              "title": "Werkstudent Data Science",
+              "company": "Bosch",
+              "location": "Stuttgart",
+              "start": "2023-04-01",
+              "end": null,
+              "description": "  Modelle für Ausfallvorhersage gebaut.  "
+            },
+            {
+              "id": 12,
+              "title": "Praktikum",
+              "company": "Erbe",
+              "location": "",
+              "start": "2021-09-01",
+              "end": "2022-02-28",
+              "description": "Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. "
+            }
+          ],
+          "educations": [
+            {
+              "id": 21,
+              "institution": "Universität Tübingen",
+              "degree": "M.Sc. Informatik",
+              "location": "Tübingen",
+              "start": "2022-10-01",
+              "end": null,
+              "description": ""
+            },
+            {
+              "id": 22,
+              "institution": "Gymnasium",
+              "degree": "",
+              "location": "",
+              "start": null,
+              "end": "2017-06-30",
+              "description": "Abitur 1,4"
+            }
+          ]
+        },
+        "stored": null,
+        "layout": "klassisch",
+        "length": 1,
+        "language": "de"
+      },
+      "content": {
+        "name": "Max Müßig",
+        "headline": "M.Sc. Informatik",
+        "contacts": ["72070 Tübingen", "max@example.com", "https://max.example"],
+        "summary": "",
+        "experience": [
+          {
+            "id": 11,
+            "title": "Werkstudent Data Science",
+            "org": "Bosch, Stuttgart",
+            "when": "seit 04/2023",
+            "description": "Modelle für Ausfallvorhersage gebaut.",
+            "changed": false
+          },
+          {
+            "id": 12,
+            "title": "Praktikum",
+            "org": "Erbe",
+            "when": "09/2021 – 02/2022",
+            "description": "Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet.",
+            "changed": false
+          }
+        ],
+        "education": [
+          {
+            "id": 21,
+            "title": "M.Sc. Informatik",
+            "org": "Universität Tübingen, Tübingen",
+            "when": "seit 10/2022",
+            "description": "",
+            "changed": false
+          },
+          {
+            "id": 22,
+            "title": "Gymnasium",
+            "org": "",
+            "when": "06/2017",
+            "description": "Abitur 1,4",
+            "changed": false
+          }
+        ],
+        "skills": ["Python", "SQL", "Docker", "Ähnlichkeitssuche"],
+        "languages": ["Deutsch (Muttersprache)", "Englisch C1"],
+        "changed": []
+      },
+      "warnings": [],
+      "pages": 1,
+      "text": [
+        "Max Müßig\nM.Sc. Informatik\n72070 Tübingen\nmax@example.com\nhttps://max.example\nERFAHRUNG\nseit 04/2023 Werkstudent Data Science\nBosch, Stuttgart\nModelle für Ausfallvorhersage gebaut.\n09/2021 – 02/2022 Praktikum\nErbe\nDaten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet.\nDaten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet.\nDaten aufbereitet. Daten aufbereitet.\nAUSBILDUNG\nseit 10/2022 M.Sc. Informatik\nUniversität Tübingen, Tübingen\n06/2017 Gymnasium\nAbitur 1,4\nSKILLS\nPython, SQL, Docker, Ähnlichkeitssuche\nSPRACHEN\nDeutsch (Muttersprache), Englisch C1"
+      ]
+    },
+    {
+      "kind": "cv",
+      "file": "cv-1.pdf",
+      "input": {
+        "profile": {
+          "name": "Max Müßig",
+          "postalCode": "72070",
+          "city": "Tübingen",
+          "email": "max@example.com",
+          "phone": "",
+          "website": "https://max.example",
+          "skills": ["Python", "SQL", "Deutsch (Muttersprache)", "Englisch C1", "Docker", "Ähnlichkeitssuche"],
+          "experiences": [
+            {
+              "id": 11,
+              "title": "Werkstudent Data Science",
+              "company": "Bosch",
+              "location": "Stuttgart",
+              "start": "2023-04-01",
+              "end": null,
+              "description": "  Modelle für Ausfallvorhersage gebaut.  "
+            },
+            {
+              "id": 12,
+              "title": "Praktikum",
+              "company": "Erbe",
+              "location": "",
+              "start": "2021-09-01",
+              "end": "2022-02-28",
+              "description": "Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. "
+            }
+          ],
+          "educations": [
+            {
+              "id": 21,
+              "institution": "Universität Tübingen",
+              "degree": "M.Sc. Informatik",
+              "location": "Tübingen",
+              "start": "2022-10-01",
+              "end": null,
+              "description": ""
+            },
+            {
+              "id": 22,
+              "institution": "Gymnasium",
+              "degree": "",
+              "location": "",
+              "start": null,
+              "end": "2017-06-30",
+              "description": "Abitur 1,4"
+            }
+          ]
+        },
+        "stored": {
+          "data": {
+            "headline": "Data Engineer mit ML-Erfahrung",
+            "summary": "Ich baue Datenpipelines.",
+            "experience": [
+              {
+                "id": 12,
+                "description": "Daten aufbereitet."
+              },
+              {
+                "id": 11,
+                "description": "Modelle gebaut."
+              },
+              {
+                "id": 99,
+                "description": "erfunden"
+              }
+            ],
+            "education": [],
+            "skills": ["sql", "Python", "Kochen"]
+          },
+          "changes": [
+            {
+              "key": "headline",
+              "title": "Titelzeile angepasst",
+              "why": "",
+              "applied": true
+            },
+            {
+              "key": "summary",
+              "title": "Kurzprofil auf die Stelle zugeschnitten",
+              "why": "",
+              "applied": true
+            },
+            {
+              "key": "experience_order",
+              "title": "„Praktikum, Erbe“ nach oben",
+              "why": "",
+              "applied": true
+            },
+            {
+              "key": "experience:12",
+              "title": "„Praktikum, Erbe“ gekürzt",
+              "why": "passt",
+              "applied": true
+            },
+            {
+              "key": "experience:11",
+              "title": "„Werkstudent Data Science, Bosch“ gekürzt",
+              "why": "",
+              "applied": true
+            },
+            {
+              "key": "skills",
+              "title": "Skills sortiert und gekürzt",
+              "why": "Fokus",
+              "applied": false
+            }
+          ]
+        },
+        "layout": "modern",
+        "length": 1,
+        "language": "de"
+      },
+      "content": {
+        "name": "Max Müßig",
+        "headline": "Data Engineer mit ML-Erfahrung",
+        "contacts": ["72070 Tübingen", "max@example.com", "https://max.example"],
+        "summary": "Ich baue Datenpipelines.",
+        "experience": [
+          {
+            "id": 12,
+            "title": "Praktikum",
+            "org": "Erbe",
+            "when": "09/2021 – 02/2022",
+            "description": "Daten aufbereitet.",
+            "changed": true
+          },
+          {
+            "id": 11,
+            "title": "Werkstudent Data Science",
+            "org": "Bosch, Stuttgart",
+            "when": "seit 04/2023",
+            "description": "Modelle gebaut.",
+            "changed": true
+          }
+        ],
+        "education": [
+          {
+            "id": 21,
+            "title": "M.Sc. Informatik",
+            "org": "Universität Tübingen, Tübingen",
+            "when": "seit 10/2022",
+            "description": "",
+            "changed": false
+          },
+          {
+            "id": 22,
+            "title": "Gymnasium",
+            "org": "",
+            "when": "06/2017",
+            "description": "Abitur 1,4",
+            "changed": false
+          }
+        ],
+        "skills": ["Python", "SQL", "Docker", "Ähnlichkeitssuche"],
+        "languages": ["Deutsch (Muttersprache)", "Englisch C1"],
+        "changed": ["headline", "summary"]
+      },
+      "warnings": [],
+      "pages": 1,
+      "text": [
+        "Max Müßig\nData Engineer mit ML-Erfahrung\n72070 Tübingen\nmax@example.com\nhttps://max.example\nKurzprofil\nIch baue Datenpipelines.\nErfahrung\n09/2021 – 02/2022 Praktikum\nErbe\nDaten aufbereitet.\nseit 04/2023 Werkstudent Data Science\nBosch, Stuttgart\nModelle gebaut.\nAusbildung\nseit 10/2022 M.Sc. Informatik\nUniversität Tübingen, Tübingen\n06/2017 Gymnasium\nAbitur 1,4\nSkills\nPython, SQL, Docker, Ähnlichkeitssuche\nSprachen\nDeutsch (Muttersprache), Englisch C1"
+      ]
+    },
+    {
+      "kind": "cv",
+      "file": "cv-2.pdf",
+      "input": {
+        "profile": {
+          "name": "Max Müßig",
+          "postalCode": "72070",
+          "city": "Tübingen",
+          "email": "max@example.com",
+          "phone": "",
+          "website": "https://max.example",
+          "skills": ["Python", "SQL", "Deutsch (Muttersprache)", "Englisch C1", "Docker", "Ähnlichkeitssuche"],
+          "experiences": [
+            {
+              "id": 11,
+              "title": "Werkstudent Data Science",
+              "company": "Bosch",
+              "location": "Stuttgart",
+              "start": "2023-04-01",
+              "end": null,
+              "description": "  Modelle für Ausfallvorhersage gebaut.  "
+            },
+            {
+              "id": 12,
+              "title": "Praktikum",
+              "company": "Erbe",
+              "location": "",
+              "start": "2021-09-01",
+              "end": "2022-02-28",
+              "description": "Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. "
+            }
+          ],
+          "educations": [
+            {
+              "id": 21,
+              "institution": "Universität Tübingen",
+              "degree": "M.Sc. Informatik",
+              "location": "Tübingen",
+              "start": "2022-10-01",
+              "end": null,
+              "description": ""
+            },
+            {
+              "id": 22,
+              "institution": "Gymnasium",
+              "degree": "",
+              "location": "",
+              "start": null,
+              "end": "2017-06-30",
+              "description": "Abitur 1,4"
+            }
+          ]
+        },
+        "stored": {
+          "data": {
+            "headline": "Data Engineer mit ML-Erfahrung",
+            "summary": "Ich baue Datenpipelines.",
+            "experience": [
+              {
+                "id": 12,
+                "description": "Daten aufbereitet."
+              },
+              {
+                "id": 11,
+                "description": "Modelle gebaut."
+              },
+              {
+                "id": 99,
+                "description": "erfunden"
+              }
+            ],
+            "education": [],
+            "skills": ["sql", "Python", "Kochen"]
+          },
+          "changes": [
+            {
+              "key": "headline",
+              "title": "Titelzeile angepasst",
+              "why": "",
+              "applied": true
+            },
+            {
+              "key": "summary",
+              "title": "Kurzprofil auf die Stelle zugeschnitten",
+              "why": "",
+              "applied": true
+            },
+            {
+              "key": "experience_order",
+              "title": "„Praktikum, Erbe“ nach oben",
+              "why": "",
+              "applied": true
+            },
+            {
+              "key": "experience:12",
+              "title": "„Praktikum, Erbe“ gekürzt",
+              "why": "passt",
+              "applied": true
+            },
+            {
+              "key": "experience:11",
+              "title": "„Werkstudent Data Science, Bosch“ gekürzt",
+              "why": "",
+              "applied": true
+            },
+            {
+              "key": "skills",
+              "title": "Skills sortiert und gekürzt",
+              "why": "Fokus",
+              "applied": false
+            }
+          ]
+        },
+        "layout": "kompakt",
+        "length": 2,
+        "language": "en"
+      },
+      "content": {
+        "name": "Max Müßig",
+        "headline": "Data Engineer mit ML-Erfahrung",
+        "contacts": ["72070 Tübingen", "max@example.com", "https://max.example"],
+        "summary": "Ich baue Datenpipelines.",
+        "experience": [
+          {
+            "id": 12,
+            "title": "Praktikum",
+            "org": "Erbe",
+            "when": "09/2021 – 02/2022",
+            "description": "Daten aufbereitet.",
+            "changed": true
+          },
+          {
+            "id": 11,
+            "title": "Werkstudent Data Science",
+            "org": "Bosch, Stuttgart",
+            "when": "since 04/2023",
+            "description": "Modelle gebaut.",
+            "changed": true
+          }
+        ],
+        "education": [
+          {
+            "id": 21,
+            "title": "M.Sc. Informatik",
+            "org": "Universität Tübingen, Tübingen",
+            "when": "since 10/2022",
+            "description": "",
+            "changed": false
+          },
+          {
+            "id": 22,
+            "title": "Gymnasium",
+            "org": "",
+            "when": "06/2017",
+            "description": "Abitur 1,4",
+            "changed": false
+          }
+        ],
+        "skills": ["Python", "SQL", "Docker", "Ähnlichkeitssuche"],
+        "languages": ["Deutsch (Muttersprache)", "Englisch C1"],
+        "changed": ["headline", "summary"]
+      },
+      "warnings": [],
+      "pages": 1,
+      "text": [
+        "Max Müßig\nData Engineer mit ML-Erfahrung\n72070 Tübingen\nmax@example.com\nhttps://max.example\nPROFILE\nIch baue Datenpipelines.\nEXPERIENCE\n09/2021 –\n02/2022\nPraktikum\nErbe\nDaten aufbereitet.\nsince 04/2023 Werkstudent Data Science\nBosch, Stuttgart\nModelle gebaut.\nEDUCATION\nsince 10/2022 M.Sc. Informatik\nUniversität Tübingen, Tübingen\n06/2017 Gymnasium\nAbitur 1,4\nSKILLS\nPython, SQL, Docker, Ähnlichkeitssuche\nLANGUAGES\nDeutsch (Muttersprache), Englisch C1"
+      ]
+    },
+    {
+      "kind": "cv",
+      "file": "cv-3.pdf",
+      "input": {
+        "profile": {
+          "name": "Max Müßig",
+          "postalCode": "72070",
+          "city": "Tübingen",
+          "email": "max@example.com",
+          "phone": "",
+          "website": "https://max.example",
+          "skills": ["Python", "SQL", "Deutsch (Muttersprache)", "Englisch C1", "Docker", "Ähnlichkeitssuche"],
+          "experiences": [
+            {
+              "id": 11,
+              "title": "Werkstudent Data Science",
+              "company": "Bosch",
+              "location": "Stuttgart",
+              "start": "2023-04-01",
+              "end": null,
+              "description": "  Modelle für Ausfallvorhersage gebaut.  "
+            },
+            {
+              "id": 12,
+              "title": "Praktikum",
+              "company": "Erbe",
+              "location": "",
+              "start": "2021-09-01",
+              "end": "2022-02-28",
+              "description": "Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. "
+            }
+          ],
+          "educations": [
+            {
+              "id": 21,
+              "institution": "Universität Tübingen",
+              "degree": "M.Sc. Informatik",
+              "location": "Tübingen",
+              "start": "2022-10-01",
+              "end": null,
+              "description": ""
+            },
+            {
+              "id": 22,
+              "institution": "Gymnasium",
+              "degree": "",
+              "location": "",
+              "start": null,
+              "end": "2017-06-30",
+              "description": "Abitur 1,4"
+            }
+          ]
+        },
+        "stored": {
+          "data": {},
+          "changes": []
+        },
+        "layout": "modern",
+        "length": 2,
+        "language": "en"
+      },
+      "content": {
+        "name": "Max Müßig",
+        "headline": "M.Sc. Informatik",
+        "contacts": ["72070 Tübingen", "max@example.com", "https://max.example"],
+        "summary": "",
+        "experience": [
+          {
+            "id": 11,
+            "title": "Werkstudent Data Science",
+            "org": "Bosch, Stuttgart",
+            "when": "since 04/2023",
+            "description": "Modelle für Ausfallvorhersage gebaut.",
+            "changed": false
+          },
+          {
+            "id": 12,
+            "title": "Praktikum",
+            "org": "Erbe",
+            "when": "09/2021 – 02/2022",
+            "description": "Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet.",
+            "changed": false
+          }
+        ],
+        "education": [
+          {
+            "id": 21,
+            "title": "M.Sc. Informatik",
+            "org": "Universität Tübingen, Tübingen",
+            "when": "since 10/2022",
+            "description": "",
+            "changed": false
+          },
+          {
+            "id": 22,
+            "title": "Gymnasium",
+            "org": "",
+            "when": "06/2017",
+            "description": "Abitur 1,4",
+            "changed": false
+          }
+        ],
+        "skills": ["Python", "SQL", "Docker", "Ähnlichkeitssuche"],
+        "languages": ["Deutsch (Muttersprache)", "Englisch C1"],
+        "changed": []
+      },
+      "warnings": [],
+      "pages": 1,
+      "text": [
+        "Max Müßig\nM.Sc. Informatik\n72070 Tübingen\nmax@example.com\nhttps://max.example\nExperience\nsince 04/2023 Werkstudent Data Science\nBosch, Stuttgart\nModelle für Ausfallvorhersage gebaut.\n09/2021 – 02/2022 Praktikum\nErbe\nDaten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten\naufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet. Daten\naufbereitet. Daten aufbereitet. Daten aufbereitet. Daten aufbereitet.\nEducation\nsince 10/2022 M.Sc. Informatik\nUniversität Tübingen, Tübingen\n06/2017 Gymnasium\nAbitur 1,4\nSkills\nPython, SQL, Docker, Ähnlichkeitssuche\nLanguages\nDeutsch (Muttersprache), Englisch C1"
+      ]
+    }
+  ]
+}

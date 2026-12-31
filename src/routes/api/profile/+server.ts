@@ -1,0 +1,2 @@
+// The unversioned /api alias; answers marked deprecated.
+export { fallback, trailingSlash } from "../v1/profile/+server.ts";

@@ -1,0 +1,389 @@
+{
+  "source": "Recorded with RATELIMIT_ENABLED=1 and the clock fixed at `now` seconds: the 429 answers, deprecation headers of the older agent paths, counter slots and saturation.",
+  "now": 1700000000.25,
+  "cases": [
+    {
+      "name": "login 11th (codes before)",
+      "codes": [400, 400, 400, 400, 400, 400, 400, 400, 400, 400]
+    },
+    {
+      "name": "login 11th",
+      "attempts": 11,
+      "status": 429,
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Retry-After": "60",
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "same-origin",
+        "Cross-Origin-Opener-Policy": "same-origin"
+      },
+      "body": "Zu viele Anfragen. Warte kurz und versuch es dann noch einmal."
+    },
+    {
+      "name": "register 6th (codes before)",
+      "codes": [400, 400, 400, 400, 400]
+    },
+    {
+      "name": "register 6th",
+      "attempts": 6,
+      "status": 429,
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Retry-After": "3600",
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "same-origin",
+        "Cross-Origin-Opener-Policy": "same-origin"
+      },
+      "body": "Zu viele Anfragen. Warte kurz und versuch es dann noch einmal."
+    },
+    {
+      "name": "feedback 11th (codes before)",
+      "codes": [400, 400, 400, 400, 400, 400, 400, 400, 400, 400]
+    },
+    {
+      "name": "feedback 11th",
+      "attempts": 11,
+      "status": 429,
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Retry-After": "3600",
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "same-origin",
+        "Cross-Origin-Opener-Policy": "same-origin"
+      },
+      "body": "Zu viele Anfragen. Warte kurz und versuch es dann noch einmal."
+    },
+    {
+      "name": "session write 61st (codes before)",
+      "codes": [
+        404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404,
+        404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404,
+        404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404
+      ]
+    },
+    {
+      "name": "session write 61st",
+      "attempts": 61,
+      "status": 429,
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Retry-After": "60",
+        "Vary": "Cookie",
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "same-origin",
+        "Cross-Origin-Opener-Policy": "same-origin"
+      },
+      "body": "Zu viele Anfragen. Warte kurz und versuch es dann noch einmal."
+    },
+    {
+      "name": "session write from another IP, same user",
+      "attempts": 1,
+      "status": 429,
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Retry-After": "60",
+        "Vary": "Cookie",
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "same-origin",
+        "Cross-Origin-Opener-Policy": "same-origin"
+      },
+      "body": "Zu viele Anfragen. Warte kurz und versuch es dann noch einmal."
+    },
+    {
+      "name": "session read still works",
+      "attempts": 1,
+      "status": 404,
+      "headers": {
+        "Content-Type": "text/html; charset=utf-8",
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "same-origin",
+        "Cross-Origin-Opener-Policy": "same-origin"
+      },
+      "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Not Found</title>\n</head>\n<body>\n  <h1>Not Found</h1><p>The requested resource was not found on this server.</p>\n</body>\n</html>\n"
+    },
+    {
+      "name": "anonymous write from the same IP",
+      "attempts": 1,
+      "status": 404,
+      "headers": {
+        "Content-Type": "text/html; charset=utf-8",
+        "Vary": "Cookie",
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "same-origin",
+        "Cross-Origin-Opener-Policy": "same-origin"
+      },
+      "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Not Found</title>\n</head>\n<body>\n  <h1>Not Found</h1><p>The requested resource was not found on this server.</p>\n</body>\n</html>\n"
+    },
+    {
+      "name": "token write 61st (codes before)",
+      "codes": [
+        400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400,
+        400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400,
+        400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400
+      ]
+    },
+    {
+      "name": "token write 61st",
+      "attempts": 61,
+      "status": 429,
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Retry-After": "60",
+        "Vary": "Cookie",
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "same-origin",
+        "Cross-Origin-Opener-Policy": "same-origin"
+      },
+      "body": "Zu viele Anfragen. Warte kurz und versuch es dann noch einmal."
+    },
+    {
+      "name": "token write on the legacy path, same IP",
+      "attempts": 1,
+      "status": 429,
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Retry-After": "60",
+        "Vary": "Cookie",
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "same-origin",
+        "Cross-Origin-Opener-Policy": "same-origin",
+        "Deprecation": "true",
+        "Link": "</api/v1/jobs>; rel=\"successor-version\""
+      },
+      "body": "Zu viele Anfragen. Warte kurz und versuch es dann noch einmal."
+    },
+    {
+      "name": "token write from the extension, same IP",
+      "attempts": 1,
+      "status": 429,
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Retry-After": "60",
+        "Vary": "Origin",
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "same-origin",
+        "Cross-Origin-Opener-Policy": "same-origin",
+        "Access-Control-Allow-Origin": "moz-extension://abc",
+        "Access-Control-Allow-Headers": "Authorization, Content-Type",
+        "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS"
+      },
+      "body": "Zu viele Anfragen. Warte kurz und versuch es dann noch einmal."
+    },
+    {
+      "name": "token read, same IP",
+      "attempts": 1,
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Vary": "Accept",
+        "Allow": "GET, POST, HEAD, OPTIONS",
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "same-origin",
+        "Cross-Origin-Opener-Policy": "same-origin"
+      },
+      "body": "[]"
+    },
+    {
+      "name": "agent hits are not limited, same IP",
+      "attempts": 1,
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Vary": "Accept",
+        "Allow": "POST, OPTIONS",
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "same-origin",
+        "Cross-Origin-Opener-Policy": "same-origin"
+      },
+      "body": "{\"created\":0}"
+    },
+    {
+      "name": "agent hits legacy, same IP",
+      "attempts": 1,
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Vary": "Accept",
+        "Allow": "POST, OPTIONS",
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "same-origin",
+        "Cross-Origin-Opener-Policy": "same-origin",
+        "Deprecation": "true",
+        "Link": "</api/v1/agent/hits>; rel=\"successor-version\""
+      },
+      "body": "{\"created\":0}"
+    },
+    {
+      "name": "agent context legacy",
+      "attempts": 1,
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Vary": "Accept",
+        "Allow": "GET, HEAD, OPTIONS",
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "same-origin",
+        "Cross-Origin-Opener-Policy": "same-origin",
+        "Deprecation": "true",
+        "Link": "</api/v1/agent/context>; rel=\"successor-version\""
+      },
+      "body": "{\"ai_matching\":true,\"excluded_terms\":[],\"material\":{\"city\":\"\"},\"not_wanted\":\"\",\"liked\":[],\"disliked\":[]}"
+    },
+    {
+      "name": "agent context v1",
+      "attempts": 1,
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Vary": "Accept",
+        "Allow": "GET, HEAD, OPTIONS",
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "same-origin",
+        "Cross-Origin-Opener-Policy": "same-origin"
+      },
+      "body": "{\"ai_matching\":true,\"excluded_terms\":[],\"material\":{\"city\":\"\"},\"not_wanted\":\"\",\"liked\":[],\"disliked\":[]}"
+    },
+    {
+      "name": "mcp not write-limited, same IP",
+      "attempts": 1,
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Cache-Control": "no-store",
+        "Referrer-Policy": "no-referrer",
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Cross-Origin-Opener-Policy": "same-origin"
+      },
+      "body": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {}}"
+    }
+  ],
+  "slots": [
+    {
+      "key": "w:u1",
+      "period": 60,
+      "slot": "47387b6096b08314b296fe8a5b659f81acea0e058bcd7c6a0bbb31aac4d4ef8f",
+      "expires_at": "2023-11-14T22:14:05+00:00"
+    },
+    {
+      "key": "/internal/auth/login:10.0.0.1",
+      "period": 60,
+      "slot": "371f4b1e64717171d0422a151d9fe23b13f51202180bce63e1682bae1fcb1292",
+      "expires_at": "2023-11-14T22:14:05+00:00"
+    },
+    {
+      "key": "commute:7",
+      "period": 3600,
+      "slot": "dc04e71f9f22d04faf0204d06ba59f01df5df1b15666ed9cb88270dd2c263829",
+      "expires_at": "2023-11-14T23:00:05+00:00"
+    },
+    {
+      "key": "ors:day",
+      "period": 86400,
+      "slot": "92afc16da745312bde58b55afdf7230a11841dc49d7e7d40c4e229874758f052",
+      "expires_at": "2023-11-15T00:00:05+00:00"
+    }
+  ],
+  "saturation": [
+    {
+      "limit": 3,
+      "steps": [
+        {
+          "amount": 1,
+          "over": false,
+          "hits": 1
+        },
+        {
+          "amount": 1,
+          "over": false,
+          "hits": 2
+        },
+        {
+          "amount": 1,
+          "over": false,
+          "hits": 3
+        },
+        {
+          "amount": 1,
+          "over": true,
+          "hits": 4
+        },
+        {
+          "amount": 1,
+          "over": true,
+          "hits": 4
+        }
+      ]
+    },
+    {
+      "limit": 3,
+      "steps": [
+        {
+          "amount": 10,
+          "over": true,
+          "hits": 4
+        },
+        {
+          "amount": 1,
+          "over": true,
+          "hits": 4
+        }
+      ]
+    },
+    {
+      "limit": 60,
+      "steps": [
+        {
+          "amount": 9,
+          "over": false,
+          "hits": 9
+        },
+        {
+          "amount": 9,
+          "over": false,
+          "hits": 18
+        },
+        {
+          "amount": 9,
+          "over": false,
+          "hits": 27
+        },
+        {
+          "amount": 9,
+          "over": false,
+          "hits": 36
+        },
+        {
+          "amount": 9,
+          "over": false,
+          "hits": 45
+        },
+        {
+          "amount": 9,
+          "over": false,
+          "hits": 54
+        },
+        {
+          "amount": 9,
+          "over": true,
+          "hits": 61
+        }
+      ]
+    }
+  ]
+}

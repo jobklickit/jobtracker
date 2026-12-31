@@ -1,0 +1,2 @@
+ALTER TABLE "job_actions" DROP CONSTRAINT "job_actions_suggestion_key_check";--> statement-breakpoint
+ALTER TABLE "job_actions" ADD CONSTRAINT "job_actions_suggestion_key_check" CHECK ("job_actions"."suggestion_key" in ('', 'receipt', 'prepare', 'followup', 'review') or "job_actions"."suggestion_key" ~ '^interview-thanks-[0-9]+$');
