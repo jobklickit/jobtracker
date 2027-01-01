@@ -79,7 +79,8 @@ salary_known: true only if the user wants a stated salary. exclude_staffing: tru
 attributes: only for a property the user names; codes from this list, nothing else:
 {attributes}
 attributes_absent: rarely. It keeps only jobs whose ad explicitly says the property does NOT apply (extra.travel:
-  "keine Reisetätigkeit"); every job that doesn't mention it is dropped. So never use it to avoid something (no
+  "keine Reisetätigkeit"); every job that doesn't mention it is dropped. Only the education codes also keep jobs that
+  don't mention them, so education.university is right for "ohne Studium". Otherwise never use it to avoid something (no
   Werkstudent, no Praktikum, no Befristung): use excluded_text or offer_types for that.
 sort: relevance; newest for "neueste"; salary_desc for "best bezahlt".
 not-wanted (in the profile): jobs the user discarded and why. Learn from the reasons when they fit this request: e.g.
