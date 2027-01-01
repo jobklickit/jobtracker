@@ -43,7 +43,9 @@ const created = new Set<string>();
 
 export function getBoss(): Promise<PgBoss> {
   boss ??= (async () => {
-    const instance = new PgBoss({ ...env.postgres, schema: "pgboss" });
+    // Web and worker each have an application pool of ten. Keep both queue
+    // pools within the 40 connections alongside LISTEN, health checks and backups.
+    const instance = new PgBoss({ ...env.postgres, schema: "pgboss", max: 4 });
     instance.on("error", (error) => console.error("queue error", error));
     await instance.start();
     return instance;

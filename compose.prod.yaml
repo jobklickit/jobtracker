@@ -56,7 +56,8 @@ services:
     image: postgres:19-alpine
     <<: *logging
     restart: unless-stopped
-    command: postgres -c shared_buffers=128MB -c max_connections=40 -c work_mem=4MB -c maintenance_work_mem=64MB
+    # Share the 2 GiB host with the search index and its own database.
+    command: postgres -c shared_buffers=64MB -c max_connections=40 -c work_mem=4MB -c maintenance_work_mem=64MB
     mem_limit: 512m
     environment:
       POSTGRES_DB: jobtracker

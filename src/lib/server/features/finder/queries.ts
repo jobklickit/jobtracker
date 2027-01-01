@@ -120,7 +120,22 @@ export interface FinderData {
   today: string;
 }
 
-type Row = typeof suggestions.$inferSelect;
+const jobFields = {
+  id: suggestions.id,
+  title: suggestions.title,
+  company: suggestions.company,
+  location: suggestions.location,
+  url: suggestions.url,
+  snippet: suggestions.snippet,
+  tags: suggestions.tags,
+  foundAt: suggestions.foundAt,
+  dismissReason: suggestions.dismissReason,
+  fitReason: suggestions.fitReason,
+  agentId: suggestions.agentId,
+  postedAt: suggestions.postedAt,
+};
+
+type Row = Pick<typeof suggestions.$inferSelect, keyof typeof jobFields>;
 
 function job(s: Row): FinderJob {
   return {
@@ -241,12 +256,19 @@ export async function finderPage(ctx: Ctx): Promise<FinderData> {
   const mine = eq(suggestions.ownerId, ctx.user.id);
   const [open, dismissed, [total], profile, watches, home] = await Promise.all([
     ctx.db
-      .select()
+      .select({
+        ...jobFields,
+        adText: suggestions.adText,
+        glance: suggestions.glance,
+        commuteMinutes: suggestions.commuteMinutes,
+        commuteFrom: suggestions.commuteFrom,
+        commuteCheckedAt: suggestions.commuteCheckedAt,
+      })
       .from(suggestions)
       .where(and(mine, isNull(suggestions.dismissedAt)))
       .orderBy(desc(suggestions.foundAt), asc(suggestions.id)),
     ctx.db
-      .select()
+      .select(jobFields)
       .from(suggestions)
       .where(and(mine, isNotNull(suggestions.dismissedAt)))
       .orderBy(desc(suggestions.dismissedAt), asc(suggestions.id))

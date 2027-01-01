@@ -13,7 +13,8 @@ export const plural = (n: number, one: string, many: string) => `${n} ${n === 1 
 
 const utc = (day: string) => Date.parse(`${day}T00:00:00Z`);
 const dayMonth = (day: string) => `${day.slice(8, 10)}.${day.slice(5, 7)}.`;
-const berlinDay = (at: Date | string) => new Date(at).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+const berlinCalendar = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" });
+const berlinDay = (at: Date | string) => berlinCalendar.format(new Date(at));
 
 /** "heute", "gestern", "vor N Tagen" within a week, else "29.10.". */
 export function relativeDay(at: Date | string, today: string): string {

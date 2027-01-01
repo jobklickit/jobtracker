@@ -1,0 +1,13 @@
+# VPS override. Keep the public site URL for browser links. Only server-side
+# API calls go directly to Nginx, with the same API key, quotas and timeouts.
+x-finder: &finder
+  networks: [default, finder]
+  environment:
+    JOBDATA_URL: ${JOBDATA_URL:-http://jobdata-proxy:8080}
+services:
+  web: *finder
+  worker: *finder
+networks:
+  finder:
+    external: true
+    name: jobklick-finder

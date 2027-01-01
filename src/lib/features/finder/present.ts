@@ -26,19 +26,18 @@ export function missing(check: NonNullable<Checked["check"]>): string {
 }
 
 /** Berlin's calendar day of a time ("YYYY-MM-DD"), the same on the server and in the browser. */
-const berlinDay = (value: Date) =>
-  new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Europe/Berlin",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(value);
+const berlinCalendar = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Europe/Berlin",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
 
 const POSTED = "Veröffentlicht ";
 
 /** When the ad went online ("YYYY-MM-DD"): the job database's posted_at, or the "Veröffentlicht …" tag. */
 export function postedOn(job: Pick<FinderJob, "postedAt" | "tags">): string {
-  if (job.postedAt) return berlinDay(new Date(job.postedAt));
+  if (job.postedAt) return berlinCalendar.format(new Date(job.postedAt));
   const [, d, m, y] = job.tags?.find((tag) => tag.startsWith(POSTED))?.match(/(\d{2})\.(\d{2})\.(\d{4})/) ?? [];
   return y ? `${y}-${m}-${d}` : "";
 }

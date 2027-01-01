@@ -10,9 +10,10 @@ export const STATUS_LABELS: Record<JobStatus, string> = {
   REJECTED: "Absage",
 };
 
+const berlinCalendar = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" });
 /** Today in Berlin as "YYYY-MM-DD". */
 export function berlinToday(now = new Date()): string {
-  return now.toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+  return berlinCalendar.format(now);
 }
 
 /** The Berlin date of a timestamp. */

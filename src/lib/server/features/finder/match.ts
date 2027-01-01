@@ -12,7 +12,7 @@ export function casefold(text: string): string {
 
 /** Old `normalized`: NFKC, case-folded, whitespace collapsed. */
 export function normalized(text: string): string {
-  return casefold(text.normalize("NFKC")).split(/\s+/).filter(Boolean).join(" ");
+  return casefold(text.normalize("NFKC")).trim().replace(/\s+/g, " ");
 }
 
 /** Old `unique_terms`: whitespace collapsed, the first spelling of each normalized term kept. */
@@ -54,6 +54,8 @@ function termPattern(term: string): RegExp {
   if (!pattern) {
     const variants = [term, ...(PREFERENCE_ALIASES[normalized(term)] ?? [])];
     pattern = new RegExp(variants.map((v) => `(?<!${W})${escapeRe(normalized(v))}(?!${W})`).join("|"), "u");
+    // A long-lived worker sees different free-text terms from every profile.
+    if (termPatterns.size >= 512) termPatterns.clear();
     termPatterns.set(term, pattern);
   }
   return pattern;
@@ -66,6 +68,7 @@ export function mentioned(term: string, text: string): boolean {
 
 /** Match a batch of interests against one ad without normalizing the entire ad for each term. */
 export function mentionedTerms(terms: readonly string[], text: string): string[] {
+  if (!terms.length) return [];
   const source = normalized(text);
   return terms.filter((term) => termPattern(term).test(source));
 }
@@ -114,15 +117,15 @@ export interface PreferenceMatch {
 /** Old `match_preferences` without AI: wanted job types in the title, wanted fields in title and text; exclusions in
  *  the title only. */
 export function matchPreferences(profile: Profile, title: string, text = ""): PreferenceMatch {
-  const types = `${title} `;
-  const fields = `${title} ${plainText(text)}`;
-  const matched: PreferenceMatch["matched"] = [];
-  for (const [kind, terms, source] of [
-    ["Stellenart", profile.wantedJobTypes, types],
-    ["Bereich", profile.wantedFields, fields],
-  ] as const)
-    for (const term of terms) if (mentioned(term, source)) matched.push({ kind, term });
-  return { matched, excluded: profile.excludedKeywords.filter((term) => mentioned(term, title)) };
+  const types = mentionedTerms(profile.wantedJobTypes, title);
+  const fields = profile.wantedFields.length ? mentionedTerms(profile.wantedFields, `${title} ${plainText(text)}`) : [];
+  return {
+    matched: [
+      ...types.map((term) => ({ kind: "Stellenart", term })),
+      ...fields.map((term) => ({ kind: "Bereich", term })),
+    ],
+    excluded: mentionedTerms(profile.excludedKeywords, title),
+  };
 }
 
 // ---- A profile's skills in a text ----
@@ -152,18 +155,24 @@ const alternation = (words: string[]) => `(?<!${W})(?:${words.map((w) => escapeR
 /** Python's `finditer` over `loose|exact` (alternation order, no overlaps), with `loose` case-insensitive. */
 function scan(text: string, loose: RegExp | null, exact: RegExp | null): string[] {
   const out: string[] = [];
-  let at = 0;
-  while (at < text.length) {
-    let match: RegExpExecArray | null = null;
-    for (const regex of [loose, exact]) {
-      if (!regex || match) continue;
-      regex.lastIndex = at;
-      match = regex.exec(text);
+  // Let the regexp engine skip unmatched spans. Keep the next match from each
+  // pattern until consumed or overlapped. At the same position, loose wins.
+  if (loose) loose.lastIndex = 0;
+  if (exact) exact.lastIndex = 0;
+  let a = loose?.exec(text);
+  let b = exact?.exec(text);
+  while (a || b) {
+    const next = a && (!b || a.index <= b.index) ? a : b!;
+    out.push(next[0]);
+    const end = next.index + next[0].length;
+    if (loose && a && a.index < end) {
+      loose.lastIndex = end;
+      a = loose.exec(text);
     }
-    if (match) {
-      out.push(match[0]);
-      at += Math.max(match[0].length, 1);
-    } else at += 1;
+    if (exact && b && b.index < end) {
+      exact.lastIndex = end;
+      b = exact.exec(text);
+    }
   }
   return out;
 }
@@ -171,20 +180,27 @@ function scan(text: string, loose: RegExp | null, exact: RegExp | null): string[
 /** Old `found`: the keywords that occur in plain text, in their order. Short ones (up to 2 characters, "R", "Go")
  *  must match their case; longer ones match in any case. */
 export function found(text: string, keywords: string[]): string[] {
+  return skillMatcher(keywords)(text);
+}
+
+function skillMatcher(keywords: string[]) {
   const words = keywords.map((k) => k.trim()).filter(Boolean);
-  if (!text || !words.length) return [];
+  if (!words.length) return (): string[] => [];
   const source = new Map<string, string>();
   for (const k of words) for (const v of variants(k)) if (!source.has(casefold(v))) source.set(casefold(v), k);
   const ordered = [...new Set(words.flatMap(variants))].sort((a, b) => b.length - a.length);
   const exact = ordered.filter((k) => k.length <= 2);
   const loose = ordered.filter((k) => k.length > 2);
-  const seen = scan(
-    escapeHtml(text),
-    loose.length ? new RegExp(alternation(loose), "iuy") : null,
-    exact.length ? new RegExp(alternation(exact), "uy") : null,
-  ).map((m) => casefold(unescapeHtml(m)));
-  const hits = new Set(seen.flatMap((v) => (source.has(v) ? [source.get(v)!] : [])));
-  return words.filter((k) => hits.has(k));
+  const insensitive = loose.length ? new RegExp(alternation(loose), "iug") : null;
+  const sensitive = exact.length ? new RegExp(alternation(exact), "ug") : null;
+  return (text: string) => {
+    const hits = new Set<string>();
+    for (const match of scan(escapeHtml(text), insensitive, sensitive)) {
+      const skill = source.get(casefold(unescapeHtml(match)));
+      if (skill) hits.add(skill);
+    }
+    return words.filter((k) => hits.has(k));
+  };
 }
 
 // ---- The skill check of a suggestion ----
@@ -244,10 +260,13 @@ export function skillBase(skill: string): string {
 }
 
 /** Old `profile_skills`: base → the skill as written; one letter ("C", "R") would match inside "C++" or "R&D". */
-export function profileSkills(skills: string[]): Map<string, string> {
+export function profileSkills(skills: string[]) {
   const out = new Map<string, string>();
-  for (const s of skills) if (skillBase(s).length > 1) out.set(skillBase(s), s);
-  return out;
+  for (const skill of skills) {
+    const base = skillBase(skill);
+    if (base.length > 1) out.set(base, skill);
+  }
+  return { bases: out, find: skillMatcher([...out.values()]) };
 }
 
 /** Without AI: skills the text names that the profile has / doesn't list, and the wishes and exclusions found. */
@@ -278,14 +297,16 @@ export function suggestionCheck(
 ): SuggestionCheck {
   const text = [suggestion.title, suggestion.snippet, suggestion.adText].filter(Boolean).join(" ");
   const plain = normalized(text);
-  const have = found(text, [...skills.values()]);
-  const covered = new Set([...have.map(skillBase), ...skills.keys()]);
+  const have = skills.find(text);
   const named = [...new Set(Array.from(plain.matchAll(VOCABULARY_RE), (m) => m[0]))];
-  const missing = named.filter((term) => !covered.has(term)).map((term) => label(term, text));
+  const missing = named
+    .filter((term) => !skills.bases.has(term))
+    .slice(0, 8)
+    .map((term) => label(term, text));
   const prefs = matchPreferences(profile, suggestion.title, `${suggestion.snippet} ${suggestion.adText}`);
   return {
     have,
-    missing: missing.slice(0, 8),
+    missing,
     wishes: prefs.matched.map((item) => item.term),
     excluded: prefs.excluded,
     source: suggestion.adText ? "ad" : "snippet",

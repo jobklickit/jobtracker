@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { describe as group, expect, it } from "vitest";
 import { jobQueryPrompt } from "../src/lib/server/features/finder/job-query.ts";
-import { excludedTerms, suggestionCheck } from "../src/lib/server/features/finder/match.ts";
+import { excludedTerms, profileSkills, suggestionCheck } from "../src/lib/server/features/finder/match.ts";
 import {
   agentChoice,
   chips,
@@ -127,4 +127,20 @@ group("saved searches and the AI's prompt (recorded)", () => {
     for (const { wish, material, attributes, prompt } of vectors.job_query_prompt)
       expect(jobQueryPrompt(wish, material, attributes)).toBe(prompt);
   });
+});
+
+it("reuses skill patterns across ads while preserving case and longest matches", () => {
+  const profile = {
+    skills: ["Go", "Go Team", "Java", "Java Script", "IT"],
+    wantedJobTypes: ["Trainee"],
+    wantedFields: ["Entwicklung"],
+    excludedKeywords: ["Praktikum"],
+  };
+  const skills = profileSkills(profile.skills);
+  const check = (title: string) => suggestionCheck(profile, { title, snippet: "Entwicklung", adText: "" }, skills);
+  const first = check("Go Team mit JAVA SCRIPT und IT");
+  expect(first.have).toEqual(["Go Team", "Java Script", "IT"]);
+  expect(first.wishes).toEqual(["Entwicklung"]);
+  expect(check("go it Java").have).toEqual(["Java"]);
+  expect(check("Go Team mit JAVA SCRIPT und IT")).toEqual(first);
 });

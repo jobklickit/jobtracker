@@ -143,7 +143,11 @@ function searchMaterial(profile: FinderProfile): Record<string, string> {
 }
 
 /** What an AI may know about the user's search: entries, wishes and the city (also the job agent's `material`). */
-export async function searchProfileMaterial(db: Db | Tx, userId: number, profile: FinderProfile) {
+export async function searchProfileMaterial(
+  db: Db | Tx,
+  userId: number,
+  profile: FinderProfile,
+): Promise<Record<string, string>> {
   return { ...(await profileEntries(db, userId, profile.skills)), ...searchMaterial(profile), city: profile.city };
 }
 
@@ -186,13 +190,14 @@ export async function buildQuery(
   wish: string,
   needAi = false,
 ): Promise<{ query: FinderQuery; info: SearchInfo; labels: Record<string, string> }> {
-  const profile = await finderProfile(ctx.db, ctx.user.id);
-  const catalog = await jobdata.attributes();
+  const [profile, catalog] = await Promise.all([finderProfile(ctx.db, ctx.user.id), jobdata.attributes()]);
   let raw: FinderQuery;
   let ai: boolean;
   try {
-    const material: Record<string, string> = await searchProfileMaterial(ctx.db, ctx.user.id, profile);
-    const rejected = await notWanted(ctx.db, ctx.user.id);
+    const [material, rejected] = await Promise.all([
+      searchProfileMaterial(ctx.db, ctx.user.id, profile),
+      notWanted(ctx.db, ctx.user.id),
+    ]);
     if (rejected) material["not-wanted"] = rejected;
     raw = { ...(await jobQuery(ctx, wish, material, catalog)) };
     ai = true;
@@ -291,6 +296,20 @@ export async function storeRanked(
   let known = 0;
   let read = 0;
   const now = new Date();
+  // A conflict consumes a hit but leaves a slot open. Never inspect a later
+  // hit until we know the current batch cannot fill the requested page.
+  const pending: (typeof suggestions.$inferInsert)[] = [];
+  async function flush() {
+    if (!pending.length) return;
+    const inserted = await db
+      .insert(suggestions)
+      .values(pending)
+      .onConflictDoNothing({ target: [suggestions.ownerId, suggestions.jobdataId] })
+      .returning({ id: suggestions.id });
+    created += inserted.length;
+    known += pending.length - inserted.length;
+    pending.length = 0;
+  }
   for (const hit of hits) {
     if (created >= limit) break;
     read += 1;
@@ -331,14 +350,10 @@ export async function storeRanked(
       postedAt: postedAt(hit),
       agentId: agent?.id ?? null,
     };
-    const inserted = await db
-      .insert(suggestions)
-      .values(values)
-      .onConflictDoNothing({ target: [suggestions.ownerId, suggestions.jobdataId] })
-      .returning({ id: suggestions.id });
-    if (inserted.length) created += 1;
-    else known += 1;
+    pending.push(values);
+    if (pending.length >= limit - created) await flush();
   }
+  await flush();
   if (agent && created)
     await db
       .update(searchAgents)
