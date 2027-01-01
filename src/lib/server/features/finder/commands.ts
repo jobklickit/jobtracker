@@ -7,6 +7,7 @@ import { aiFailureMessage, describeAiError } from "../../ai/errors.ts";
 import type { Ctx } from "../../context.ts";
 import { notes, searchAgents, suggestions } from "../../db/schema/index.ts";
 import { parse, ValidationError } from "../../errors.ts";
+import { HttpError } from "../../integrations/http.ts";
 import { checkCount, limit, tooLong } from "../../limits.ts";
 import { saveJob } from "../jobs/intake.ts";
 import { kindFor } from "../notes/commands.ts";
@@ -16,7 +17,14 @@ import { handOf, INVALID, refinedWish, type FinderQuery } from "./rules.ts";
 import { advanceSearch, loadMore, rememberSearch, runSearch, type SearchResult, type SentSearch } from "./search.ts";
 import { enqueueGlance, enqueueSuggestionCommute } from "./tasks.ts";
 
-export const SEARCH_FAILED = "Die Suche hat gerade nicht geklappt. Bitte versuche es erneut.";
+const NOT_YOU = "An deiner Eingabe liegt es nicht.";
+export const SEARCH_FAILED = `Die Jobsuche ist gerade gestört. ${NOT_YOU} Bitte versuch es in ein paar Minuten noch einmal.`;
+export const SEARCH_SLOW = `Die Suche hat zu lange gedauert und wurde abgebrochen. ${NOT_YOU} Bitte versuch es in ein paar Minuten noch einmal.`;
+export const SEARCH_BUSY = "Die Jobsuche ist gerade ausgelastet. Bitte versuch es in einer Minute noch einmal.";
+export const SEARCH_REFUSED =
+  "Die Jobsuche hat deine Filter nicht angenommen. Bitte ändere den Suchtext oder nimm einen Filter weg.";
+export const SEARCH_NO_AI_ANSWER =
+  "Die KI konnte deine Suche gerade nicht auswerten. Bitte versuch es in ein paar Minuten noch einmal.";
 export const MORE_FAILED = "Weitere Stellen ließen sich gerade nicht laden. Bitte versuche es erneut.";
 export const SEARCH_FIRST = "Erst suchen, dann weitere laden.";
 export const ALREADY_DONE = "Diese Stelle ist schon erledigt.";
@@ -28,14 +36,25 @@ export interface SearchAnswer {
   search: SentSearch;
 }
 
-/** A refusal on the search box; anything else (job database, AI provider) is the generic failure. */
+/** Why a search failed and what to do now. An HttpError is the job database's; a timeout is its or the AI's. */
+export function searchFailure(error: unknown, fallback = SEARCH_FAILED): string {
+  if (error instanceof HttpError) {
+    if (error.status === 422) return SEARCH_REFUSED;
+    return error.status === 429 || error.status === 503 ? SEARCH_BUSY : fallback;
+  }
+  const name = error instanceof Error ? error.name : "";
+  if (name === "TimeoutError") return SEARCH_SLOW;
+  return aiFailureMessage(error, name.startsWith("AI_") ? SEARCH_NO_AI_ANSWER : fallback);
+}
+
+/** A refusal on the search box; anything else (job database, AI provider) says why it failed. */
 async function onWish<T>(run: () => Promise<T>): Promise<T> {
   try {
     return await run();
   } catch (error) {
     if (error instanceof ValidationError) throw new ValidationError({ wish: Object.values(error.fields).flat() });
     console.error("Job search failed", describeAiError(error));
-    throw ValidationError.of("wish", aiFailureMessage(error, SEARCH_FAILED));
+    throw ValidationError.of("wish", searchFailure(error));
   }
 }
 
@@ -100,7 +119,7 @@ export async function more(ctx: Ctx, input: unknown): Promise<{ notice: string; 
     await advanceSearch(ctx, query as FinderQuery, { offset: result.offset, matches: result.matches });
   } catch (error) {
     console.error("Loading more hits failed", error);
-    throw ValidationError.of("__all__", MORE_FAILED);
+    throw ValidationError.of("__all__", searchFailure(error, MORE_FAILED));
   }
   let notice = result.created
     ? `${result.created} weitere zum Auswählen.`

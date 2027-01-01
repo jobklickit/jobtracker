@@ -159,10 +159,20 @@
     );
   }
   const chosen = $derived(watches?.find((watch) => sourceOf(watch) === source));
+  // Whose fault it was and what happens next: the agent tries again on its schedule, whatever went wrong.
+  function failure({ lastRun, everyHours, refused }: Watch) {
+    const ran = lastRun ? new Date(lastRun) : null;
+    const run = ran ? `Die Suche am ${formatDateTime(ran)}` : "Die letzte Suche";
+    if (refused)
+      return `${run} hat nicht geklappt: Die Jobsuche nimmt die Filter nicht an. Bitte bearbeite den Agenten und nimm einen Filter weg.`;
+    const next = ran ? new Date(ran.getTime() + everyHours * 3_600_000) : null;
+    const when = next && next.getTime() > Date.now() ? `am ${formatDateTime(next)}` : "in Kürze";
+    return `${run} hat wegen einer Störung bei uns nicht geklappt. Der Agent versucht es ${when} von selbst noch einmal.`;
+  }
   // "Neu" on an agent: what it found that you haven't looked at yet.
   function status(watch: Watch) {
     if (watch.paused) return "Pausiert";
-    if (watch.failed) return "Letzte Suche fehlgeschlagen";
+    if (watch.failed) return failure(watch);
     const last = watch.lastRun ? `zuletzt ${formatDateTime(new Date(watch.lastRun))}` : "";
     if (watch.open)
       return `${watch.open} ${watch.open === 1 ? "neue Stelle" : "neue Stellen"} für dich${last ? `, ${last}` : ""}`;

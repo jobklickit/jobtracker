@@ -4,6 +4,7 @@
 import { flushSync } from "svelte";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { FinderData, OpenSuggestion, Watch } from "#lib/server/features/finder/queries.ts";
+import { formatDateTime } from "../../ui/dates.ts";
 import { all, find, press, render } from "../../ui/test/render.ts";
 import { FakeActions, submit, type, until, type Posted } from "../notes/fake-actions.ts";
 import JobFinder from "./JobFinder.svelte";
@@ -459,6 +460,22 @@ describe("search agents", () => {
       "Werkstudent Data Science in Tübingen",
       "app",
     ]);
+  });
+
+  it("say why the last search failed and what happens next", () => {
+    const lastRun = new Date(Date.now() - 3_600_000);
+    const failed: Watch = { ...WATCH, failed: true, lastRun };
+    const old: Watch = { ...failed, id: 5, agent: 8, name: "Alt", lastRun: new Date("2026-10-12T08:00:00Z") };
+    mount({ watches: [failed, old, { ...failed, id: 6, agent: 9, name: "Abgelehnt", refused: true }] });
+    const note = (name: string) => {
+      button(name)!.click();
+      flushSync();
+      return find(".agents .note").textContent;
+    };
+    const next = formatDateTime(new Date(lastRun.getTime() + 24 * 3_600_000));
+    expect(note("Python Berlin")).toContain(`Störung bei uns nicht geklappt. Der Agent versucht es am ${next} von`);
+    expect(note("Alt")).toMatch(/Die Suche am 12\.10\.2026, 10:00 .* versucht es in Kürze von selbst/);
+    expect(note("Abgelehnt")).toMatch(/nimmt die Filter nicht an\. Bitte bearbeite den Agenten/);
   });
 
   it("say so when the job agent is unreachable, with nothing to create", () => {

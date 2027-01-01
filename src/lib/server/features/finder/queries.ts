@@ -70,6 +70,8 @@ export interface Watch {
   /** Hits of the last run (MCP's get_suggestions reports it); null while paused or before the first run. */
   lastCount?: number | null;
   failed: boolean;
+  /** It failed because the job database refuses its filters: only an edit helps, not waiting. */
+  refused?: boolean;
   paused: boolean;
   /** When it was paused (MCP's get_suggestions reports it). */
   pausedAt?: Date | null;
@@ -208,6 +210,8 @@ export async function listAgents(ctx: Ctx): Promise<Watch[] | null> {
       lastRun: iso(w.last_run),
       lastCount: w.last_count ?? null,
       failed: Boolean(w.last_error),
+      // The agent keeps Python's text of the error ("HTTP Error 422: …"); only the job database answers 422.
+      refused: /^HTTP Error 422\b/.test(w.last_error ?? ""),
       paused: false,
       ...search(w.query, record),
       ...counts(record),

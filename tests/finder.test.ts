@@ -7,6 +7,15 @@ import { encryptSecret } from "../src/lib/server/ai/crypto.ts";
 import { removeFakeModel, useFakeModel, type FakeModel } from "../src/lib/server/ai/fake.ts";
 import * as t from "../src/lib/server/db/schema/index.ts";
 import {
+  MORE_FAILED,
+  SEARCH_BUSY,
+  SEARCH_FAILED,
+  SEARCH_NO_AI_ANSWER,
+  SEARCH_REFUSED,
+  SEARCH_SLOW,
+  searchFailure,
+} from "../src/lib/server/features/finder/commands.ts";
+import {
   adText,
   keepAdText,
   openSuggestion,
@@ -364,7 +373,7 @@ describe("searching", () => {
     await sharedModel();
     delete process.env.JOBDATA_API_KEY;
     fake.answer(aiQuery({ q: "x", question: "" }));
-    expect(errorsOf(await post(user, "search", { wish: "x" })).wish![0]).toContain("nicht geklappt");
+    expect(errorsOf(await post(user, "search", { wish: "x" })).wish![0]).toContain("gestört");
     const other = await finderUser();
     const [theirs] = await db
       .insert(t.suggestions)
@@ -373,6 +382,28 @@ describe("searching", () => {
     expect(errorsOf(await post(user, "take", { id: String(theirs!.id) }))).toEqual({
       __all__: ["Diese Stelle ist schon erledigt."],
     });
+  });
+
+  it("says why a search failed", async () => {
+    const user = await finderUser();
+    const failed = async (run: () => Response) => {
+      jobdataClient.fetch = async (input) => (String(input).endsWith("/attributes") ? Response.json([]) : run());
+      const [message] = errorsOf(await post(user, "search", { filters: "q=Python" })).wish!;
+      const more = errorsOf(await post(user, "more", { query: { q: "Python" }, offset: 0 })).__all__!;
+      return [message, more[0]];
+    };
+    const slow = () => {
+      throw new DOMException("The operation timed out.", "TimeoutError");
+    };
+    const status = (code: number) => () => new Response("{}", { status: code });
+    expect(await failed(slow)).toEqual([SEARCH_SLOW, SEARCH_SLOW]);
+    expect(await failed(status(503))).toEqual([SEARCH_BUSY, SEARCH_BUSY]);
+    expect(await failed(status(429))).toEqual([SEARCH_BUSY, SEARCH_BUSY]);
+    expect(await failed(status(422))).toEqual([SEARCH_REFUSED, SEARCH_REFUSED]);
+    expect(await failed(status(500))).toEqual([SEARCH_FAILED, MORE_FAILED]);
+    const ai = (fields: object) => searchFailure(Object.assign(new Error("private"), fields));
+    expect(ai({ name: "AI_NoObjectGeneratedError" })).toBe(SEARCH_NO_AI_ANSWER);
+    expect(ai({ name: "AI_APICallError", statusCode: 429 })).toContain("Limit des KI-Anbieters");
   });
 
   it("puts the hand-set filters over the AI's and keeps them for a reload", async () => {
@@ -607,6 +638,18 @@ describe("search agents", () => {
     expect(shown.filters.map((f) => [f.label, f.value])).toEqual([
       ["Suchtext", "Python"],
       ["Ort", "Berlin"],
+    ]);
+  });
+
+  it("tells refused filters from an outage", async () => {
+    const user = await finderUser();
+    const errors = ["", "timed out", "HTTP Error 503: Service Unavailable", "HTTP Error 422: Unprocessable Content"];
+    agent({ watches: errors.map((last_error, i) => ({ ...OLD, id: i + 1, last_error })) });
+    expect((await page(user)).watches!.map((w) => [w.failed, w.refused])).toEqual([
+      [false, false],
+      [true, false],
+      [true, false],
+      [true, true],
     ]);
   });
 
